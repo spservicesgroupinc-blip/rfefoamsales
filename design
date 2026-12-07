@@ -1,0 +1,215 @@
+---
+name: rfe-design-as-built
+description: Implemented visual and interaction design of the RFE Foam Equipment marketing site. Use when changing UI so new work matches the shipped Vite + React build rather than an aspirational or remembered design.
+---
+
+# RFE Foam Equipment — Design as Built
+
+This document describes the UI that is actually implemented in `src/`. It is a record of the shipped design, not a mood board. Claims, prices, warranties, and competitor statements are governed separately by `.opencode/skills/rfe-brand-truth/SKILL.md`; where the implementation and that ledger disagree, the conflict is listed under [Known drift](#known-drift).
+
+Last verified against `main` on 2026-12-07.
+
+## 1. Design direction
+
+RFE is presented as a family-owned spray-foam equipment shop selling direct to contractors. The visual language is an industrial workshop: warm near-black rooms, warm paper sections, equipment photography, Safety Red calls to action, and Metallic Gold highlights.
+
+There are two deliberate responsive expressions:
+
+- **Desktop (≥48rem):** editorial and industrial. Barlow Condensed uppercase headlines, mono data labels, thin rules, small radii, asymmetric two-column layouts, and scroll-driven storytelling.
+- **Mobile (<48rem):** direct and app-like. Public Sans sentence-case headlines, larger touch targets, softer tokenized radii, flattened card layouts, a slide-down menu, a sticky bottom quote bar, and a swipe-dismissable BYOT bottom sheet.
+
+Photography does the persuasive work: real machines, shop floors, guns, hoses, and jobsites on dark radial stages or warm neutral backgrounds. Avoid decorative illustration and generic SaaS card grids.
+
+## 2. Implemented tokens
+
+All global tokens live in `src/index.css`. Component styles are plain CSS files imported by their components; there is no Tailwind import or `@apply` usage even though Tailwind is installed.
+
+### Color
+
+| Token | Value | Actual use |
+|---|---|---|
+| `--brand-red` | `#d91e26` | `.button--primary`, bundle accent, selection indicators |
+| `--brand-red-hover` | `#b4161e` | Primary button hover |
+| `--brand-gold` | `#e5b43b` | Dark-section accents, focus rings, scroll-progress gradient, highlights |
+| `--ink` | `#141211` | Body text and dark surfaces |
+| `--paper` | `#f4f0e9` | Equipment, comparison, and service section background |
+| `--muted` | `#615a53` | Secondary copy on light surfaces |
+| `--line` | `#dfd9d0` | Hairline borders on light surfaces |
+| `--focus-color` | `#a81a20` | Default keyboard focus outline |
+| body background | `#100e0d` | Page base behind dark sections |
+
+Additional hard-coded colors are part of the shipped UI:
+
+- Hero, mobile menu quote, and mobile sticky quote use **Safety Red `#E60012`** with hover/active **`#c4000f`**.
+- Story section background is `#ece4d8`; quote section is `#171411`; BYOT comparison is `#201b18`; footer is `#0f0e0d`.
+- Dark-section muted text is generally `#c9c0b5`–`#e4d8c9`, not `--muted`.
+
+### Typography
+
+| Token | Stack | Role |
+|---|---|---|
+| `--font-display` | `"Barlow Condensed", "Arial Narrow", system-ui, sans-serif` | Desktop headlines, prices, equipment names |
+| `--font-sans` | `"Public Sans", system-ui, sans-serif` | Body copy and most mobile headlines |
+| `--font-mono` | `"IBM Plex Mono", ui-monospace, monospace` | Kickers, model codes, specs, metrics, captions |
+
+Fonts are loaded in `index.html`: Barlow Condensed 600/700/800 plus 800 italic, IBM Plex Mono 400/500/600, and Public Sans 400/500/600/700.
+
+Desktop type patterns:
+
+- `.section-title`: Barlow Condensed 800, uppercase, `clamp(3.15rem, 6.2vw, 5.5rem)` / `0.94`, tracking `-0.018em`.
+- Hero `h1`: Barlow Condensed 800, `clamp(3.25rem, 6vw, 6.25rem)` / `0.9`, tracking `-0.024em`.
+- `.section-kicker`: IBM Plex Mono 600, `0.72rem`, uppercase, tracking `0.11em`, preceded by a 1.35rem skewed red/gold dash.
+- Body/intro copy: Public Sans, roughly `1rem` / `1.65`, constrained to 31–36rem depending on section.
+
+Mobile type patterns at `max-width: 48rem`:
+
+- `.section-title`: Public Sans 700, sentence case, `clamp(2rem, 8.5vw, 3.5rem)` / `1.05`, tracking `-0.055em`.
+- Kickers become Public Sans 650 sentence-case labels and lose the skewed dash.
+- Equipment, comparison, story, durability, and form headings switch from condensed uppercase to Public Sans sentence case. Mono data labels become sans labels.
+
+### Layout and shape
+
+| Token / pattern | Value |
+|---|---|
+| `--header-height` | `5rem`; `4.25rem` at `max-width: 64rem` |
+| `--page-gutter` | `clamp(1rem, 4.4vw, 4.5rem)`; below 60rem it becomes `max(clamp(1rem, 5.2vw, 2rem), env(safe-area-inset-left), env(safe-area-inset-right))` |
+| `.page-shell` | `width: min(82.5rem, calc(100% - var(--page-gutter) * 2))` |
+| `.section-space` | `padding-block: clamp(3.75rem, 6.5vw, 6.5rem)`; below 48rem `clamp(3.25rem, 9vw, 5rem)` |
+| Desktop button radius | `0.25rem`; hero CTA and mobile sticky CTA use `2px` |
+| Desktop card radii | Mostly `0.25rem`–`0.6rem`; spec dialog `8px` |
+| Mobile radius tokens | `--radius-control: 0.875rem`, `--radius-panel: 1.375rem`, `--radius-pill: 999px`, `--ease-enter: cubic-bezier(0.22, 1, 0.36, 1)` |
+
+The mobile radius tokens are declared inside `@media (max-width: 60rem)`. A few desktop rules reference `var(--radius-panel)` without a fallback, so those declarations resolve to the initial value on wide screens; do not assume the token exists globally.
+
+### Focus and selection
+
+- Keyboard focus is a `2px solid var(--focus-color)` outline with `4px` offset. Dark sections set `--focus-color: var(--brand-gold)`.
+- Text selection is white on `#aa1920`.
+- The skip link is fixed, hidden above the viewport until focused, and uses the gold focus color.
+
+## 3. Breakpoints and input modes
+
+The CSS uses content-driven breakpoints rather than one framework scale:
+
+| Breakpoint | Behavior |
+|---|---|
+| `64rem` | Header becomes compact: flex layout, 4.25rem tall, menu toggle appears, nav becomes a slide-down panel |
+| `60rem` | Mobile radius/easing tokens are defined; equipment grid becomes two columns |
+| `56rem` | Quote/service layouts become two columns |
+| `54rem` | Durability becomes a two-column visual/heading/content grid |
+| `53rem` | Footer becomes three columns |
+| `52rem` | Comparison savings, machine cards, and why grid stack |
+| `48rem` | Main mobile expression: type, spacing, cards, forms, and section layouts switch |
+| `46rem` | Filtered equipment cards use a split image/body layout |
+| `42rem` | Equipment and comparison grids become one column |
+| `36rem` | Request forms become two columns |
+| `24rem` | Small-screen header/hero/comparison adjustments |
+
+Enhanced desktop motion requires all of: `min-width: 54rem`, `hover: hover`, `pointer: fine`, no reduced-motion preference, and `navigator.maxTouchPoints === 0`.
+
+## 4. Page and section inventory
+
+### Home (`/`)
+
+`App.tsx` renders these in order:
+
+1. **Hero** (`#top`) — dark `#100e0d`. Kicker “SPRAY FOAM EQUIPMENT · FAMILY-OWNED”, headline “Break the corporate stranglehold on your rig.”, direct-shop intro, red “Get a written quote” CTA, “Browse equipment & prices” link, and a proof strip with RH500/gun prices and direct parts/repair. The right stage rotates the R10 Air Proportioner and ProForce Air Purge Gun photos with masked edges. A pointer-following gold spotlight and ambient drift run only in enhanced desktop motion.
+2. **BYOT intro** — on desktop an inline dark photographic banner (`r10-workshop.webp`) with “Your truck. An RFE rig.” and an `/byot` CTA. On mobile this is not an inline section; it becomes a delayed bottom-sheet dialog instead.
+3. **Compare** (`#compare`) — paper background. A responsive grid of five comparison tiles, each showing RFE and competitor photos, listed prices, price difference, and a “Compare specs” button. This section intentionally sits above Equipment.
+4. **Equipment** (`#equipment`) — paper background. Filter group for All / Proportioners / Spray guns / Transfer pumps, three catalog cards, and a Starter Hydraulic Bundle strip. Cards expose direct price, two key specs, quote action, image zoom, and a specs dialog.
+5. **Our Story** (`#our-story`) — `#ece4d8`. Ryan Russell’s nearly-20-years narrative, signature, a rotating shop slideshow, and three benefits: price up front, technician access, and direct parts/repairs. On tall desktop viewports the section pins briefly while a gold/red highlight steps across the benefits.
+6. **Insights teaser** — dark. A cost-of-ownership teaser linking to the cartridge article.
+7. **Durability** (`#durability`) — dark radial workshop background. Jobsites photo with an offset gold rule and an exclusive `<details>` accordion for serviceability, stocked parts, and technician expertise.
+8. **Service & repair** (`#service`) — paper background. Four selectable service capabilities, a service request panel, urgency selection, response-window copy, and a session ticket list.
+9. **Quote** (`#quote-form`) — dark `#171411` with a skewed gold-lined accent. Quote form with equipment selection, validation, honeypot, and an Apps Script-backed summary/retry flow.
+10. **Mobile sticky CTA** — only below `47.999rem`, appears after the hero CTA scrolls out of view: Call plus “Get a written quote”.
+
+The footer is dark `#0f0e0d`, with the logo, short direct-shop statement, two-column mobile nav, and a back-to-top control.
+
+### RFE BYOT (`/byot`)
+
+Lazy-loaded `Byot.tsx` with its own title. Sections:
+
+- Dark photographic masthead: “Bring your own truck or trailer.”
+- Pricing switch for **BYOT** vs **Turnkey 7x16**, Air and RH500 rig cards, a “Most popular” RH500 treatment, included-equipment disclosures, and hardware-only upgrade buttons.
+- Dark comparison section: stacked cards on mobile, a real table at `min-width: 768px`.
+- Install methods and vehicle-requirement disclosures.
+- BYOT quote form with package chips, vehicle/install choices, optional prep/financing checkboxes, and the shared request summary.
+- A fixed bottom dock on mobile with Call and quote actions.
+
+### Comparison pages (`/compare/<slug>`)
+
+Client-side History API routing in `App.tsx`; valid slugs are:
+
+- `rfe-air-machine-vs-graco-a-25`
+- `rh500-vs-graco-reactor-3-h-30-pro`
+- `rfe-gun-vs-graco-fusion-fx`
+- `rfe-gun-vs-carlisle-st1`
+- `rfe-hose-vs-graco-xcelerator`
+
+Each page has a dark hero with price/savings figures, two machine cards (RFE outlined in red), a spec table with winning RFE cells highlighted, “Why crews switch”, a competitor-listing notes aside, and a closing quote CTA. Returning to the comparison grid restores focus to the originating card.
+
+### Insights (`/insights` and `/insights/disposable-cartridge-trap`)
+
+Lazy-loaded dark editorial pages with a 58rem reading measure. The index lists the cartridge-cost story. The article contains sourced price tables, two cost callouts, an interactive gun-cost calculator, and a closing RFE gun CTA.
+
+## 5. Reusable component patterns
+
+- **Buttons:** `.button` is inline-flex, minimum 3rem tall, weight 700. Variants are `--primary` (red), `--dark` (ink), `--outline` (light surfaces), and `--outline-light` (dark surfaces). Most primary actions pair with an `ArrowUpRight`; navigation-down actions use `ArrowDown`/`ArrowDownRight`. `MagneticButton`/`MagneticLink` add pointer-following motion only when enhanced motion is available.
+- **Header:** sticky, blurred dark bar on desktop; active section is tracked with an IntersectionObserver and a shared gold `SelectionIndicator`. Below 64rem the nav becomes an inert-when-closed, clip-path slide-down panel with 520ms opening and 360ms closing, outside-click/focus dismissal, and Escape-to-close. Mobile exposes a phone icon; desktop exposes the quote button.
+- **Equipment cards:** `TiltCard` adds pointer tilt/glare; the featured RH500 also gets an animated gold/red border beam. Images sit on category-specific stages, zoom on hover, and open a lightbox. Specs open a native `<dialog>` with sticky header/actions and a dark color scheme.
+- **Product slideshows:** crossfade at 950ms, auto-advance once every 1.9s, stop at the last slide, and pause when offscreen, when the tab is hidden, when reduced motion is requested, or while a modal/lightbox is open.
+- **Forms:** `RequestPanel`, `RequestField`, and `RequestSummary` are shared by quote, service, and BYOT flows. They include inline validation, invalid-field focus, a honeypot, reference codes (`RFE-Q-*` / `RFE-S-*`), prepared/copyable summaries, delivery status, retry, edit, and reset. Submission uses `src/utils/appsScriptClient.ts`; without an endpoint the UI switches from “Submit” to “Prepare”.
+- **Dialogs and disclosures:** native `<dialog>` is used for equipment specs, image lightbox, and the mobile BYOT sheet. Native `<details>` is used for durability and BYOT inclusions; durability uses `name="rfe-durability"` for exclusive accordion behavior.
+- **Image resilience:** `ResilientImage` supplies a branded fallback with the equipment name, and images use lazy loading except the eager hero slide.
+
+## 6. Motion system
+
+Motion is progressive enhancement, not a requirement for using the page:
+
+- `SiteMotion` wraps the app in `LazyMotion`, exposes reduced/desktop preferences, renders a 2px red-to-gold scroll-progress bar, and initializes Lenis (`lerp: 0.085`) only for enhanced desktop pointers. Native link, keyboard, and focus scrolling are preserved.
+- GSAP + ScrollTrigger powers the Our Story pin/highlight sequence. Motion for React powers viewport reveals, the hero spotlight springs, animated metrics, and lazy-loaded feature bundles.
+- Hero entrance uses staggered word-rise and short fades; the product slideshow crossfades slowly. Pointer effects include magnetic buttons, tilt cards, image zoom, and the featured-card border beam.
+- The mobile menu animates `clip-path` and translation. The BYOT sheet enters over 700ms and supports pointer-driven swipe-to-dismiss with velocity/distance thresholds.
+- With `prefers-reduced-motion: reduce`, smooth scrolling and nonessential animation are disabled, scroll progress/tilt/beam effects are removed, slideshows stop advancing, and the story pin is not created.
+
+## 7. Accessibility and interaction requirements
+
+- Every page has a skip link, one `main`, labelled sections, and visible focus. The comparison route manages document title and restores focus after navigation.
+- The compact nav is `inert` while closed; menu state is exposed with `aria-expanded`/`aria-controls`.
+- Dialogs use native focus containment and accessible names. Icon-only controls have labels. Touch targets are generally at least 44px, and BYOT controls use 48px minimums.
+- Forms use real labels, `aria-invalid`, error text, `noValidate` plus scripted validation, and focus the first invalid field. Honeypots are visually hidden and removed from the tab order.
+- Comparison data uses real tables with captions/scope; mobile comparison cards preserve the same data rather than hiding it.
+- Safe-area insets are included in gutters, sticky bars, and the BYOT sheet. `ResilientImage` prevents broken-image gaps.
+
+## 8. Data and asset map
+
+| Source | What it drives |
+|---|---|
+| `src/data/equipment.ts` | Equipment catalog, direct prices, starter bundle, service capabilities, durability pillars |
+| `src/data/comparisons.ts` | Five comparison routes, pricing, specs, competitor sources |
+| `src/data/byot.ts` | BYOT/turnkey/hardware prices and package labels |
+| `src/data/gunCost.ts` | Insights article path, cartridge prices, calculator defaults |
+| `src/utils/appsScriptClient.ts` + `Code.gs` | Quote/service payload delivery and reference handling |
+| `public/assets/landing/` | Hero, story, BYOT, logo, and jobsite imagery |
+| `public/assets/aistudio/` | Equipment catalog imagery |
+| `public/assets/compare/` | RFE and competitor comparison imagery |
+
+## 9. Known drift
+
+These are implementation facts to reconcile, not details to silently copy into new claims:
+
+1. **Brand red/gold differ by source.** The global tokens are `--brand-red: #d91e26` and `--brand-gold: #e5b43b`, while the brand-truth visual guidance names Safety Red `#E60012` and Metallic Gold `#D4AF37`. The hero and mobile sticky CTA hard-code `#E60012`/`#c4000f`, so both reds currently ship. New UI should use the global tokens unless the brand owner resolves the palette.
+2. **The shipped shape language is not “sharp corners only”.** Desktop buttons are 2–4px, but the desktop header nav and quote button are pills (`999px`), and mobile deliberately uses 0.875rem/1.375rem/pill radii. The brand-truth “no `rounded-full` pill SaaS look” rule does not describe the current header or mobile UI.
+3. **Pricing has two code paths.** The hero hard-codes RH500 `$18,999` and gun `$985`; equipment cards use `DIRECT_RETAIL` (`rh500: 22995`, `airMachine: 10995`, `sprayGun: 985`, `hose100Ft: 1950`). The brand-truth ledger lists RH500 `$18,999` and Air Machine `$7,500`. Surface the conflict before changing any pricing UI.
+4. **Public copy contains HOLD-category claims.** The quote section says “Commercial financing is available,” BYOT repeats financing availability, and service capability/response-window copy includes numeric turnaround targets. Brand-truth marks financing and numeric SLAs as HOLD. Treat these as content/compliance issues, not reusable design copy.
+5. **The logo is an image asset.** `BrandLogo` renders `/assets/landing/rfe-logo.png` (316×101), not a CSS-built lockup. Do not recreate the badge in CSS.
+
+## 10. Working in this design
+
+- Add styles as component CSS using the existing custom properties; do not introduce Tailwind utility classes without first wiring Tailwind into `index.css`.
+- Preserve the desktop/mobile typographic switch: condensed uppercase display type on desktop, Public Sans sentence case below 48rem.
+- Reuse `page-shell`, `section-space`, `section-kicker`, `section-title`, `section-intro`, and the existing button variants before inventing new primitives.
+- Keep new motion behind the same reduced-motion and enhanced-pointer guards, and keep all controls usable without motion.
+- Load the `rfe-brand-truth` skill before writing prices, specs, warranty, financing, SLA, or competitor copy.
+- Run `npm run lint` and `npm run build` before pushing.

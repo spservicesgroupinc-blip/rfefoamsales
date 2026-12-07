@@ -1,0 +1,95 @@
+.scroll-progress {
+  position: fixed;
+  z-index: 11;
+  inset: 0 0 auto;
+  height: 2px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--brand-red), var(--brand-gold));
+  pointer-events: none;
+}
+
+.tilt-surface {
+  position: relative;
+  isolation: isolate;
+}
+
+.button.magnetic-control {
+  transition: none;
+}
+
+.button.magnetic-control:active {
+  transform: none;
+}
+
+.tilt-glare-frame,
+.border-beam {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #ffffff35, #ffffff0d 33%, transparent 68%);
+}
+
+.service-option .tilt-glare {
+  background: radial-gradient(ellipse at center, #ffffff70, #ffffff19 38%, transparent 70%);
+}
+
+.border-beam {
+  padding: 1.5px;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.border-beam::before {
+  content: '';
+  position: absolute;
+  inset: -80%;
+  background: conic-gradient(from 40deg, transparent 14%, var(--brand-gold) 24%, transparent 33%, transparent 65%, var(--brand-red) 74%, transparent 83%);
+  opacity: 0.78;
+  animation: flagship-border 9s linear infinite paused;
+}
+
+.border-beam[data-visible="true"]::before {
+  animation-play-state: running;
+}
+
+@keyframes flagship-border {
+  to { transform: rotate(1turn); }
+}
+
+.animated-metric {
+  position: relative;
+  display: inline-block;
+}
+
+.animated-metric__value {
+  opacity: 0;
+}
+
+.animated-metric__display {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress,
+  .tilt-glare-frame,
+  .border-beam {
+    display: none;
+  }
+
+  .animated-metric__value {
+    opacity: 1;
+  }
+
+  .animated-metric__display {
+    display: none;
+  }
+}

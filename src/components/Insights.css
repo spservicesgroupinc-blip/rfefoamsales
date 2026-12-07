@@ -1,0 +1,245 @@
+.insights,
+.insights-teaser {
+  --insights-rule: rgb(255 255 255 / 10%);
+  --insights-muted: #c9c0b5;
+  --section-accent: var(--brand-gold);
+  --focus-color: var(--brand-gold);
+  color: #faf6ef;
+  background: var(--ink);
+}
+
+.insights-measure { max-width: 58rem; }
+
+.insights-heading {
+  padding-block: clamp(3rem, 8vw, 7rem) clamp(2rem, 5vw, 4rem);
+}
+
+.insights-heading h1 {
+  max-width: 17ch;
+  margin-top: 1rem;
+  font: 800 clamp(3.25rem, 8.2vw, 7rem) / 0.92 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.insights-deck {
+  max-width: 38ch;
+  margin-top: 1.125rem;
+  color: var(--insights-muted);
+  font-size: clamp(1.125rem, 2.8vw, 1.55rem);
+  line-height: 1.52;
+}
+
+.insights-heading .insights-link:last-child { margin-top: 1rem; }
+
+.insights-teaser { padding-block: clamp(2.5rem, 6.5vw, 5rem); }
+
+.insights-teaser-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.875rem clamp(1.25rem, 5vw, 4rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--insights-rule);
+}
+
+.insights-teaser-inner > .section-kicker { grid-column: 1 / -1; }
+
+.insights h2,
+.insights-teaser h2 {
+  font: 750 clamp(2rem, 5.5vw, 3.65rem) / 1 var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.insights-teaser-inner h2 {
+  font-size: clamp(2.125rem, 5vw, 4.25rem);
+  color: var(--brand-gold);
+}
+
+.insights-teaser-inner h2 + p {
+  max-width: 65ch;
+  margin-top: 0.75rem;
+  color: var(--insights-muted);
+  line-height: 1.6;
+}
+
+.insights-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  color: var(--brand-gold);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: rgb(229 180 59 / 55%);
+  text-underline-offset: 0.25em;
+}
+
+.insights-link:hover { text-decoration-color: currentColor; }
+.insights-link svg { flex: none; }
+
+.insights-block {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid var(--insights-rule);
+}
+
+.insights-block p,
+.insights-callouts p {
+  max-width: 68ch;
+  margin-top: 0.875rem;
+  color: var(--insights-muted);
+  line-height: 1.65;
+}
+
+.insights :is(p, td) a {
+  color: var(--brand-gold);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.insights p.insights-note {
+  max-width: 76ch;
+  font-size: 0.8125rem;
+}
+
+.insights-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-top: 1.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.insights-table :is(th, td) {
+  padding: 0.875rem 0.625rem;
+  border-bottom: 1px solid var(--insights-rule);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.insights-table :is(th, td):first-child { padding-inline-start: 0; }
+.insights-table :is(th, td):last-child { padding-inline-end: 0; }
+.insights-table thead th { color: var(--insights-muted); font-size: 0.8125rem; }
+.gun-prices th:first-child { width: 27%; }
+.gun-prices thead th:nth-child(2) { width: 19%; }
+.gun-prices td:nth-child(2), .gun-totals td { font-variant-numeric: tabular-nums; font-weight: 650; }
+.gun-prices small { display: block; margin-top: 0.2rem; color: var(--insights-muted); }
+.gun-prices td p { margin-top: 0; }
+.gun-packs { margin: 0.375rem 0 0.625rem; padding: 0; list-style: none; }
+.gun-packs li + li { margin-top: 0.2rem; }
+.gun-packs span { color: var(--insights-muted); }
+
+.insights-callouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem clamp(1.75rem, 6vw, 4rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid var(--insights-rule);
+}
+
+.insights-callouts h2 { color: var(--brand-gold); font-size: clamp(2rem, 4.5vw, 3.5rem); }
+
+.gun-calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1.75rem clamp(1.75rem, 5vw, 4rem);
+  margin-top: 1.5rem;
+}
+
+.gun-calculator-controls {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.gun-calculator-controls :is(select, input[type="number"]) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid #8d8174;
+  border-radius: var(--radius-control, 0.5rem);
+  background: #1d1915;
+  color: #faf6ef;
+  color-scheme: dark;
+  font-size: 1rem;
+}
+
+.gun-calculator p.gun-calculator-help { margin-top: 0; font-size: 0.8125rem; font-weight: 400; }
+
+.gun-calculator-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.gun-calculator-range span, .gun-savings strong { color: var(--brand-gold); font-variant-numeric: tabular-nums; }
+
+.gun-calculator-range input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  accent-color: var(--brand-gold);
+  color-scheme: dark;
+}
+
+.gun-totals { margin-top: 0; }
+.gun-totals td, .gun-totals th:not(:first-child) { text-align: end; }
+.gun-calculator p.gun-savings { margin-top: 1.25rem; }
+.gun-savings strong {
+  display: block;
+  margin-top: 0.375rem;
+  font: 800 clamp(3rem, 7vw, 5rem) / 0.95 var(--font-display);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.insights-close {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+.insights-close img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: var(--radius-panel, 1rem);
+}
+
+.insights-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 1.25rem; }
+
+@media (max-width: 48rem) {
+  .insights-teaser-inner,
+  .insights-callouts,
+  .gun-calculator,
+  .insights-close { grid-template-columns: minmax(0, 1fr); }
+
+  .insights-close img { max-width: 22rem; }
+  .insights-heading h1 { font-family: var(--font-sans); font-size: clamp(2.5rem, 10vw, 4rem); line-height: 1.02; }
+  .insights-table { font-size: 0.8125rem; }
+  .insights-table :is(th, td) { padding-inline: 0.375rem; }
+  .gun-prices th:first-child { width: 27%; }
+  .gun-prices thead th:nth-child(2) { width: 21%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .insights-teaser-inner,
+  .insights-callouts {
+    transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1), opacity 330ms ease-out;
+  }
+
+  .insights-teaser[data-revealed="false"] .insights-teaser-inner,
+  .insights-callouts[data-revealed="false"] {
+    transform: translateY(0.5rem);
+    opacity: 0.76;
+  }
+}

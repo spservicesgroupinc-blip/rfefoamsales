@@ -1,0 +1,158 @@
+import { useEffect, useRef, useState } from 'react';
+import type { RefObject } from 'react';
+import { ArrowUpRight, Menu, Phone, X } from 'lucide-react';
+import { INSIGHTS_PATH } from '../data/gunCost';
+import { MagneticLink, SelectionIndicator } from '../motion/PointerEffects';
+import { useMediaQuery } from '../motion/SiteMotion';
+import { BrandLogo } from './BrandLogo';
+
+const navigation = [
+  { href: '#equipment', label: 'Equipment' },
+  { href: '#compare', label: 'Compare' },
+  { href: '#our-story', label: 'Our story' },
+  { href: '#durability', label: 'Durability' },
+  { href: '#service', label: 'Service & repair' },
+];
+
+function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
+  const [active, setActive] = useState<string>();
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const sections = navigation.flatMap(({ href }) => {
+      const section = document.getElementById(href.slice(1));
+      return section ? [{ href, section }] : [];
+    });
+    let observer: IntersectionObserver;
+
+    const observe = () => {
+      observer?.disconnect();
+      const line = Math.min(header.offsetHeight + 72, window.innerHeight - 1);
+      const inBand = new Set<Element>();
+      observer = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) inBand.add(target);
+          else inBand.delete(target);
+        }
+        setActive(sections.find(({ section }) => inBand.has(section))?.href);
+      }, { rootMargin: `-${line}px 0px -${window.innerHeight - line - 1}px 0px` });
+      sections.forEach(({ section }) => observer.observe(section));
+    };
+
+    observe();
+    window.addEventListener('resize', observe);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', observe);
+    };
+  }, [headerRef]);
+
+  return active;
+}
+
+export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'comparison' | 'byot' }) {
+  const onHome = page === 'home';
+  const [menuOpen, setMenuOpen] = useState(false);
+  const compact = useMediaQuery('(max-width: 64rem)');
+  const header = useRef<HTMLElement>(null);
+  const active = useActiveNavigation(header);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const firstMenuLink = useRef<HTMLAnchorElement>(null);
+  const closeMenu = () => setMenuOpen(false);
+  const closeAfterNavigation = () => {
+    if (menuOpen) requestAnimationFrame(closeMenu);
+  };
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    if (!compact) {
+      setMenuOpen(false);
+      return;
+    }
+
+    firstMenuLink.current?.focus({ preventScroll: true });
+    function dismissOutside(event: Event) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setMenuOpen(false);
+    }
+    function dismissOnFocus(event: FocusEvent) {
+      // A touch tap can clear focus before WebKit activates the link.
+      if (event.target !== document.body && event.target !== document.documentElement) dismissOutside(event);
+    }
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOnFocus);
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside);
+      document.removeEventListener('focusin', dismissOnFocus);
+    };
+  }, [compact, menuOpen]);
+
+  return (
+    <header
+      ref={header}
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && menuOpen) {
+          closeMenu();
+          menuButton.current?.focus();
+        }
+      }}
+    >
+      <div className="page-shell header-inner">
+        <a className="header-brand" href={onHome ? '#top' : '/#top'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>
+          <BrandLogo />
+        </a>
+
+        <nav id="primary-navigation" className="header-nav" aria-label="Primary" data-open={compact && menuOpen} inert={compact && !menuOpen}>
+          {navigation.map(({ href, label }, index) => {
+            const current = onHome ? active === href : page === 'comparison' && href === '#compare';
+            return (
+              <a key={href} href={onHome ? href : `/${href}`} ref={index === 0 ? firstMenuLink : undefined} onClick={closeAfterNavigation}
+                aria-current={current ? 'location' : undefined}>
+                {label}
+                {current && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
+              </a>
+            );
+          })}
+          <a href="/byot" aria-current={page === 'byot' ? 'page' : undefined} onClick={closeAfterNavigation}>RFE BYOT</a>
+          <a href={INSIGHTS_PATH} onClick={closeAfterNavigation} aria-current={page === 'insights' ? 'location' : undefined}>
+            Insights
+            {page === 'insights' && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
+          </a>
+          <a
+            className="header-nav-quote"
+            href={page === 'byot' ? '#byot-quote' : onHome ? '#quote-form' : '/#quote-form'}
+            onClick={closeAfterNavigation}
+          >
+            Request a quote <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </nav>
+
+        <div className="header-actions">
+          <a className="header-call" href="tel:2604149691" aria-label="Call RFE Foam Equipment" onClick={closeMenu}>
+            <Phone size={19} aria-hidden="true" />
+          </a>
+          <MagneticLink className="button button--primary header-quote" aria-label="Request a quote" href={page === 'byot' ? '#byot-quote' : onHome ? '#quote-form' : '/#quote-form'} onClick={closeMenu}>
+            <span className="header-quote-label">Request a quote</span>
+            <span className="header-quote-compact-label">Quote</span>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </MagneticLink>
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setMenuOpen(!menuOpen)}
+            ref={menuButton}
+          >
+            <span className="menu-toggle-icons" aria-hidden="true">
+              <Menu className="menu-icon-open" size={18} />
+              <X className="menu-icon-close" size={18} />
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
