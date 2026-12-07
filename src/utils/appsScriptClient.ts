@@ -74,7 +74,7 @@ export function buildQuoteRequestPayload(
     phone: form.phone.trim(),
     equipment: form.equipment.trim(),
     notes: form.notes.trim(),
-    ...(honeypot ? { website: honeypot } : {}),
+    website: honeypot,
   };
 }
 
@@ -94,7 +94,7 @@ export function buildServiceRequestPayload(
     urgency: form.urgency,
     issue: form.issue.trim(),
     responseWindow: getResponseWindow(form.urgency),
-    ...(honeypot ? { website: honeypot } : {}),
+    website: honeypot,
   };
 }
 
