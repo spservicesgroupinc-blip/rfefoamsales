@@ -3,7 +3,54 @@
    ============================================================================ */
 
 .lp-wrap {
+  position: relative;
+  z-index: 0; /* stacking context: keeps the fixed backdrop behind all page content */
+  overflow-x: clip; /* hard guarantee: zero horizontal overflow on this route */
   scroll-margin-top: var(--header-height);
+}
+
+/* --- Persistent trailer backdrop ------------------------------------------------
+   Dedicated fixed layer instead of background-attachment: fixed, which zooms
+   and glitches on iOS Safari. Scrolls "through" while the page moves. */
+.lp-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0A0A0A;
+}
+
+.lp-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center; /* centers the branded trailer panel on phones */
+  opacity: 0.75;
+  animation: lp-bg-settle 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lp-bg-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 64rem) {
+  .lp-bg-img {
+    object-position: 72% center; /* desktop: reveal the full lit trailer side */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-bg-img {
+    animation: none;
+  }
 }
 
 /* --- Eyebrow pill (skewed red with counter-skewed text) --- */
@@ -149,9 +196,30 @@
   width: 100%;
 }
 
-/* --- Hero --- */
+/* --- Hero: transparent to the fixed trailer behind it, with a directional
+       scrim sitting directly behind the copy so white text stays razor-sharp --- */
 .lp-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--header-height));
   padding: 0 var(--page-gutter);
+  /* Layer 1: bottom fade that blends into the Sections 2-7 overlay below.
+     Layer 2: mobile vertical wash (85% / 72% / 90%). */
+  background-image:
+    linear-gradient(180deg, rgba(10, 10, 10, 0) 78%, rgba(10, 10, 10, 0.82) 100%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.72) 50%, rgba(10, 10, 10, 0.9) 100%);
+  background-repeat: no-repeat;
+}
+
+/* Desktop hero: dark wash behind the left-aligned copy, trailer revealed
+   across the right side of the hero. */
+@media (min-width: 64rem) {
+  .lp-hero {
+    background-image:
+      linear-gradient(180deg, rgba(10, 10, 10, 0) 78%, rgba(10, 10, 10, 0.82) 100%),
+      linear-gradient(90deg, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.75) 52%, rgba(10, 10, 10, 0.2) 100%);
+  }
 }
 
 .lp-cta-stack {
@@ -165,13 +233,27 @@
   display: flex;
   gap: 0.75rem;
   margin-top: 1.75rem;
-  padding-top: 1rem;
-  border-top: 1px solid #2A2A2A;
 }
 
+/* Translucent steel-plate frames keep the metrics effortless to read over the trailer */
 .lp-metric-card {
   flex: 1;
   min-width: 0;
+  padding: 0.75rem 1rem;
+  background: rgba(10, 10, 10, 0.75);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  border: 1px solid #2A2A2A;
+  border-radius: 2px;
+}
+
+/* --- Sections 2-7: deeper readability overlay over the fixed trailer ---------
+   Flat 82% wash. Deliberately NO backdrop-filter on this viewport-tall layer:
+   backdrop-filter over a position:fixed image is an iOS Safari jank/flicker
+   risk, and the wash alone already gives WCAG-grade contrast. Small-area
+   blurs live on the cards below. */
+.lp-below {
+  background: rgba(10, 10, 10, 0.82);
 }
 
 .lp-metric-big {
@@ -197,8 +279,12 @@
   gap: 1rem;
 }
 
+/* Elevated charcoal surfaces: prices, FAQs and form inputs keep rock-solid
+   WCAG contrast while the trailer stays subtly visible behind them */
 .lp-card {
-  background: #1A1A1A;
+  background: rgba(20, 20, 20, 0.92);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   border: 1px solid #2A2A2A;
   border-radius: 2px;
   padding: 1.25rem;
@@ -206,7 +292,7 @@
 }
 
 .lp-card--muted {
-  background: #151515;
+  background: rgba(16, 16, 16, 0.92);
 }
 
 .lp-card--highlight {
@@ -342,7 +428,9 @@
 }
 
 .lp-faq-item {
-  background: #1A1A1A;
+  background: rgba(20, 20, 20, 0.92);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   border: 1px solid #2A2A2A;
   border-radius: 2px;
   overflow: hidden;
@@ -382,7 +470,7 @@
 }
 
 .lp-faq-summary:hover {
-  background: #222222;
+  background: rgba(34, 34, 34, 0.92);
 }
 
 .lp-faq-answer {
@@ -440,7 +528,7 @@
   padding: 0.72rem 0.9rem;
   border: 1px solid #2A2A2A;
   border-radius: 2px;
-  background: #101010;
+  background: rgba(12, 12, 12, 0.95);
   color: #FFFFFF;
   font-size: 1rem;
   font-family: inherit;
@@ -478,7 +566,7 @@
   padding: 0.72rem 0.9rem;
   border: 1px solid #2A2A2A;
   border-radius: 2px;
-  background: #101010;
+  background: rgba(12, 12, 12, 0.95);
   color: #D4D4D4;
   font-size: 0.95rem;
   cursor: pointer;
@@ -516,7 +604,9 @@
 
 /* --- Confirmation panel --- */
 .lp-confirmation {
-  background: #1A1A1A;
+  background: rgba(20, 20, 20, 0.92);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   border: 1px solid #2A2A2A;
   border-radius: 2px;
   padding: 1.25rem;
@@ -604,8 +694,9 @@
   padding: 0.6rem var(--page-gutter)
     calc(0.6rem + env(safe-area-inset-bottom));
   border-top: 1px solid #D4AF37;
-  background: #141414;
-  backdrop-filter: blur(10px);
+  background: rgba(10, 10, 10, 0.95);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 @media (max-width: 47.999rem) {
