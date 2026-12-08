@@ -231,6 +231,40 @@ img {
   backdrop-filter: blur(14px);
 }
 
+/* --- Launch Partner announcement bar --- */
+.lp-announcement {
+  display: block;
+  text-align: center;
+  padding: 0.5rem var(--page-gutter);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: #E60012;
+  text-decoration: none;
+  border-bottom: 1px solid #c4000f;
+}
+
+.lp-announcement:hover {
+  background: #c4000f;
+}
+
+.header-nav-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid #E60012;
+  border-radius: 2px;
+  color: #E60012;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  line-height: 1;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
 .header-inner {
   display: grid;
   grid-template-columns: 1fr auto 1fr;

@@ -20,6 +20,8 @@ import type { LightboxImage } from './components/ImageLightbox';
 import { MobileStickyCta } from './components/MobileStickyCta';
 import { Footer } from './components/Footer';
 import { InsightsTeaser } from './components/InsightsTeaser';
+import { LaunchPartnerPage } from './components/LaunchPartnerPage';
+import { LaunchPartnerCallout } from './components/LaunchPartnerCallout';
 
 const ByotPage = lazy(() => import('./components/Byot'));
 const InsightsPage = lazy(() => import('./components/Insights'));
@@ -165,11 +167,12 @@ export default function App() {
   const isByot = path === '/byot';
   const isArticle = path === CARTRIDGE_ARTICLE_PATH;
   const inInsights = isArticle || path === INSIGHTS_PATH;
+  const isLaunchPartner = path === '/launch-partner';
 
   return (
     <div id="top" className={isByot ? 'byot-route' : undefined}>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header page={isByot ? 'byot' : inInsights ? 'insights' : 'home'} />
+      <Header page={isByot ? 'byot' : inInsights ? 'insights' : isLaunchPartner ? 'launch-partner' : 'home'} />
       <main id="main-content" tabIndex={-1}>
         {isByot ? (
           <Suspense fallback={<p className="page-shell section-space" role="status">Loading RFE BYOT packages…</p>}><ByotPage /></Suspense>
@@ -177,10 +180,13 @@ export default function App() {
           <Suspense fallback={<div className="insights"><p className="page-shell section-space" role="status">Loading insights…</p></div>}>
             <InsightsPage article={isArticle} />
           </Suspense>
+        ) : isLaunchPartner ? (
+          <LaunchPartnerPage />
         ) : (
           <>
             <HeroSection slideshowSuspended={inspectedItem !== null || lightbox !== null} />
             <ByotIntro />
+            <LaunchPartnerCallout />
             <CompareSection onOpenComparison={openComparison} />
             <EquipmentShowcase
               onSelectForQuote={quoteEquipment}

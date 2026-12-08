@@ -12,6 +12,7 @@ const navigation = [
   { href: '#our-story', label: 'Our story' },
   { href: '#durability', label: 'Durability' },
   { href: '#service', label: 'Service & repair' },
+  { href: '/launch-partner', label: 'Launch Partner ($25K)', external: true },
 ];
 
 function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
@@ -51,7 +52,7 @@ function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
   return active;
 }
 
-export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'comparison' | 'byot' }) {
+export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'comparison' | 'byot' | 'launch-partner' }) {
   const onHome = page === 'home';
   const [menuOpen, setMenuOpen] = useState(false);
   const compact = useMediaQuery('(max-width: 64rem)');
@@ -98,18 +99,25 @@ export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'compar
         }
       }}
     >
+      <a className="lp-announcement" href="/launch-partner">
+        1 Spot Open: Start Your Spray Foam Co. for $25K →
+      </a>
       <div className="page-shell header-inner">
         <a className="header-brand" href={onHome ? '#top' : '/#top'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>
           <BrandLogo />
         </a>
 
         <nav id="primary-navigation" className="header-nav" aria-label="Primary" data-open={compact && menuOpen} inert={compact && !menuOpen}>
-          {navigation.map(({ href, label }, index) => {
+          {navigation.map(({ href, label, external }, index) => {
             const current = onHome ? active === href : page === 'comparison' && href === '#compare';
+            const linkHref = external ? href : onHome ? href : `/${href}`;
             return (
-              <a key={href} href={onHome ? href : `/${href}`} ref={index === 0 ? firstMenuLink : undefined} onClick={closeAfterNavigation}
+              <a key={href} href={linkHref} ref={index === 0 ? firstMenuLink : undefined} onClick={closeAfterNavigation}
                 aria-current={current ? 'location' : undefined}>
                 {label}
+                {href === '/launch-partner' && (
+                  <span className="header-nav-badge" aria-hidden="true">$25K</span>
+                )}
                 {current && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
               </a>
             );

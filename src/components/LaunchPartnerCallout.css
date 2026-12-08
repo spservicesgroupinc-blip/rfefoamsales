@@ -1,0 +1,54 @@
+/* --- Homepage Launch Partner callout card (adjacent to BYOT) --- */
+.lp-callout {
+  background: #1A1A1A;
+  border: 1px solid #2A2A2A;
+  border-radius: 2px;
+  margin-bottom: clamp(3rem, 6vw, 4rem);
+  min-width: 0;
+}
+
+.lp-callout-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  align-items: start;
+}
+
+.lp-callout-kicker {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #FFFFFF;
+}
+
+.lp-callout-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #D4D4D4;
+}
+
+.lp-callout-button {
+  align-self: start;
+  min-height: 48px;
+  padding: 0.72rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 48rem) {
+  .lp-callout-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.75rem;
+  }
+
+  .lp-callout-button {
+    align-self: center;
+    width: auto;
+    flex-shrink: 0;
+  }
+}

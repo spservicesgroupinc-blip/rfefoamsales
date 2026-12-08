@@ -17,6 +17,7 @@ export function Footer({ awayFromHome = false }: { awayFromHome?: boolean }) {
             <a href={`${home}#equipment`}>Equipment</a>
             <a href={`${home}#compare`}>Compare</a>
             <a href="/byot">RFE BYOT</a>
+            <a href="/launch-partner">Launch Partner Program</a>
             <a href={INSIGHTS_PATH}>Insights</a>
             <a href={`${home}#our-story`}>Our story</a>
             <a href={`${home}#service`}>Service &amp; repair</a>
@@ -28,6 +29,10 @@ export function Footer({ awayFromHome = false }: { awayFromHome?: boolean }) {
           </a>
         </div>
         <div className="footer-end">
+          <p className="footer-identity-line">
+            RFE FOAM EQUIPMENT | INNOVATIVE EQUIPMENT SOLUTIONS |{' '}
+            <a href="tel:2604149691" className="footer-phone">260-414-9691</a>
+          </p>
           <small>© {new Date().getFullYear()} RFE Foam Equipment</small>
           <span className="footer-domain">www.rfefoamequipment.com</span>
         </div>

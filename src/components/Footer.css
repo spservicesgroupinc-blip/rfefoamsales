@@ -78,6 +78,25 @@
   font-size: 0.75rem;
 }
 
+.footer-identity-line {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #f8f4ed;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.footer-phone {
+  color: var(--brand-gold);
+  text-decoration: underline;
+  text-decoration-color: var(--brand-gold);
+}
+
+.footer-phone:hover {
+  color: #FFFFFF;
+}
+
 .footer-domain {
   font-family: var(--font-mono);
   overflow-wrap: anywhere;

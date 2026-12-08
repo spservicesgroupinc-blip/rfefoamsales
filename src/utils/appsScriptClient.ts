@@ -26,7 +26,11 @@ export interface ServiceRequestPayload {
   website?: string;
 }
 
-export type InfoRequestPayload = QuoteRequestPayload | ServiceRequestPayload;
+export interface LaunchPartnerRequestPayload extends QuoteRequestPayload {
+  source: 'launch-partner-page';
+}
+
+export type InfoRequestPayload = QuoteRequestPayload | ServiceRequestPayload | LaunchPartnerRequestPayload;
 
 export type SubmissionResult =
   | { status: 'sent'; reference: string; emailSent: boolean }
@@ -95,6 +99,32 @@ export function buildServiceRequestPayload(
     issue: form.issue.trim(),
     responseWindow: getResponseWindow(form.urgency),
     website: honeypot,
+  };
+}
+
+export function buildLaunchPartnerPayload(
+  form: { name: string; email: string; phone: string; cityState: string; capitalReadiness: string; trailerStatus: string; experience: string },
+  reference: string,
+  honeypot = ''
+): LaunchPartnerRequestPayload {
+  return {
+    requestType: 'quote',
+    reference,
+    name: form.name.trim(),
+    email: form.email.trim(),
+    phone: form.phone.trim(),
+    equipment: 'RFE Launch Partner ($25K)',
+    notes: [
+      'Source: launch-partner-page',
+      'City & State: ' + form.cityState.trim(),
+      'Capital Readiness: ' + form.capitalReadiness,
+      'Trailer / Box Truck: ' + form.trailerStatus,
+      form.experience.trim() && 'Experience: ' + form.experience.trim(),
+    ]
+      .filter(Boolean)
+      .join('\n'),
+    website: honeypot,
+    source: 'launch-partner-page',
   };
 }
 

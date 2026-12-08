@@ -120,11 +120,64 @@ export function getResponseWindow(urgency: 'standard' | 'urgent'): string {
     : 'Service coordinator response within 1 business day';
 }
 
-export function generateReferenceCode(prefix: 'RFE-Q' | 'RFE-S', sequence: number): string {
+export function generateReferenceCode(prefix: string, sequence: number): string {
   const padded = String(1000 + (sequence % 9000)).padStart(4, '0');
   return `${prefix}-${padded}`;
 }
 
 export function getEquipmentById(id: string): EquipmentItem | undefined {
   return EQUIPMENT_CATALOG.find((item) => item.id === id);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Launch Partner application form                                   */
+/* ------------------------------------------------------------------ */
+
+export interface LaunchPartnerFormInput {
+  name: string;
+  email: string;
+  phone: string;
+  cityState: string;
+  capitalReadiness: string;
+  trailerStatus: string;
+  experience: string;
+}
+
+export interface LaunchPartnerFormErrors {
+  name?: string;
+  email?: string;
+  phone?: string;
+  cityState?: string;
+  capitalReadiness?: string;
+  trailerStatus?: string;
+}
+
+export function validateLaunchPartnerForm(input: LaunchPartnerFormInput): LaunchPartnerFormErrors {
+  const errors: LaunchPartnerFormErrors = {};
+
+  if (input.name.trim().length < 2) {
+    errors.name = 'Enter your name or company contact.';
+  }
+
+  if (!isValidEmail(input.email.trim())) {
+    errors.email = 'Enter a valid email address for your application confirmation.';
+  }
+
+  if (!isValidPhone(input.phone.trim())) {
+    errors.phone = 'Enter a valid 10-digit phone number.';
+  }
+
+  if (input.cityState.trim().length < 2) {
+    errors.cityState = 'Enter your city and state.';
+  }
+
+  if (!input.capitalReadiness) {
+    errors.capitalReadiness = 'Select your capital readiness.';
+  }
+
+  if (!input.trailerStatus) {
+    errors.trailerStatus = 'Select your trailer or truck status.';
+  }
+
+  return errors;
 }
