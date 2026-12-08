@@ -139,7 +139,7 @@ export interface LaunchPartnerFormInput {
   phone: string;
   cityState: string;
   capitalReadiness: string;
-  trailerStatus: string;
+  turnkeyPackageInterest: string;
   experience: string;
 }
 
@@ -149,7 +149,7 @@ export interface LaunchPartnerFormErrors {
   phone?: string;
   cityState?: string;
   capitalReadiness?: string;
-  trailerStatus?: string;
+  turnkeyPackageInterest?: string;
 }
 
 export function validateLaunchPartnerForm(input: LaunchPartnerFormInput): LaunchPartnerFormErrors {
@@ -175,8 +175,8 @@ export function validateLaunchPartnerForm(input: LaunchPartnerFormInput): Launch
     errors.capitalReadiness = 'Select your capital readiness.';
   }
 
-  if (!input.trailerStatus) {
-    errors.trailerStatus = 'Select your trailer or truck status.';
+  if (!input.turnkeyPackageInterest) {
+    errors.turnkeyPackageInterest = 'Select your turnkey package interest.';
   }
 
   return errors;

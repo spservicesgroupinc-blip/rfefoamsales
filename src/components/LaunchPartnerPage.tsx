@@ -13,9 +13,9 @@ const SALES_PHONE_TEL = '2604149691';
 const SITE_URL = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env
   ?.VITE_SITE_URL ?? 'https://rfefoamsales.vercel.app';
 
-const SEO_TITLE = 'RFE $25K Spray Foam Launch Partner (1 Spot Open) | RFE Foam Equipment';
+const SEO_TITLE = 'RFE $24,950 Turnkey Spray Foam Rig & Launch Partner (1 Spot) | RFE Foam Equipment';
 const SEO_DESCRIPTION =
-  'Start your own spray foam company for $25,000 upfront instead of $60,000+. Custom wet-tested RFE rig build, hands-on shop training, and 1–3 year business coaching. 1 spot open.';
+  'Get a full turnkey 7×16 spray foam trailer rig, hands-on shop training, and 12-month business coaching for $24,950 upfront ($48,950 capped total) instead of $60,000+. 1 spot open.';
 
 function scrollToApplication() {
   const target = document.getElementById('partner-application');
@@ -125,7 +125,7 @@ export function LaunchPartnerPage() {
       phone: value('lp-phone'),
       cityState: value('lp-citystate'),
       capitalReadiness: value('lp-capital'),
-      trailerStatus: value('lp-trailer'),
+      turnkeyPackageInterest: value('lp-package'),
       experience: value('lp-experience'),
     };
 
@@ -162,7 +162,7 @@ export function LaunchPartnerPage() {
     `Email: ${receipt?.payload.email ?? ''}`,
     `City & State: ${receipt?.payload.cityState ?? ''}`,
     `Capital Readiness: ${receipt?.payload.capitalReadiness ?? ''}`,
-    `Trailer / Box Truck: ${receipt?.payload.trailerStatus ?? ''}`,
+    `Turnkey Package: ${receipt?.payload.turnkeyPackageInterest ?? ''}`,
     `Experience: ${receipt?.payload.experience ?? 'None provided'}`,
   ].join('\n');
 
@@ -177,15 +177,16 @@ export function LaunchPartnerPage() {
       <section className="lp-hero">
         <div className="lp-eyebrow">
           <span className="lp-pill">
-            <span className="lp-pill-text">1 Spot Open &bull; Temporary Launch Partnership</span>
+            <span className="lp-pill-text">1 Spot Open &bull; Full Turnkey Launch Partnership</span>
           </span>
         </div>
         <h1 id="lp-hero-title" className="lp-h1">
-          Start Your Own Spray Foam Company for $25K — Not $60K+.
+          Get a Full Turnkey Spray Foam Rig + Training for $24,950 Upfront.
         </h1>
         <p className="lp-subhead">
-          Your company name on the rig. We build and wet-test your system in our shop, train you hands-on on the
-          machine and gun, and coach you through bidding and building your business over 1–3 years.
+          Skip the $60,000+ turnkey sticker shock. Your company name on a complete wet-tested 7×16 trailer rig —
+          built in our shop, paired with hands-on machine &amp; gun training and 12 months of business, bidding &amp;
+          launch coaching.
         </p>
         <div className="lp-cta-stack">
           <button
@@ -204,16 +205,16 @@ export function LaunchPartnerPage() {
         </div>
         <div className="lp-metric-strip">
           <div className="lp-metric-card">
-            <span className="lp-metric-big">$25,000</span>
+            <span className="lp-metric-big">$24,950</span>
             <span className="lp-metric-label">Upfront Entry</span>
           </div>
           <div className="lp-metric-card">
-            <span className="lp-metric-big">1–3 Yrs</span>
-            <span className="lp-metric-label">Capped Payoff</span>
+            <span className="lp-metric-big">12 Mos</span>
+            <span className="lp-metric-label">$48,950 Capped Total</span>
           </div>
           <div className="lp-metric-card">
             <span className="lp-metric-big">100%</span>
-            <span className="lp-metric-label">Your Own Brand</span>
+            <span className="lp-metric-label">Turnkey Rig &amp; Brand</span>
           </div>
         </div>
       </section>
@@ -247,15 +248,16 @@ export function LaunchPartnerPage() {
             </ul>
           </article>
           <article className="lp-card lp-card--highlight">
-            <h3 className="lp-card-title">RFE Launch Partner (1 Spot)</h3>
-            <div className="lp-card-big">$25,000</div>
-            <p className="lp-card-note">upfront · bring your own spec-ready trailer or box truck</p>
+            <h3 className="lp-card-title">RFE Full Turnkey Launch Partner (1 Spot)</h3>
+            <div className="lp-card-big">$24,950</div>
+            <p className="lp-card-note">upfront · Full 7×16 turnkey rig included — no hunting for a trailer</p>
+            <p className="lp-card-fine lp-card-fine--highlight">12-Month Fixed Payoff Cap: $48,950 Total Paid</p>
             <ul className="lp-card-list lp-card-list--highlight">
-              <li>Custom-installed, wet-tested RFE rig built in our shop</li>
-              <li>Multi-day hands-on machine, spraying, and gun-rebuild training</li>
-              <li>Direct bidding, setup, and sales coaching from years in the spray foam trade</li>
-              <li>Fixed, capped 1–3 year payoff — once paid, the partnership ends and the rig is yours free and clear</li>
-              <li><strong>Not a franchise:</strong> your company name stays on the rig with zero permanent royalties.</li>
+              <li>Complete turnkey 7×16 dual-axle trailer rig, custom-built and wet-tested in our shop</li>
+              <li>Multi-day hands-on machine, spraying, and full R2 gun-rebuild training</li>
+              <li>12 months of direct bidding, estimating, sales &amp; starter local launch coaching</li>
+              <li>Fixed, capped 12-month payoff ($48,950 total — still $11K–$20K+ below typical turnkey rigs)</li>
+              <li><strong>Not a franchise:</strong> your LLC, your company name on the rig, zero permanent royalties.</li>
             </ul>
           </article>
         </div>
@@ -273,38 +275,41 @@ export function LaunchPartnerPage() {
         <h2 id="lp-included-title" className="lp-h2">What’s Included</h2>
         <div className="lp-card-grid lp-grid-4">
           <article className="lp-card">
-            <h3 className="lp-card-title">Wet-Tested RFE Hardware Build</h3>
+            <h3 className="lp-card-title">Complete Turnkey 7×16 Trailer Rig (Wet-Tested)</h3>
             <p className="lp-card-body">
-              Built around either the <strong>RFE Air Machine</strong> ($7,500 retail, 25 lb/min) or the
-              <strong>RFE RH500 Hydraulic Proportioner</strong> ($18,999 retail, 45 lb/min, 3,000 PSI, up to 310 ft
-              heated hose), paired with the field-serviceable <strong>RFE R2 Air-Purge Spray Gun</strong> ($985 retail)
-              and heated hose ($1,950 per 100 ft retail).
+              Full enclosed <strong>7×16 V-Nose trailer</strong> with upgraded <strong>dual 5,200 lb axles</strong>
+              (10,400 lb capacity) and an <strong>18 kW EFI generator</strong>, built around the field-serviceable
+              <strong>RFE Air Machine</strong> ($7,500 retail, 25 lb/min), <strong>RFE R2 Air-Purge Spray Gun</strong>
+              ($985 retail), and <strong>200 ft heated hose</strong> ($3,900 retail) — installed, plumbed, and
+              wet-tested under thermal load in our shop.
             </p>
             <p className="lp-card-body lp-card-body--small">
-              Default BYOT vehicle spec: clean, empty <strong>10,000+ lb GVWR</strong> trailer or box truck (dual
-              5,200 lb axles recommended, solid 3/4" subfloor).
+              Want higher production? Ask about stepping up to the <strong>RFE RH500 Hydraulic Proportioner</strong>
+              ($18,999 retail, 45 lb/min, 3,000 PSI) plus full custom brand, website &amp; marketing buildout — our
+              Top-Tier Turnkey Launch Package — on your fit call.
             </p>
           </article>
           <article className="lp-card">
             <h3 className="lp-card-title">Hands-On Shop Training</h3>
             <p className="lp-card-body">
-              Real shop-floor training before you leave: startup and shutdown, ratio and temperature control, spraying
-              technique, full R2 gun teardowns and rebuilds, and hose maintenance.
+              Multi-day shop-floor training before you hook up and drive home: startup and shutdown, ratio and
+              temperature control, spraying technique, full R2 gun teardowns and rebuilds, and hose maintenance.
             </p>
           </article>
           <article className="lp-card">
-            <h3 className="lp-card-title">Business &amp; Sales Coaching</h3>
+            <h3 className="lp-card-title">12-Month Business, Bidding &amp; Launch Coaching</h3>
             <p className="lp-card-body">
-              Practical mentorship backed by years in the foam business: measuring and bidding jobs accurately, setting
-              minimum callout pricing, sourcing chemical sets, setting up your local presence, and quoting customers
-              with confidence.
+              Practical mentorship backed by years in the foam business: measuring and bidding jobs accurately,
+              setting minimum callout pricing, sourcing chemical sets, starter local brand/Google Business Profile
+              &amp; quote setup, and quoting customers with confidence.
             </p>
           </article>
           <article className="lp-card">
-            <h3 className="lp-card-title">Capped Payoff &amp; Clean Exit</h3>
+            <h3 className="lp-card-title">12-Month Capped Payoff &amp; Clean Exit</h3>
             <p className="lp-card-body">
-              Exact build spec, total payoff cap, and 1–3 year schedule are locked in writing up front. When the final
-              dollar clears, ownership transfers cleanly to your company.
+              $24,950 upfront with your exact build spec, 12-month schedule, and $48,950 total payoff cap locked in
+              writing up front. When the final dollar clears, the partnership ends and the complete turnkey rig is
+              yours free and clear.
             </p>
           </article>
         </div>
@@ -332,21 +337,21 @@ export function LaunchPartnerPage() {
             <span className="lp-step-number">2</span>
             <div className="lp-step-content">
               <h3 className="lp-step-title">Shop Walkthrough &amp; Written Agreement</h3>
-              <p>Inspect the hardware in person, choose your exact build spec, and review the written Equipment &amp; Coaching Agreement.</p>
+              <p>Inspect the hardware and 7×16 rig build in person, confirm your turnkey tier (Core 12-Month Turnkey or Top-Tier RH500 Full Business Launch), and review the written Equipment &amp; Coaching Agreement.</p>
             </div>
           </li>
           <li className="lp-step">
             <span className="lp-step-number">3</span>
             <div className="lp-step-content">
-              <h3 className="lp-step-title">Rig Build, Wet-Test &amp; Training</h3>
-              <p>Bring your trailer or box truck to our shop. We install, wet-test under thermal load, and train you hands-on.</p>
+              <h3 className="lp-step-title">Turnkey Build, Wet-Test &amp; Shop Training</h3>
+              <p>We build and wet-test your complete trailer rig in our shop, then train you hands-on on the proportioner, spraying, and R2 gun rebuilds before pickup.</p>
             </div>
           </li>
           <li className="lp-step">
             <span className="lp-step-number">4</span>
             <div className="lp-step-content">
-              <h3 className="lp-step-title">Spray &amp; Pay Off Together</h3>
-              <p>Operate under your own company name with scheduled coaching check-ins until the capped balance clears.</p>
+              <h3 className="lp-step-title">Spray &amp; Own Free and Clear in 12 Months</h3>
+              <p>Operate under your own company name with scheduled coaching check-ins until the capped $48,950 balance clears.</p>
             </div>
           </li>
         </ol>
@@ -367,16 +372,16 @@ export function LaunchPartnerPage() {
             <h3 className="lp-card-title">Looking For One Operator Who:</h3>
             <ul className="lp-card-list">
               <li>Already sprays foam (lead sprayer/helper) or runs an adjacent trade (roofing, pole barns, framing, remodeling) and wants their own spray foam business</li>
-              <li>Has <strong>$25,000 upfront</strong> plus <strong>$8,000–$12,000</strong> in separate working capital for first foam sets, PPE, and commercial insurance</li>
-              <li>Owns a tow vehicle and has (or can source) a 10,000+ lb GVWR trailer or box truck</li>
-              <li>Wants to work hard, learn the equipment inside and out, and build their own brand</li>
+              <li>Has <strong>$24,950 upfront</strong> plus <strong>$8,000–$12,000</strong> in separate working capital for first foam sets, PPE, and commercial insurance</li>
+              <li>Owns a capable tow vehicle (3/4-ton or 1-ton truck rated to tow a loaded 7×16 dual-axle rig)</li>
+              <li>Wants to work hard, master the equipment inside and out, and build their own brand</li>
             </ul>
           </article>
           <article className="lp-card lp-card--not-fit">
             <h3 className="lp-card-title">Not a Fit If:</h3>
             <ul className="lp-card-list">
               <li>You are looking for passive income, a hands-off investment, or pre-booked jobs / handed-to-you leads</li>
-              <li>Putting down $25,000 leaves $0 for chemical sets, insurance, and fuel</li>
+              <li>Putting down $24,950 leaves $0 for chemical sets, insurance, and fuel</li>
             </ul>
           </article>
         </div>
@@ -396,30 +401,39 @@ export function LaunchPartnerPage() {
           <details className="lp-faq-item">
             <summary className="lp-faq-summary">Is this a franchise?</summary>
             <p className="lp-faq-answer">
-              No. You run under your own LLC and company name with zero permanent royalties. It is a temporary 1–3
-              year equipment-and-coaching partnership with a fixed payoff cap.
+              No. You run under your own LLC and company name with zero permanent royalties. It is a temporary
+              12-month turnkey equipment-and-coaching partnership with a fixed $48,950 payoff cap.
             </p>
           </details>
           <details className="lp-faq-item">
-            <summary className="lp-faq-summary">Why only one partner right now?</summary>
+            <summary className="lp-faq-summary">Do I need to supply my own trailer?</summary>
             <p className="lp-faq-answer">
-              Building a custom rig, training you hands-on in our shop, and coaching you through your first jobs takes
-              direct owner time. We are taking on one serious partner first rather than running a mass program.
+              No. The $24,950 upfront Launch Partner offer includes the full turnkey 7×16 dual-axle trailer rig
+              built and wet-tested in our shop. You only need a capable tow vehicle.
             </p>
           </details>
           <details className="lp-faq-item">
-            <summary className="lp-faq-summary">What is NOT included in the $25K entry?</summary>
+            <summary className="lp-faq-summary">What is NOT included in the $24,950 upfront entry?</summary>
             <p className="lp-faq-answer">
-              Partner supplies their own trailer/truck (default BYOT build), tow vehicle, foam chemical sets, PPE,
-              commercial insurance, and local ad spend. RFE machines are direct, serviceable workhorses without
-              cellular gateways, auto pressure balancing, or Reactor Connect telemetry.
+              Partner supplies their own tow vehicle, foam chemical sets, PPE, commercial insurance, and local ad
+              spend. RFE machines are direct, serviceable workhorses without cellular gateways, auto pressure
+              balancing, or Reactor Connect telemetry.
             </p>
           </details>
           <details className="lp-faq-item">
-            <summary className="lp-faq-summary">How is the equipment secured during the 1–3 year payoff?</summary>
+            <summary className="lp-faq-summary">Can I step up to the RH500 Hydraulic Proportioner or full branding &amp; marketing buildout?</summary>
             <p className="lp-faq-answer">
-              Every build is documented under a written Equipment Sale &amp; Security Agreement with a UCC-1 filing and
-              required commercial equipment insurance naming RFE as loss payee until final payoff.
+              Yes. Our Core 12-Month Turnkey Launch Partner build ($48,950 cap) uses the RFE Air Machine, and we
+              also offer a Top-Tier Turnkey Launch package built around the RFE RH500 Hydraulic Proportioner
+              (45 lb/min) with full custom brand, website, and marketing buildout. We review both options on your
+              fit call.
+            </p>
+          </details>
+          <details className="lp-faq-item">
+            <summary className="lp-faq-summary">How is the rig secured during the 12-month payoff?</summary>
+            <p className="lp-faq-answer">
+              Every build is documented under a written Equipment Sale &amp; Security Agreement with a UCC-1 filing
+              and required commercial equipment insurance naming RFE as loss payee until final payoff.
             </p>
           </details>
           <details className="lp-faq-item">
@@ -555,10 +569,10 @@ export function LaunchPartnerPage() {
                   <input
                     type="radio"
                     name="lp-capital"
-                    value="have-25k"
+                    value="have-24950"
                     required
                   />
-                  Have $25K + working capital
+                  Have $24,950 + working capital
                 </label>
                 <label className="lp-radio-tile">
                   <input
@@ -581,34 +595,34 @@ export function LaunchPartnerPage() {
               </div>
             </div>
             <div className="lp-field lp-field--radiogroup">
-              <label className="lp-field-label">Trailer / Box Truck Status <span className="lp-required">*</span></label>
-              <div role="radiogroup" aria-label="Trailer / Box Truck Status" className="lp-radio-tiles">
+              <label className="lp-field-label">Turnkey Package Interest <span className="lp-required">*</span></label>
+              <div role="radiogroup" aria-label="Turnkey Package Interest" className="lp-radio-tiles">
                 <label className="lp-radio-tile">
                   <input
                     type="radio"
-                    name="lp-trailer"
-                    value="have-trailer"
+                    name="lp-package"
+                    value="core-turnkey"
                     required
                   />
-                  I have a 10,000+ lb GVWR trailer/truck
+                  12-Mo Turnkey Rig ($24,950 upfront / $48,950 cap)
                 </label>
                 <label className="lp-radio-tile">
                   <input
                     type="radio"
-                    name="lp-trailer"
-                    value="can-source"
+                    name="lp-package"
+                    value="top-tier-rh500"
                     required
                   />
-                  I can source one
+                  Top-Tier RH500 + Full Brand/Marketing Launch
                 </label>
                 <label className="lp-radio-tile">
                   <input
                     type="radio"
-                    name="lp-trailer"
-                    value="discuss-turnkey"
+                    name="lp-package"
+                    value="discuss"
                     required
                   />
-                  Want to discuss turnkey trailer
+                  Not sure yet — discuss on the call
                 </label>
               </div>
             </div>

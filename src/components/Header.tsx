@@ -12,7 +12,7 @@ const navigation = [
   { href: '#our-story', label: 'Our story' },
   { href: '#durability', label: 'Durability' },
   { href: '#service', label: 'Service & repair' },
-  { href: '/launch-partner', label: 'Launch Partner ($25K)', external: true },
+  { href: '/launch-partner', label: 'Launch Partner ($24,950)', external: true },
 ];
 
 function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
@@ -100,7 +100,7 @@ export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'compar
       }}
     >
       <a className="lp-announcement" href="/launch-partner">
-        1 Spot Open: Start Your Spray Foam Co. for $25K →
+        1 Spot Open: Full Turnkey Rig + Training — $24,950 Upfront →
       </a>
       <div className="page-shell header-inner">
         <a className="header-brand" href={onHome ? '#top' : '/#top'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>
@@ -116,7 +116,7 @@ export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'compar
                 aria-current={current ? 'location' : undefined}>
                 {label}
                 {href === '/launch-partner' && (
-                  <span className="header-nav-badge" aria-hidden="true">$25K</span>
+                  <span className="header-nav-badge" aria-hidden="true">$24,950</span>
                 )}
                 {current && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
               </a>

@@ -103,7 +103,7 @@ export function buildServiceRequestPayload(
 }
 
 export function buildLaunchPartnerPayload(
-  form: { name: string; email: string; phone: string; cityState: string; capitalReadiness: string; trailerStatus: string; experience: string },
+  form: { name: string; email: string; phone: string; cityState: string; capitalReadiness: string; turnkeyPackageInterest: string; experience: string },
   reference: string,
   honeypot = ''
 ): LaunchPartnerRequestPayload {
@@ -113,12 +113,12 @@ export function buildLaunchPartnerPayload(
     name: form.name.trim(),
     email: form.email.trim(),
     phone: form.phone.trim(),
-    equipment: 'RFE Launch Partner ($25K)',
+    equipment: 'RFE Full Turnkey Launch Partner ($24,950)',
     notes: [
       'Source: launch-partner-page',
       'City & State: ' + form.cityState.trim(),
       'Capital Readiness: ' + form.capitalReadiness,
-      'Trailer / Box Truck: ' + form.trailerStatus,
+      'Turnkey Package: ' + form.turnkeyPackageInterest,
       form.experience.trim() && 'Experience: ' + form.experience.trim(),
     ]
       .filter(Boolean)
