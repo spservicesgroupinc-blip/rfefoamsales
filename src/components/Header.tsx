@@ -6,13 +6,22 @@ import { MagneticLink, SelectionIndicator } from '../motion/PointerEffects';
 import { useMediaQuery } from '../motion/SiteMotion';
 import { BrandLogo } from './BrandLogo';
 
-const navigation = [
+type NavItem = {
+  href: string;
+  label: string;
+  /* Compact wording shown only in the ≥1024px desktop bar so nothing clips;
+     the full label stays in the mobile drawer and the footer. */
+  shortLabel?: string;
+  external?: boolean;
+};
+
+const navigation: NavItem[] = [
   { href: '#equipment', label: 'Equipment' },
   { href: '#compare', label: 'Compare' },
   { href: '#our-story', label: 'Our story' },
   { href: '#durability', label: 'Durability' },
   { href: '#service', label: 'Service & repair' },
-  { href: '/launch-partner', label: 'Turnkey Partnership', external: true },
+  { href: '/launch-partner', label: 'Turnkey Partnership', shortLabel: 'Turnkey', external: true },
 ];
 
 function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
@@ -110,13 +119,20 @@ export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'compar
         </a>
 
         <nav id="primary-navigation" className="header-nav" aria-label="Primary" data-open={compact && menuOpen} inert={compact && !menuOpen}>
-          {navigation.map(({ href, label, external }, index) => {
+          {navigation.map(({ href, label, shortLabel, external }, index) => {
             const current = onHome ? active === href : page === 'comparison' && href === '#compare';
             const linkHref = external ? href : onHome ? href : `/${href}`;
             return (
               <a key={href} href={linkHref} ref={index === 0 ? firstMenuLink : undefined} onClick={closeAfterNavigation}
                 aria-current={current ? 'location' : undefined}>
-                {label}
+                {shortLabel ? (
+                  <>
+                    <span className="header-nav-label--full">{label}</span>
+                    <span className="header-nav-label--compact">{shortLabel}</span>
+                  </>
+                ) : (
+                  label
+                )}
                 {href === '/launch-partner' && (
                   <span className="header-nav-badge" aria-hidden="true">$24,950</span>
                 )}

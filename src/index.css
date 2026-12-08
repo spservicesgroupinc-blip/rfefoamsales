@@ -337,18 +337,22 @@ img {
   vertical-align: middle;
 }
 
+/* Desktop header container: own tighter gutter so nothing clips on laptop
+   widths (1024-1366px); keeps the site-wide 82.5rem cap so the logo still
+   aligns with page content on wide screens. */
 .header-inner {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  justify-content: space-between;
+  gap: clamp(0.5rem, 1.2vw, 1rem);
+  width: min(82.5rem, calc(100% - clamp(2rem, 5vw, 2.75rem) * 2));
   min-height: calc(var(--header-height) - 1px);
 }
 
 .header-brand {
   display: inline-flex;
   align-items: center;
-  justify-self: start;
+  flex: 0 0 auto; /* shrink-0: the logo can never clip */
 }
 
 .brand-logo {
@@ -368,6 +372,13 @@ img {
   padding: 0.25rem;
   border-radius: 999px;
   background: #ffffff09;
+  flex: 0 1 auto; /* flexible center pill */
+  min-width: 0;
+  margin-inline: auto; /* true centering between brand and actions */
+}
+
+.header-nav-label--compact {
+  display: none;
 }
 
 .header-nav a {
@@ -401,7 +412,7 @@ img {
 .header-actions {
   display: flex;
   align-items: center;
-  justify-self: end;
+  flex: 0 0 auto; /* shrink-0: the red Request-a-quote CTA can never clip */
   gap: 0.55rem;
 }
 
@@ -464,8 +475,6 @@ img {
   }
 
   .header-inner {
-    display: flex;
-    justify-content: space-between;
     gap: 0.375rem;
   }
 
@@ -575,6 +584,35 @@ img {
     border-radius: 2px;
     background: var(--brand-gold);
   }
+}
+
+/* Desktop bar (≥1024px): tightened type/padding so zero elements clip from
+   1024px to 1920px. Full wording stays in the mobile drawer + footer; the
+   desktop bar shows the compact "Turnkey" label + $24,950 badge, and the
+   quote CTA switches to its compact "Quote" label on laptop widths. */
+@media (min-width: 64rem) {
+  .header-nav { gap: 0.5rem; }
+  .header-nav a { padding-inline: 0.3125rem; font-size: 0.75rem; } /* text-xs */
+  .header-nav-badge { margin-left: 0.3rem; padding: 0.05rem 0.3rem; font-size: 0.625rem; }
+  .brand-logo { width: clamp(7.5rem, 9.5vw, 10rem); }
+  .header-nav-label--full { display: none; }
+  .header-nav-label--compact { display: inline; }
+  .header-quote-label { display: none; }
+  .header-quote-compact-label { display: inline; }
+}
+
+/* ≥1280px: room returns — restore the legible text-sm bar and full price badge */
+@media (min-width: 80rem) {
+  .header-nav { gap: 0.875rem; }
+  .header-nav a { padding-inline: 0.625rem; font-size: 0.875rem; } /* text-sm */
+  .header-nav-badge { margin-left: 0.4rem; padding: 0.05rem 0.45rem; font-size: 0.68rem; }
+  .brand-logo { width: clamp(8.5rem, 10.5vw, 10rem); }
+}
+
+/* ≥1440px: full-width room — full quote CTA label returns */
+@media (min-width: 90rem) {
+  .header-quote-label { display: inline; }
+  .header-quote-compact-label { display: none; }
 }
 
 @media (max-width: 47.999rem) {
