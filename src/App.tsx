@@ -6,7 +6,7 @@ import { getComparison } from './data/comparisons';
 import { CARTRIDGE_ARTICLE_PATH, INSIGHTS_PATH } from './data/gunCost';
 import { ByotIntro } from './components/ByotIntro';
 import { Header } from './components/Header';
-import { TurnkeyHeroFadeIn } from './components/TurnkeyHeroFadeIn';
+import { HeroSection } from './components/HeroSection';
 import { OurStorySection } from './components/OurStorySection';
 import { EquipmentShowcase } from './components/EquipmentShowcase';
 import { DurabilitySection } from './components/DurabilitySection';
@@ -184,7 +184,7 @@ export default function App() {
           <LaunchPartnerPage />
         ) : (
           <>
-            <TurnkeyHeroFadeIn />
+            <HeroSection slideshowSuspended={inspectedItem !== null || lightbox !== null} />
             <ByotIntro />
             <LaunchPartnerCallout />
             <CompareSection onOpenComparison={openComparison} />
