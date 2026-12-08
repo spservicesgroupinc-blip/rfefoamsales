@@ -12,7 +12,7 @@ const navigation = [
   { href: '#our-story', label: 'Our story' },
   { href: '#durability', label: 'Durability' },
   { href: '#service', label: 'Service & repair' },
-  { href: '/launch-partner', label: 'Launch Partner ($24,950)', external: true },
+  { href: '/launch-partner', label: 'Turnkey Partnership', external: true },
 ];
 
 function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
@@ -100,7 +100,7 @@ export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'compar
       }}
     >
       <a className="lp-announcement" href="/launch-partner">
-        1 Spot Open: Full Turnkey Rig + Training — $24,950 Upfront →
+        Turnkey Rig Partnership: Full 7×16 Rig + Shop Training — $24,950 Upfront →
       </a>
       <div className="page-shell header-inner">
         <a className="header-brand" href={onHome ? '#top' : '/#top'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>

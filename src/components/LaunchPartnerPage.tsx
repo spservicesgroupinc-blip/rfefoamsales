@@ -13,9 +13,9 @@ const SALES_PHONE_TEL = '2604149691';
 const SITE_URL = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env
   ?.VITE_SITE_URL ?? 'https://rfefoamsales.vercel.app';
 
-const SEO_TITLE = 'RFE $24,950 Turnkey Spray Foam Rig & Launch Partner (1 Spot) | RFE Foam Equipment';
+const SEO_TITLE = 'Turnkey Rig Partnership — $24,950 Upfront | RFE Foam Equipment';
 const SEO_DESCRIPTION =
-  'Get a full turnkey 7×16 spray foam trailer rig, hands-on shop training, and 12-month business coaching for $24,950 upfront ($48,950 capped total) instead of $60,000+. 1 spot open.';
+  'Family-owned Turnkey Rig Partnership from RFE Foam Equipment. Launch your own spray foam company with a wet-tested 7×16 trailer rig, hands-on shop training, and 12-month coaching for $24,950 upfront ($48,950 capped total).';
 
 function scrollToApplication() {
   const target = document.getElementById('partner-application');
@@ -177,16 +177,17 @@ export function LaunchPartnerPage() {
       <section className="lp-hero">
         <div className="lp-eyebrow">
           <span className="lp-pill">
-            <span className="lp-pill-text">1 Spot Open &bull; Full Turnkey Launch Partnership</span>
+            <span className="lp-pill-text">FAMILY-OWNED SHOP &bull; FULL TURNKEY RIG + TRAINING</span>
           </span>
         </div>
         <h1 id="lp-hero-title" className="lp-h1">
-          Get a Full Turnkey Spray Foam Rig + Training for $24,950 Upfront.
+          Turnkey Rig Partnership
         </h1>
         <p className="lp-subhead">
-          Skip the $60,000+ turnkey sticker shock. Your company name on a complete wet-tested 7×16 trailer rig —
-          built in our shop, paired with hands-on machine &amp; gun training and 12 months of business, bidding &amp;
-          launch coaching.
+          Start your own spray foam company for $24,950 upfront — not $60,000+. We’re a family-owned equipment shop
+          that actually cares about people and wants to help you succeed. You get a complete wet-tested 7×16 trailer
+          rig under your own company name, hands-on machine &amp; gun training in our shop, and 12 months of honest
+          bidding and business coaching.
         </p>
         <div className="lp-cta-stack">
           <button
@@ -194,13 +195,13 @@ export function LaunchPartnerPage() {
             type="button"
             onClick={scrollToApplication}
           >
-            Apply for the 1 Partner Spot
+            Request a Partnership Call
           </button>
           <a
             className="lp-button lp-button--secondary"
             href={`tel:${SALES_PHONE_TEL}`}
           >
-            Call Directly: {SALES_PHONE}
+            Call Our Shop Directly: {SALES_PHONE}
           </a>
         </div>
         <div className="lp-metric-strip">
@@ -248,7 +249,7 @@ export function LaunchPartnerPage() {
             </ul>
           </article>
           <article className="lp-card lp-card--highlight">
-            <h3 className="lp-card-title">RFE Full Turnkey Launch Partner (1 Spot)</h3>
+            <h3 className="lp-card-title">RFE Turnkey Rig Partnership</h3>
             <div className="lp-card-big">$24,950</div>
             <p className="lp-card-note">upfront · Full 7×16 turnkey rig included — no hunting for a trailer</p>
             <p className="lp-card-fine lp-card-fine--highlight">12-Month Fixed Payoff Cap: $48,950 Total Paid</p>
@@ -269,7 +270,7 @@ export function LaunchPartnerPage() {
       <section className="lp-included" aria-labelledby="lp-included-title">
         <div className="lp-eyebrow">
           <span className="lp-pill">
-            <span className="lp-pill-text">What the 1 Spot Includes</span>
+            <span className="lp-pill-text">What the Turnkey Rig Partnership Includes</span>
           </span>
         </div>
         <h2 id="lp-included-title" className="lp-h2">What’s Included</h2>
@@ -321,7 +322,7 @@ export function LaunchPartnerPage() {
       <section className="lp-how-it-works" aria-labelledby="lp-how-title">
         <div className="lp-eyebrow">
           <span className="lp-pill">
-            <span className="lp-pill-text">How the 1-Spot Launch Partnership Works</span>
+            <span className="lp-pill-text">How the Turnkey Rig Partnership Works</span>
           </span>
         </div>
         <h2 id="lp-how-title" className="lp-h2">How It Works</h2>
@@ -329,8 +330,8 @@ export function LaunchPartnerPage() {
           <li className="lp-step">
             <span className="lp-step-number">1</span>
             <div className="lp-step-content">
-              <h3 className="lp-step-title">10-Minute Fit Call</h3>
-              <p>Submit the quick form below or call {SALES_PHONE} directly.</p>
+              <h3 className="lp-step-title">Honest 10-Minute Fit Call</h3>
+              <p>Submit the quick form below or call {SALES_PHONE}. You talk directly with our family-owned shop — no pushy sales scripts or call centers.</p>
             </div>
           </li>
           <li className="lp-step">
@@ -363,13 +364,13 @@ export function LaunchPartnerPage() {
       <section className="lp-straight-talk" aria-labelledby="lp-straight-title">
         <div className="lp-eyebrow">
           <span className="lp-pill">
-            <span className="lp-pill-text">Straight Talk About the 1 Spot</span>
+            <span className="lp-pill-text">Straight Talk About the Turnkey Rig Partnership</span>
           </span>
         </div>
-        <h2 id="lp-straight-title" className="lp-h2">Who This 1 Spot Is For</h2>
+        <h2 id="lp-straight-title" className="lp-h2">Who This Partnership Is Built For</h2>
         <div className="lp-card-grid lp-grid-2">
           <article className="lp-card lp-card--fit">
-            <h3 className="lp-card-title">Looking For One Operator Who:</h3>
+            <h3 className="lp-card-title">Built For Hardworking People Who:</h3>
             <ul className="lp-card-list">
               <li>Already sprays foam (lead sprayer/helper) or runs an adjacent trade (roofing, pole barns, framing, remodeling) and wants their own spray foam business</li>
               <li>Has <strong>$24,950 upfront</strong> plus <strong>$8,000–$12,000</strong> in separate working capital for first foam sets, PPE, and commercial insurance</li>
@@ -399,6 +400,15 @@ export function LaunchPartnerPage() {
         <h2 id="lp-faq-title" className="lp-h2">Straight Talk — FAQ</h2>
         <div className="lp-faq-list">
           <details className="lp-faq-item">
+            <summary className="lp-faq-summary">Why does RFE offer a Turnkey Rig Partnership?</summary>
+            <p className="lp-faq-answer">
+              We’re a family-owned business that has spent years in the spray foam trade, and we know firsthand how
+              tough it is for good, hardworking people to come up with $60,000+ upfront and figure everything out on
+              their own. We built this partnership to give committed operators a fair, honest path into their own
+              business — with real shop training and hands-on support from people who actually want to see you win.
+            </p>
+          </details>
+          <details className="lp-faq-item">
             <summary className="lp-faq-summary">Is this a franchise?</summary>
             <p className="lp-faq-answer">
               No. You run under your own LLC and company name with zero permanent royalties. It is a temporary
@@ -408,7 +418,7 @@ export function LaunchPartnerPage() {
           <details className="lp-faq-item">
             <summary className="lp-faq-summary">Do I need to supply my own trailer?</summary>
             <p className="lp-faq-answer">
-              No. The $24,950 upfront Launch Partner offer includes the full turnkey 7×16 dual-axle trailer rig
+              No. The $24,950 upfront partnership includes the full turnkey 7×16 dual-axle trailer rig
               built and wet-tested in our shop. You only need a capable tow vehicle.
             </p>
           </details>
@@ -454,8 +464,8 @@ export function LaunchPartnerPage() {
             <span className="lp-pill-text">60-Second Mobile Application</span>
           </span>
         </div>
-        <h2 id="lp-apply-title" className="lp-h2">Apply for the 1 Launch Partner Spot</h2>
-        <p className="lp-subhead">Takes 60 seconds. Direct owner review — no sales call center.</p>
+        <h2 id="lp-apply-title" className="lp-h2">Apply for the Turnkey Rig Partnership</h2>
+        <p className="lp-subhead">Takes 60 seconds. Goes straight to our family-owned shop — no sales call center, no pressure.</p>
 
         {receipt ? (
           <div className="lp-confirmation" data-status={result?.status ?? 'local'}>
@@ -642,7 +652,7 @@ export function LaunchPartnerPage() {
               className="lp-button lp-button--primary lp-button--full"
               disabled={busy}
             >
-              {busy ? 'Submitting…' : 'Request My Partner Call'}
+              {busy ? 'Submitting…' : 'Request My Partnership Call'}
             </button>
             <p className="lp-form-note">
               Prefer to talk right now?{' '}
