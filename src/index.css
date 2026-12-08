@@ -236,18 +236,62 @@ img {
   display: block;
   text-align: center;
   padding: 0.5rem var(--page-gutter);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: #fff;
   background: #E60012;
   text-decoration: none;
   border-bottom: 1px solid #c4000f;
+  overflow: hidden;
+  animation: lp-announcement-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.lp-announcement .lp-announcement-price {
+  color: #D4AF37;
 }
 
 .lp-announcement:hover {
   background: #c4000f;
+  animation: lp-announcement-pulse 0.4s ease-out forwards;
+}
+
+.lp-announcement:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-announcement {
+    animation: none;
+  }
+  .lp-announcement:hover {
+    animation: none;
+  }
+}
+
+@keyframes lp-announcement-in {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes lp-announcement-pulse {
+  0% {
+    box-shadow: 0 0 0 0 #D4AF3780;
+  }
+  70% {
+    box-shadow: 0 0 0 8px #D4AF3700;
+  }
+  100% {
+    box-shadow: 0 0 0 0 #D4AF3700;
+  }
 }
 
 .header-nav-badge {

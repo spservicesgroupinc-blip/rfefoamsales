@@ -99,8 +99,8 @@ export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'compar
         }
       }}
     >
-      <a className="lp-announcement" href="/launch-partner">
-        Turnkey Rig Partnership: Full 7×16 Rig + Shop Training — $24,950 Upfront →
+      <a className="lp-announcement" href="/launch-partner" aria-label="Business starter 24950">
+        Business starter <span className="lp-announcement-price">24950</span>
       </a>
       <div className="page-shell header-inner">
         <a className="header-brand" href={onHome ? '#top' : '/#top'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>
