@@ -25,8 +25,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% center; /* centers the branded trailer panel on phones */
-  opacity: 0.75;
+  object-position: 60% 24%; /* mobile: frame wrapped trailer prominently in upper visual band */
+  opacity: 1;
+  filter: brightness(1.18) contrast(1.08) saturate(1.08);
   animation: lp-bg-settle 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -36,14 +37,14 @@
     transform: scale(1.05);
   }
   to {
-    opacity: 0.75;
+    opacity: 1;
     transform: scale(1);
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 48rem) {
   .lp-bg-img {
-    object-position: 72% center; /* desktop: reveal the full lit trailer side */
+    object-position: 70% center; /* desktop: frame main wrapped trailer side prominently */
   }
 }
 
@@ -55,27 +56,38 @@
 
 /* --- Eyebrow pill (skewed red with counter-skewed text) --- */
 .lp-eyebrow {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .lp-pill {
   display: inline-block;
+  max-width: 100%;
   background: #E60012;
   border-radius: 2px;
-  padding: 0.28rem 0.9rem;
+  padding: 0.24rem 0.7rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: #fff;
   text-transform: uppercase;
   transform: skewX(-12deg);
   line-height: 1.3;
 }
 
+/* Hero eyebrow stays one clean line on mobile; longer section pills below
+   the hero keep wrapping so they never overflow the shell */
+.lp-hero .lp-pill {
+  white-space: nowrap;
+}
+
 .lp-pill-text {
   display: inline-block;
   transform: skewX(12deg);
+}
+
+.lp-pill-text--desktop {
+  display: none;
 }
 
 /* --- Divider --- */
@@ -89,12 +101,13 @@
 .lp-h1 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.75rem, 9vw, 2.75rem);
-  line-height: 1.08;
+  font-size: clamp(2rem, 8.5vw, 3rem);
+  line-height: 1.04;
   letter-spacing: -0.02em;
   color: #FFFFFF;
-  margin: 0 0 1rem 0;
+  margin: 0 0 0.65rem 0;
   text-wrap: balance;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
 }
 
 .lp-h2 {
@@ -109,11 +122,16 @@
 }
 
 .lp-subhead {
-  color: #D4D4D4;
-  font-size: 1rem;
-  line-height: 1.65;
-  max-width: 28rem;
-  margin: 0 0 1.5rem 0;
+  color: #E5E5E5;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 30rem;
+  margin: 0 0 1rem 0;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+}
+
+.lp-subhead--desktop {
+  display: none;
 }
 
 .lp-card-title {
@@ -171,14 +189,24 @@
   cursor: not-allowed;
 }
 
+/* Gold-outlined call button: desktop-only (mobile sticky bar owns the call
+   CTA), with a dark translucent fill so text stays readable over the bright
+   fender/wheel area of the trailer. */
+.lp-button--desktop-only {
+  display: none;
+}
+
 .lp-button--secondary {
-  background: transparent;
+  background: rgba(8, 8, 10, 0.65);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   border-color: #D4AF37;
   color: #FFFFFF;
   margin-top: 0.75rem;
 }
 
 .lp-button--secondary:hover {
+  background: rgba(8, 8, 10, 0.8);
   border-color: #C9A227;
 }
 
@@ -196,29 +224,41 @@
   width: 100%;
 }
 
-/* --- Hero: transparent to the fixed trailer behind it, with a directional
-       scrim sitting directly behind the copy so white text stays razor-sharp --- */
+/* --- Hero: transparent to the fixed trailer behind it.
+       Mobile: content sits in the lower half so a light top band (10–28%)
+       keeps the wrapped trailer as the first thing visitors see, then the
+       wash deepens behind the short copy. Desktop: directional scrim — dark
+       behind the left copy column, bright trailer on the right. --- */
 .lp-hero {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   min-height: calc(100svh - var(--header-height));
-  padding: 0 var(--page-gutter);
-  /* Layer 1: bottom fade that blends into the Sections 2-7 overlay below.
-     Layer 2: mobile vertical wash (85% / 72% / 90%). */
+  padding: clamp(9rem, 22svh, 14rem) var(--page-gutter) 7.5rem;
+  /* Layer 1: bottom blend into the Sections 2-7 overlay below.
+     Layer 2: light top band → dark wash behind the copy block. */
   background-image:
-    linear-gradient(180deg, rgba(10, 10, 10, 0) 78%, rgba(10, 10, 10, 0.82) 100%),
-    linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.72) 50%, rgba(10, 10, 10, 0.9) 100%);
+    linear-gradient(180deg,
+      rgba(8, 8, 10, 0.12) 0%,
+      rgba(8, 8, 10, 0.28) 26%,
+      rgba(8, 8, 10, 0.78) 46%,
+      rgba(8, 8, 10, 0.90) 72%,
+      rgba(8, 8, 10, 0.84) 100%);
   background-repeat: no-repeat;
 }
 
-/* Desktop hero: dark wash behind the left-aligned copy, trailer revealed
-   across the right side of the hero. */
-@media (min-width: 64rem) {
+/* Desktop hero: light bottom edge fade behind the stat cards + directional
+   left-to-right scrim per the visual spec. */
+@media (min-width: 48rem) {
   .lp-hero {
     background-image:
-      linear-gradient(180deg, rgba(10, 10, 10, 0) 78%, rgba(10, 10, 10, 0.82) 100%),
-      linear-gradient(90deg, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.75) 52%, rgba(10, 10, 10, 0.2) 100%);
+      linear-gradient(180deg, rgba(8, 8, 10, 0) 72%, rgba(8, 8, 10, 0.25) 86%, rgba(8, 8, 10, 0.82) 100%),
+      linear-gradient(90deg,
+        rgba(8, 8, 10, 0.88) 0%,
+        rgba(8, 8, 10, 0.72) 38%,
+        rgba(8, 8, 10, 0.35) 52%,
+        rgba(8, 8, 10, 0.08) 68%,
+        rgba(8, 8, 10, 0.15) 100%);
   }
 }
 
@@ -271,6 +311,49 @@
   color: #B9B9B9;
   line-height: 1.3;
   margin-top: 0.2rem;
+}
+
+/* --- Scroll-down cue: signals more content below the mobile fold --- */
+.lp-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  color: #D4AF37;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lp-scroll-cue:hover {
+  color: #FFFFFF;
+}
+
+.lp-scroll-cue svg {
+  animation: lp-cue-nudge 2.2s ease-in-out infinite;
+}
+
+@keyframes lp-cue-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-scroll-cue svg {
+    animation: none;
+  }
+}
+
+/* Anchor target for the scroll cue clears the sticky header */
+#lp-comparison-title {
+  scroll-margin-top: calc(var(--header-height) + 2.75rem);
 }
 
 /* --- Comparison cards --- */
@@ -757,7 +840,28 @@
   }
 
   .lp-hero {
-    padding: 0 var(--page-gutter);
+    justify-content: center;
+    padding: 2rem var(--page-gutter);
+  }
+
+  .lp-pill-text--mobile {
+    display: none;
+  }
+
+  .lp-pill-text--desktop {
+    display: inline-block;
+  }
+
+  .lp-subhead--mobile {
+    display: none;
+  }
+
+  .lp-subhead--desktop {
+    display: block;
+  }
+
+  .lp-button--desktop-only {
+    display: inline-flex;
   }
 
   .lp-metric-strip {

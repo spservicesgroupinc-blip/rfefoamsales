@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Phone } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Phone } from 'lucide-react';
 import {
   buildLaunchPartnerPayload,
   submitInfoRequest,
@@ -190,13 +190,17 @@ export function LaunchPartnerPage() {
         <div className="page-shell">
           <div className="lp-eyebrow">
             <span className="lp-pill">
-              <span className="lp-pill-text">FAMILY-OWNED SHOP &bull; FULL TURNKEY RIG + TRAINING</span>
+              <span className="lp-pill-text lp-pill-text--mobile">TURNKEY RIG + TRAINING &bull; FAMILY-OWNED</span>
+              <span className="lp-pill-text lp-pill-text--desktop">FAMILY-OWNED SHOP &bull; FULL TURNKEY RIG + TRAINING</span>
             </span>
           </div>
           <h1 id="lp-hero-title" className="lp-h1">
             Turnkey Rig Partnership
           </h1>
-          <p className="lp-subhead">
+          <p className="lp-subhead lp-subhead--mobile">
+            Launch your own spray foam company for $24,950 upfront — not $60K+. Complete 7×16 rig, hands-on training &amp; 12-month coaching.
+          </p>
+          <p className="lp-subhead lp-subhead--desktop">
             Start your own spray foam company for $24,950 upfront — not $60,000+. We’re a family-owned equipment shop
             that actually cares about people and wants to help you succeed. You get a complete wet-tested 7×16 trailer
             rig under your own company name, hands-on machine &amp; gun training in our shop, and 12 months of honest
@@ -211,7 +215,7 @@ export function LaunchPartnerPage() {
               Request a Partnership Call
             </button>
             <a
-              className="lp-button lp-button--secondary"
+              className="lp-button lp-button--secondary lp-button--desktop-only"
               href={`tel:${SALES_PHONE_TEL}`}
             >
               Call Our Shop Directly: {SALES_PHONE}
@@ -231,6 +235,10 @@ export function LaunchPartnerPage() {
               <span className="lp-metric-label">Turnkey Rig &amp; Brand</span>
             </div>
           </div>
+          <a className="lp-scroll-cue" href="#lp-comparison-title">
+            <span>See how it compares</span>
+            <ChevronDown size={16} aria-hidden="true" />
+          </a>
         </div>
       </section>
 
