@@ -7,7 +7,7 @@ export function LaunchPartnerCallout() {
       <div className="lp-callout-inner">
         <div className="lp-callout-copy">
           <p id="lp-callout-title" className="lp-callout-kicker">
-            Want a full turnkey 7×16 trailer rig, hands-on shop training, and 12-month coaching from a family-owned
+            Want a full turnkey 7×16 trailer rig, hands-on shop training, and 12–48 month coaching from a family-owned
             shop that actually wants to see you succeed?
           </p>
           <p className="lp-callout-text">

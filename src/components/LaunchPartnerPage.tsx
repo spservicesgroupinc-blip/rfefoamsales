@@ -15,7 +15,7 @@ const SITE_URL = (import.meta as ImportMeta & { env?: Record<string, string | un
 
 const SEO_TITLE = 'Turnkey Rig Partnership — $24,950 Upfront | RFE Foam Equipment';
 const SEO_DESCRIPTION =
-  'Family-owned Turnkey Rig Partnership from RFE Foam Equipment. Launch your own spray foam company with a wet-tested 7×16 trailer rig, hands-on shop training, and 12-month coaching for $24,950 upfront ($48,950 capped total).';
+  'Family-owned Turnkey Rig Partnership from RFE Foam Equipment. Launch your own spray foam company with a wet-tested 7×16 trailer rig, hands-on shop training, and 12–48 month coaching for $24,950 upfront with flexible partnership terms.';
 
 function scrollToApplication() {
   const target = document.getElementById('partner-application');
@@ -198,12 +198,12 @@ export function LaunchPartnerPage() {
             Turnkey Rig Partnership
           </h1>
           <p className="lp-subhead lp-subhead--mobile">
-            Launch your own spray foam company for $24,950 upfront — not $60K+. Complete 7×16 rig, hands-on training &amp; 12-month coaching.
+            Launch your own spray foam company for $24,950 upfront — not $60K+. Complete 7×16 rig, hands-on training &amp; 12–48 month coaching.
           </p>
           <p className="lp-subhead lp-subhead--desktop">
-            Start your own spray foam company for $24,950 upfront — not $60,000+. We’re a family-owned equipment shop
+            Start your own spray foam company for $24,950 upfront — not $60,000+. We're a family-owned equipment shop
             that actually cares about people and wants to help you succeed. You get a complete wet-tested 7×16 trailer
-            rig under your own company name, hands-on machine &amp; gun training in our shop, and 12 months of honest
+            rig under your own company name, hands-on machine &amp; gun training in our shop, and 12–48 months of honest
             bidding and business coaching.
           </p>
           <div className="lp-cta-stack">
@@ -227,8 +227,8 @@ export function LaunchPartnerPage() {
               <span className="lp-metric-label">Upfront Entry</span>
             </div>
             <div className="lp-metric-card">
-              <span className="lp-metric-big">12 Mos</span>
-              <span className="lp-metric-label">$48,950 Capped Total</span>
+              <span className="lp-metric-big">12–48 Mos</span>
+              <span className="lp-metric-label">Flexible Term</span>
             </div>
             <div className="lp-metric-card">
               <span className="lp-metric-big">100%</span>
@@ -277,12 +277,12 @@ export function LaunchPartnerPage() {
                 <h3 className="lp-card-title">RFE Turnkey Rig Partnership</h3>
                 <div className="lp-card-big">$24,950</div>
                 <p className="lp-card-note">upfront · Full 7×16 turnkey rig included — no hunting for a trailer</p>
-                <p className="lp-card-fine lp-card-fine--highlight">12-Month Fixed Payoff Cap: $48,950 Total Paid</p>
+                <p className="lp-card-fine lp-card-fine--highlight">12–48 Month Flexible Partnership Term</p>
                 <ul className="lp-card-list lp-card-list--highlight">
                   <li>Complete turnkey 7×16 dual-axle trailer rig, custom-built and wet-tested in our shop</li>
                   <li>Multi-day hands-on machine, spraying, and full R2 gun-rebuild training</li>
-                  <li>12 months of direct bidding, estimating, sales &amp; starter local launch coaching</li>
-                  <li>Fixed, capped 12-month payoff ($48,950 total — still $11K–$20K+ below typical turnkey rigs)</li>
+                  <li>12–48 months of direct bidding, estimating, sales &amp; starter local launch coaching</li>
+                  <li>Flexible 12–48 month payoff terms structured around your ramp-up — clear terms with no mystery fees</li>
                   <li><strong>Not a franchise:</strong> your LLC, your company name on the rig, zero permanent royalties.</li>
                 </ul>
               </article>
@@ -323,7 +323,7 @@ export function LaunchPartnerPage() {
                 </p>
               </article>
               <article className="lp-card">
-                <h3 className="lp-card-title">12-Month Business, Bidding &amp; Launch Coaching</h3>
+                <h3 className="lp-card-title">12–48 Month Business, Bidding &amp; Launch Coaching</h3>
                 <p className="lp-card-body">
                   Practical mentorship backed by years in the foam business: measuring and bidding jobs accurately,
                   setting minimum callout pricing, sourcing chemical sets, starter local brand/Google Business Profile
@@ -331,11 +331,10 @@ export function LaunchPartnerPage() {
                 </p>
               </article>
               <article className="lp-card">
-                <h3 className="lp-card-title">12-Month Capped Payoff &amp; Clean Exit</h3>
+                <h3 className="lp-card-title">Flexible Payoff &amp; Clean Exit</h3>
                 <p className="lp-card-body">
-                  $24,950 upfront with your exact build spec, 12-month schedule, and $48,950 total payoff cap locked in
-                  writing up front. When the final dollar clears, the partnership ends and the complete turnkey rig is
-                  yours free and clear.
+                  $24,950 upfront with your exact build spec, flexible 12–48 month payoff schedule tailored to your ramp-up.
+                  When the final dollar clears, the partnership ends and the complete turnkey rig is yours free and clear.
                 </p>
               </article>
             </div>
@@ -363,7 +362,7 @@ export function LaunchPartnerPage() {
                 <span className="lp-step-number">2</span>
                 <div className="lp-step-content">
                   <h3 className="lp-step-title">Shop Walkthrough &amp; Written Agreement</h3>
-                  <p>Inspect the hardware and 7×16 rig build in person, confirm your turnkey tier (Core 12-Month Turnkey or Top-Tier RH500 Full Business Launch), and review the written Equipment &amp; Coaching Agreement.</p>
+                  <p>Inspect the hardware and 7×16 rig build in person, confirm your turnkey tier (Core 12–48 Month Turnkey or Top-Tier RH500 Full Business Launch), and review the written Equipment &amp; Coaching Agreement.</p>
                 </div>
               </li>
               <li className="lp-step">
@@ -376,8 +375,8 @@ export function LaunchPartnerPage() {
               <li className="lp-step">
                 <span className="lp-step-number">4</span>
                 <div className="lp-step-content">
-                  <h3 className="lp-step-title">Spray &amp; Own Free and Clear in 12 Months</h3>
-                  <p>Operate under your own company name with scheduled coaching check-ins until the capped $48,950 balance clears.</p>
+                  <h3 className="lp-step-title">Spray &amp; Own Free and Clear in 12–48 Months</h3>
+                  <p>Operate under your own company name with scheduled coaching check-ins until the balance clears.</p>
                 </div>
               </li>
             </ol>
@@ -437,7 +436,7 @@ export function LaunchPartnerPage() {
                 <summary className="lp-faq-summary">Is this a franchise?</summary>
                 <p className="lp-faq-answer">
                   No. You run under your own LLC and company name with zero permanent royalties. It is a temporary
-                  12-month turnkey equipment-and-coaching partnership with a fixed $48,950 payoff cap.
+                  turnkey equipment-and-coaching partnership with a flexible 12–48 month payoff term.
                 </p>
               </details>
               <details className="lp-faq-item">
@@ -458,14 +457,14 @@ export function LaunchPartnerPage() {
               <details className="lp-faq-item">
                 <summary className="lp-faq-summary">Can I step up to the RH500 Hydraulic Proportioner or full branding &amp; marketing buildout?</summary>
                 <p className="lp-faq-answer">
-                  Yes. Our Core 12-Month Turnkey Launch Partner build ($48,950 cap) uses the RFE Air Machine, and we
+                  Yes. Our Core 12–48 Month Turnkey Launch Partner build ($24,950 upfront) uses the RFE Air Machine, and we
                   also offer a Top-Tier Turnkey Launch package built around the RFE RH500 Hydraulic Proportioner
                   (45 lb/min) with full custom brand, website, and marketing buildout. We review both options on your
                   fit call.
                 </p>
               </details>
               <details className="lp-faq-item">
-                <summary className="lp-faq-summary">How is the rig secured during the 12-month payoff?</summary>
+                <summary className="lp-faq-summary">How is the rig secured during the 12–48 month payoff?</summary>
                 <p className="lp-faq-answer">
                   Every build is documented under a written Equipment Sale &amp; Security Agreement with a UCC-1 filing
                   and required commercial equipment insurance naming RFE as loss payee until final payoff.
@@ -639,7 +638,7 @@ export function LaunchPartnerPage() {
                         value="core-turnkey"
                         required
                       />
-                      12-Mo Turnkey Rig ($24,950 upfront / $48,950 cap)
+                      12–48 Mo Turnkey Rig ($24,950 upfront)
                     </label>
                     <label className="lp-radio-tile">
                       <input

@@ -829,6 +829,33 @@
   }
 }
 
+/* Mobile metric fit: "12–48 Mos" is wider than "12 Mos", so scale the big
+   value down slightly and nowrap it so all 3 stat cards keep one clean,
+   aligned value line at 390px (and down to 320px). Measured "12–48 Mos" in
+   Barlow Condensed 800 ≈ 3.73em → 18.3px @ 390px ≈ 68px, inside a ~72px box. */
+@media (max-width: 47.999rem) {
+  .lp-metric-card {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .lp-metric-big {
+    font-size: clamp(0.9375rem, 4.7vw, 2rem);
+    white-space: nowrap;
+  }
+}
+
+/* Ultra-narrow phones (≤360px): trim card padding and pin the value size so
+   "12–48 Mos" always sits on one clean line without painting over the border. */
+@media (max-width: 22.5rem) {
+  .lp-metric-card {
+    padding: 0.75rem 0.4rem;
+  }
+
+  .lp-metric-big {
+    font-size: 0.875rem;
+  }
+}
+
 .lp-apply {
   scroll-margin-top: 3.5rem;
 }
