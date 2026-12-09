@@ -79,6 +79,8 @@ Never invent prices, specs, warranties, APRs, SLAs, or testimonials; use `[REQUE
 
 **RFE BYOT (Bring Your Own Truck/Trailer) Drop-In — Starting from $25,995:** Pre-plumbed, wet-tested drop-in skid (Air or RH500), installed in a spec-ready rig or shipped nationwide as a forkliftable skid. Min. vehicle spec: **10,000 lb GVWR (dual 5,200 lb axles), clean box, 3/4" subfloor**.
 
+**Turnkey Rig Partnership (`/launch-partner`, LIVE — owner-confirmed Dec 9, 2026):** Upfront entry **$24,950**; flexible **12–48 month** partnership/payoff term (never state a fixed 12-month term). Includes the complete wet-tested 7×16 V-nose dual-axle trailer rig (Air Machine + R2 gun + 200 ft heated hose + 18 kW EFI generator), multi-day hands-on shop training, and 12–48 month bidding/estimating/launch coaching. "**Not a franchise**": partner's own LLC and company name on the rig, zero permanent royalties. Top-Tier RH500 + full brand/marketing launch: price unpublished — quote on the fit call. The retired fixed "**$48,950 capped total payoff**" figure and any monthly payment math derived from it are NEVER-publish (internal only; removed from all public assets Dec 9, 2026).
+
 **Transfer Pumps:** `[REQUEST WRITTEN QUOTE]` (2:1 transfer pumps available; price NOT published — never invent a price).
 
 ---
