@@ -88,13 +88,7 @@ export function LaunchPartnerPage() {
   }, [receipt]);
 
   useEffect(() => {
-    const previousTitle = document.title;
     injectSeoMetadata();
-    return () => {
-      // Pane titles are owned by AppPager; only drop this page's JSON-LD.
-      document.getElementById('lp-json-ld')?.remove();
-      void previousTitle;
-    };
   }, []);
 
   async function deliver(payload: LaunchPartnerFormInput) {

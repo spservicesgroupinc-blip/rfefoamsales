@@ -102,10 +102,14 @@ export default function ByotPage() {
   const [configuration, setConfiguration] = useState<'byot' | 'turnkey'>('byot');
   const [selection, setSelection] = useState<RigSelection>({ machine: 'rh500', configuration: 'byot' });
   useEffect(() => {
-    // Pane titles are owned by AppPager; this page only handles its deep-hash.
+    const previous = document.title;
+    document.title = 'RFE BYOT Spray Foam Rigs | RFE Foam Equipment';
     if (window.location.hash === '#byot-quote' || window.location.hash === '#byot-packages') {
       document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
     }
+    return () => {
+      document.title = previous;
+    };
   }, []);
   function choose(choice: RigSelection) {
     setSelection(choice);
