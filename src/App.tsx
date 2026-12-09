@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { ArrowUpRight, Home as HomeIcon, Rocket, SlidersHorizontal, Truck } from 'lucide-react';
 import type { EquipmentItem } from './data/equipment';
 import { EQUIPMENT_CATALOG } from './data/equipment';
 import { getComparison } from './data/comparisons';
@@ -17,11 +18,16 @@ import { CompareSection } from './components/CompareSection';
 import { ComparisonPage } from './components/ComparisonPage';
 import { ImageLightbox } from './components/ImageLightbox';
 import type { LightboxImage } from './components/ImageLightbox';
-import { MobileStickyCta } from './components/MobileStickyCta';
 import { Footer } from './components/Footer';
 import { InsightsTeaser } from './components/InsightsTeaser';
 import { LaunchPartnerPage } from './components/LaunchPartnerPage';
 import { LaunchPartnerCallout } from './components/LaunchPartnerCallout';
+import { AppPager } from './components/AppPager';
+import type { SwipePane } from './components/AppPager';
+import { RigConfigurator } from './components/RigConfigurator';
+import { QuoteDrawer } from './swipe/QuoteDrawer';
+import { SwipeProvider } from './swipe/SwipeProvider';
+import { isPaneRoute, useAppRoute } from './swipe/swipeCore';
 
 const ByotPage = lazy(() => import('./components/Byot'));
 const InsightsPage = lazy(() => import('./components/Insights'));
@@ -29,6 +35,10 @@ const InsightsPage = lazy(() => import('./components/Insights'));
 function comparisonFromLocation(): string | null {
   const slug = window.location.pathname.replace(/^\/compare\/?/, '').replace(/\/$/, '');
   return window.location.pathname.startsWith('/compare/') && getComparison(slug) ? slug : null;
+}
+
+function LazyPane({ children, fallback }: { children: ReactNode; fallback: ReactNode }) {
+  return <Suspense fallback={fallback}>{children}</Suspense>;
 }
 
 export default function App() {
@@ -42,6 +52,9 @@ export default function App() {
   const [comparisonSlug, setComparisonSlug] = useState<string | null>(comparisonFromLocation);
   const [lightbox, setLightbox] = useState<{ image: LightboxImage; equipmentItem?: EquipmentItem } | null>(null);
   const routeFocus = useRef<'comparison-title' | 'compare' | 'quote-form' | `compare-link-${string}` | null>(null);
+
+  // Re-render on pane pushes/pops so route-derived branches stay fresh.
+  const route = useAppRoute();
 
   useEffect(() => {
     function sync() {
@@ -163,56 +176,106 @@ export default function App() {
     );
   }
 
-  const path = window.location.pathname.replace(/\/$/, '');
-  const isByot = path === '/byot';
+  const path = route.replace(/\/$/, '') || '/';
   const isArticle = path === CARTRIDGE_ARTICLE_PATH;
   const inInsights = isArticle || path === INSIGHTS_PATH;
+  const isByot = path === '/byot';
   const isLaunchPartner = path === '/launch-partner';
+  const onPaneDeck = isPaneRoute(path) && !inInsights;
+
+  const panes: SwipePane[] = [
+    {
+      id: 'home',
+      label: 'Home',
+      shortLabel: 'Home',
+      title: 'RFE Foam Equipment | Direct Sales, Parts & Repair',
+      icon: HomeIcon,
+      render: () => (
+        <>
+          <HeroSection slideshowSuspended={inspectedItem !== null || lightbox !== null} />
+          <ByotIntro />
+          <LaunchPartnerCallout />
+          <CompareSection onOpenComparison={openComparison} />
+          <EquipmentShowcase
+            onSelectForQuote={quoteEquipment}
+            onRequestBundleQuote={selectQuoteOption}
+            onInspectSpecs={setInspectedItem}
+            onInspectImage={inspectEquipmentImage}
+          />
+          <OurStorySection slideshowSuspended={inspectedItem !== null || lightbox !== null} />
+          <InsightsTeaser homepage />
+          <DurabilitySection />
+          <ServiceRequestSection selection={serviceSelection} />
+          <QuoteRequestSection selection={quoteSelection} />
+        </>
+      ),
+    },
+    {
+      id: 'rig-configurator',
+      label: 'Rig Configurator',
+      shortLabel: 'Build',
+      title: 'Rig Configurator — Build Your Spray Rig | RFE Foam Equipment',
+      icon: SlidersHorizontal,
+      render: (active) => <RigConfigurator active={active} />,
+    },
+    {
+      id: 'launch-partner',
+      label: 'Business Starter',
+      shortLabel: 'Starter',
+      title: 'Turnkey Rig Partnership — $24,950 Upfront | RFE Foam Equipment',
+      icon: Rocket,
+      render: () => <LaunchPartnerPage />,
+    },
+    {
+      id: 'byot',
+      label: 'RFE BYOT',
+      shortLabel: 'BYOT',
+      title: 'RFE BYOT Spray Foam Rigs | RFE Foam Equipment',
+      icon: Truck,
+      render: () => (
+        <LazyPane fallback={<p className="page-shell section-space" role="status">Loading RFE BYOT packages…</p>}>
+          <ByotPage />
+        </LazyPane>
+      ),
+    },
+  ];
+
+  const headerPage = isByot ? 'byot' : inInsights ? 'insights' : isLaunchPartner ? 'launch-partner' : 'home';
+
+  function renderMain(): ReactNode {
+    if (inInsights) {
+      return (
+        <LazyPane fallback={<div className="insights"><p className="page-shell section-space" role="status">Loading insights…</p></div>}>
+          <InsightsPage article={isArticle} />
+        </LazyPane>
+      );
+    }
+    return <AppPager panes={panes} />;
+  }
 
   return (
-    <div id="top" className={isByot ? 'byot-route' : undefined}>
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header page={isByot ? 'byot' : inInsights ? 'insights' : isLaunchPartner ? 'launch-partner' : 'home'} />
-      <main id="main-content" tabIndex={-1}>
-        {isByot ? (
-          <Suspense fallback={<p className="page-shell section-space" role="status">Loading RFE BYOT packages…</p>}><ByotPage /></Suspense>
-        ) : inInsights ? (
-          <Suspense fallback={<div className="insights"><p className="page-shell section-space" role="status">Loading insights…</p></div>}>
-            <InsightsPage article={isArticle} />
-          </Suspense>
-        ) : isLaunchPartner ? (
-          <LaunchPartnerPage />
-        ) : (
-          <>
-            <HeroSection slideshowSuspended={inspectedItem !== null || lightbox !== null} />
-            <ByotIntro />
-            <LaunchPartnerCallout />
-            <CompareSection onOpenComparison={openComparison} />
-            <EquipmentShowcase
-              onSelectForQuote={quoteEquipment}
-              onRequestBundleQuote={selectQuoteOption}
-              onInspectSpecs={setInspectedItem}
-              onInspectImage={inspectEquipmentImage}
-            />
-            <OurStorySection slideshowSuspended={inspectedItem !== null || lightbox !== null} />
-            <InsightsTeaser homepage />
-            <DurabilitySection />
-            <ServiceRequestSection selection={serviceSelection} />
-            <QuoteRequestSection selection={quoteSelection} />
-            <MobileStickyCta />
-          </>
+    <SwipeProvider
+      onRequestQuote={selectQuoteOption}
+      gesturesEnabled={inspectedItem === null && lightbox === null}
+    >
+      <div id="top" className={isByot && !onPaneDeck ? 'byot-route' : undefined}>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <Header page={headerPage} />
+        <main id="main-content" tabIndex={-1}>
+          {renderMain()}
+        </main>
+        <Footer awayFromHome={inInsights} />
+        {onPaneDeck && <QuoteDrawer />}
+        {inspectedItem && (
+          <EquipmentSpecModal
+            item={inspectedItem}
+            onClose={() => setInspectedItem(null)}
+            onQuoteItem={quoteEquipment}
+            onServiceItem={serviceEquipment}
+          />
         )}
-      </main>
-      <Footer awayFromHome={inInsights || isByot} />
-      {inspectedItem && (
-        <EquipmentSpecModal
-          item={inspectedItem}
-          onClose={() => setInspectedItem(null)}
-          onQuoteItem={quoteEquipment}
-          onServiceItem={serviceEquipment}
-        />
-      )}
-      {renderLightbox()}
-    </div>
+        {renderLightbox()}
+      </div>
+    </SwipeProvider>
   );
 }

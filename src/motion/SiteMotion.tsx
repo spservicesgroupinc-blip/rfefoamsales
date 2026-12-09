@@ -12,6 +12,18 @@ const desktopQuery = '(min-width: 54rem) and (hover: hover) and (pointer: fine) 
 const MotionPreferences = createContext({ reduced: false, desktop: false });
 const loadMotionFeatures = () => import('./motionFeatures').then(({ default: features }) => features);
 
+let activeLenis: Lenis | null = null;
+
+/**
+ * Scroll reset that stays correct on desktop, where Lenis smooths the
+ * window scroll. Going through Lenis keeps its internal animatedScroll in
+ * sync; elsewhere a native instant scroll is used.
+ */
+export function scrollToTopImmediate(target = 0): void {
+  if (activeLenis) activeLenis.scrollTo(target, { immediate: true });
+  else window.scrollTo({ top: target, behavior: 'instant' });
+}
+
 export function useMediaQuery(query: string) {
   const subscribe = useCallback((notify: () => void) => {
     const media = window.matchMedia(query);
@@ -45,6 +57,7 @@ export function SiteMotion({ children }: { children: ReactNode }) {
     if (!desktop) return;
 
     const lenis = new Lenis({ lerp: 0.085 });
+    activeLenis = lenis;
     const stopInertia = () => {
       if (lenis.isScrolling === 'smooth') lenis.scrollTo(lenis.actualScroll, { immediate: true });
     };
@@ -59,6 +72,7 @@ export function SiteMotion({ children }: { children: ReactNode }) {
     gsap.ticker.add(update);
 
     return () => {
+      activeLenis = null;
       gsap.ticker.remove(update);
       gsap.ticker.lagSmoothing(500, 33);
       unsubscribe();
