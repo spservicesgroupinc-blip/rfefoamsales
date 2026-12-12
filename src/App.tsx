@@ -81,7 +81,7 @@ export default function App() {
   }
 
   function closeComparison(destination: 'compare' | 'quote-form') {
-    window.history.pushState({}, '', `/#${destination}`);
+    window.history.pushState({}, '', `/equipment#${destination}`);
     routeFocus.current = destination;
     setComparisonSlug(null);
   }
@@ -167,7 +167,7 @@ export default function App() {
   const isByot = path === '/byot';
   const isArticle = path === CARTRIDGE_ARTICLE_PATH;
   const inInsights = isArticle || path === INSIGHTS_PATH;
-  const isLaunchPartner = path === '/launch-partner';
+  const isLaunchPartner = path === '' || path === '/launch-partner';
 
   return (
     <div id="top" className={isByot ? 'byot-route' : undefined}>

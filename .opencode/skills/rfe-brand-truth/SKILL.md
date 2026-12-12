@@ -86,7 +86,7 @@ Use the [companion app UI specification](../../../docs/rfe-companion-app-ui.md) 
 
 **RFE BYOT (Bring Your Own Truck/Trailer) Drop-In — Starting from $25,995:** Pre-plumbed, wet-tested drop-in skid (Air or RH500), installed in a spec-ready rig or shipped nationwide as a forkliftable skid. Min. vehicle spec: **10,000 lb GVWR (dual 5,200 lb axles), clean box, 3/4" subfloor**.
 
-### Turnkey Rig Partnership · /launch-partner
+### Turnkey Rig Partnership · homepage at `/`
 
 Owner-confirmed December 9, 2026. This specific offer is separate from a general financing program.
 

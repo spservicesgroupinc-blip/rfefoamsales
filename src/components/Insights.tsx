@@ -121,8 +121,8 @@ export default function InsightsPage({ article }: { article: boolean }) {
             <h2 id="field-service">Why easy-to-work-on wins in the field</h2>
             <p>Keep the wear parts your crew can replace on the truck. With accessible side seals and replaceable O-rings, a worn part doesn’t have to mean waiting on a $235–$275 sealed assembly. When you need help matching a part or sorting out a repair, you can talk to the technicians at our family-owned shop.</p>
             <div className="insights-actions">
-              <a className="button button--primary" href={`/?equipment=${rfeGun.id}#quote-form`}>Get a quote for the {rfePrice} RFE gun</a>
-              <a className="insights-link" href="/#quote-form">Talk to the Shop <ArrowRight size={18} aria-hidden="true" /></a>
+              <a className="button button--primary" href={`/equipment?equipment=${rfeGun.id}#quote-form`}>Get a quote for the {rfePrice} RFE gun</a>
+              <a className="insights-link" href="/equipment#quote-form">Talk to the Shop <ArrowRight size={18} aria-hidden="true" /></a>
             </div>
           </div>
           <img src={rfeGun.image} alt={rfeGun.imageAlt} loading="lazy" decoding="async" />

@@ -21,16 +21,25 @@ const navigation: NavItem[] = [
   { href: '#service', label: 'Service & repair' },
   { href: '#our-story', label: 'Our story' },
   { href: '#durability', label: 'Durability' },
-  { href: '/launch-partner', label: 'Turnkey Partnership', shortLabel: 'Turnkey', external: true },
+  { href: '/', label: 'Turnkey Partnership', shortLabel: 'Turnkey', external: true },
 ];
 
-function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
+const partnerNavigation: NavItem[] = [
+  { href: '#launch-partner', label: 'Overview' },
+  { href: '#how-it-works', label: 'How it works' },
+  { href: '#packages', label: 'Packages' },
+  { href: '#partner-faq', label: 'FAQ' },
+  { href: '#partner-application', label: 'Request a call' },
+  { href: '/equipment', label: 'Equipment', external: true },
+];
+
+function useActiveNavigation(headerRef: RefObject<HTMLElement | null>, links: NavItem[]) {
   const [active, setActive] = useState<string>();
 
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
-    const sections = navigation.flatMap(({ href }) => {
+    const sections = links.flatMap(({ href }) => {
       const section = document.getElementById(href.slice(1));
       return section ? [{ href, section }] : [];
     });
@@ -56,20 +65,22 @@ function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
       observer.disconnect();
       window.removeEventListener('resize', observe);
     };
-  }, [headerRef]);
+  }, [headerRef, links]);
 
   return active;
 }
 
 export function Header({ page = 'home', equipmentId }: { equipmentId?: string; page?: 'home' | 'insights' | 'comparison' | 'byot' | 'launch-partner' }) {
   const onHome = page === 'home';
+  const onPartner = page === 'launch-partner';
+  const links = onPartner ? partnerNavigation : navigation;
   const quoteHref = page === 'byot' ? '#byot-quote'
-    : equipmentId ? '/?equipment=' + equipmentId + '#quote-form'
-    : onHome ? '#quote-form' : '/#quote-form';
+    : equipmentId ? '/equipment?equipment=' + equipmentId + '#quote-form'
+    : onHome ? '#quote-form' : '/equipment#quote-form';
   const [menuOpen, setMenuOpen] = useState(false);
   const compact = useMediaQuery('(max-width: 72rem)');
   const header = useRef<HTMLElement>(null);
-  const active = useActiveNavigation(header);
+  const active = useActiveNavigation(header, links);
   const menuButton = useRef<HTMLButtonElement>(null);
   const firstMenuLink = useRef<HTMLAnchorElement>(null);
   const closeMenu = () => setMenuOpen(false);
@@ -103,7 +114,7 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
   return (
     <header
       ref={header}
-      className="site-header"
+      className={onPartner ? 'site-header partner-header' : 'site-header'}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && menuOpen) {
           closeMenu();
@@ -111,20 +122,20 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
         }
       }}
     >
-      <a className="lp-announcement" href="/launch-partner" aria-label="Business starter rig $24,950 upfront">
+      {!onPartner && <a className="lp-announcement" href="/" aria-label="Business starter rig $24,950 upfront">
         <span className="lp-announcement-label">BUSINESS STARTER RIG</span>
         <span className="lp-announcement-pill">$24,950 upfront</span>
         <span className="lp-announcement-arrow">→</span>
-      </a>
+      </a>}
       <div className="page-shell header-inner">
-        <a className="header-brand" href={onHome ? '#top' : '/#top'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>
+        <a className="header-brand" href={onPartner ? '#top' : '/'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>
           <BrandLogo />
         </a>
 
         <nav id="primary-navigation" className="header-nav" aria-label="Primary" data-open={compact && menuOpen} inert={compact && !menuOpen}>
-          {navigation.map(({ href, label, shortLabel, external }, index) => {
-            const current = onHome ? active === href : (page === 'comparison' && href === '#compare') || (page === 'launch-partner' && external);
-            const linkHref = external ? href : onHome ? href : `/${href}`;
+          {links.map(({ href, label, shortLabel, external }, index) => {
+            const current = onHome || onPartner ? active === href : page === 'comparison' && href === '#compare';
+            const linkHref = external || onHome || onPartner ? href : `/equipment${href}`;
             return (
               <a key={href} href={linkHref} ref={index === 0 ? firstMenuLink : undefined} onClick={closeAfterNavigation}
                 aria-current={current ? 'location' : undefined}>
@@ -136,36 +147,44 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
                 ) : (
                   label
                 )}
-                {href === '/launch-partner' && (
-                  <span className="header-nav-badge" aria-hidden="true">$24,950</span>
+                {href === '/' && (
+                  <span className="header-nav-badge" aria-hidden="true">$24,950 upfront</span>
                 )}
                 {current && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
               </a>
             );
           })}
-          <a href="/byot" aria-current={page === 'byot' ? 'page' : undefined} onClick={closeAfterNavigation}>Rig packages</a>
-          <a href={INSIGHTS_PATH} onClick={closeAfterNavigation} aria-current={page === 'insights' ? 'location' : undefined}>
-            Insights
-            {page === 'insights' && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
-          </a>
-          <a
-            className="header-nav-quote"
-            href={quoteHref}
-            onClick={closeAfterNavigation}
-          >
-            Request a quote <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+          {!onPartner && <>
+            <a href="/byot" aria-current={page === 'byot' ? 'page' : undefined} onClick={closeAfterNavigation}>Rig packages</a>
+            <a href={INSIGHTS_PATH} onClick={closeAfterNavigation} aria-current={page === 'insights' ? 'location' : undefined}>
+              Insights
+              {page === 'insights' && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
+            </a>
+            <a
+              className="header-nav-quote"
+              href={quoteHref}
+              onClick={closeAfterNavigation}
+            >
+              Request a quote <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </>}
         </nav>
 
         <div className="header-actions">
-          <a className="header-call" href="tel:2604149691" aria-label="Call RFE Foam Equipment" onClick={closeMenu}>
-            <Phone size={19} aria-hidden="true" />
-          </a>
-          <MagneticLink className="button button--primary header-quote" aria-label="Request a quote" href={quoteHref} onClick={closeMenu}>
-            <span className="header-quote-label">Request a quote</span>
-            <span className="header-quote-compact-label">Quote</span>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </MagneticLink>
+          {onPartner ? (
+            <a className="partner-phone" href="tel:2604149691" aria-label="Call RFE at 260-414-9691" onClick={closeMenu}>
+              <Phone size={17} aria-hidden="true" /> <span>260-414-9691</span>
+            </a>
+          ) : <>
+            <a className="header-call" href="tel:2604149691" aria-label="Call RFE Foam Equipment" onClick={closeMenu}>
+              <Phone size={19} aria-hidden="true" />
+            </a>
+            <MagneticLink className="button button--primary header-quote" aria-label="Request a quote" href={quoteHref} onClick={closeMenu}>
+              <span className="header-quote-label">Request a quote</span>
+              <span className="header-quote-compact-label">Quote</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </MagneticLink>
+          </>}
           <button
             className="menu-toggle"
             type="button"

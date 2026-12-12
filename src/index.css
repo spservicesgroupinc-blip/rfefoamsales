@@ -609,6 +609,11 @@ img {
   .brand-logo { width: clamp(8.5rem, 10.5vw, 10rem); }
 }
 
+/* Keep the entire partnership qualifier clear of the quote link on small laptops. */
+@media (80rem <= width < 84rem) {
+  .header-nav { gap: .5rem; }
+}
+
 /* ≥1440px: full-width room — full quote CTA label returns */
 @media (min-width: 90rem) {
   .header-quote-label { display: inline; }

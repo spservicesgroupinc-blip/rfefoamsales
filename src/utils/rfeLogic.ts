@@ -153,11 +153,11 @@ export function validateLaunchPartnerForm(input: LaunchPartnerFormInput): Launch
   }
 
   if (!isValidEmail(input.email.trim())) {
-    errors.email = 'Enter a valid email address for your application confirmation.';
+    errors.email = 'Enter a valid email address for your call request.';
   }
 
   if (!isValidPhone(input.phone.trim())) {
-    errors.phone = 'Enter a valid 10-digit phone number.';
+    errors.phone = 'Enter a phone number with 10 to 15 digits.';
   }
 
   if (input.cityState.trim().length < 2) {

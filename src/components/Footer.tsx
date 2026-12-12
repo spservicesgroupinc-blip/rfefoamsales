@@ -4,7 +4,7 @@ import { BrandLogo } from './BrandLogo';
 import './Footer.css';
 
 export function Footer({ awayFromHome = false, byot = false }: { awayFromHome?: boolean; byot?: boolean }) {
-  const home = awayFromHome ? '/' : '';
+  const home = awayFromHome ? '/equipment' : '';
   return (
     <footer className="site-footer">
       <div className="page-shell">
@@ -17,7 +17,7 @@ export function Footer({ awayFromHome = false, byot = false }: { awayFromHome?: 
             <a href={`${home}#equipment`}>Equipment</a>
             <a href={`${home}#compare`}>Compare</a>
             <a href="/byot">Rig packages</a>
-            <a href="/launch-partner">Turnkey Rig Partnership</a>
+            <a href="/">Turnkey Rig Partnership</a>
             <a href={INSIGHTS_PATH}>Insights</a>
             <a href={`${home}#our-story`}>Our story</a>
             <a href={`${home}#service`}>Service &amp; repair</a>
