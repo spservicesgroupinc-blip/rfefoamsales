@@ -26,7 +26,8 @@ function CostAmount({ amount }: { amount: number }) {
 
 export function GunCostCalculator() {
   const [gun, setGun] = useState<CartridgeGun>('pc');
-  const [cartridges, setCartridges] = useState(DEFAULT_CARTRIDGES);
+  const [count, setCount] = useState(String(DEFAULT_CARTRIDGES));
+  const cartridges = Number(count);
   const [rigs, setRigs] = useState(1);
   const [wearParts, setWearParts] = useState(String(DEFAULT_WEAR_PARTS));
   const annualWearParts = wearParts === '' ? DEFAULT_WEAR_PARTS : Number(wearParts);
@@ -49,8 +50,12 @@ export function GunCostCalculator() {
 
           <div className="gun-calculator-range">
             <label htmlFor="calculator-cartridges">Cartridges per gun, per year</label>
-            <span aria-hidden="true">{cartridges}</span>
-            <input id="calculator-cartridges" type="range" min={4} max={30} value={cartridges} onChange={(event) => setCartridges(event.target.valueAsNumber)} />
+            <input type="number" aria-label="Cartridges per gun per year" inputMode="numeric" min={0} max={30}
+              value={count} onChange={event => {
+                const value = event.target.value;
+                if (value === '' || (/^\d+$/.test(value) && Number(value) <= 30)) setCount(value);
+              }} onBlur={() => setCount(String(cartridges))} />
+            <input id="calculator-cartridges" type="range" min={0} max={30} value={cartridges} onChange={event => setCount(event.target.value)} />
           </div>
           <div className="gun-calculator-range">
             <label htmlFor="calculator-rigs">Rigs / guns</label>
@@ -82,7 +87,7 @@ export function GunCostCalculator() {
           </p>
         </div>
       </div>
-      <p className="insights-note">Totals include the gun and paid replacement cartridges or RFE wear parts. Mix chambers, ClearShot, grease, labor, shipping, tax, and downtime are outside this estimate.</p>
+      <p className="insights-note"><a href="#gun-price-sources">Price sources · Dec 7, 2026</a>. Totals include the gun and paid replacement cartridges or RFE wear parts. Mix chambers, ClearShot, grease, labor, shipping, tax, and downtime are outside this estimate.</p>
     </section>
   );
 }

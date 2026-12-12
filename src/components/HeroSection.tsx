@@ -12,18 +12,18 @@ interface HeroSectionProps {
   slideshowSuspended: boolean;
 }
 
-const headline = 'Break the corporate stranglehold on your rig.';
+const headline = 'Spray foam equipment, direct from our shop.';
 
 const heroProducts = [
   {
     id: 'r10',
-    name: 'R10 Air Proportioner',
+    name: 'RFE Air Machine',
     image: '/assets/landing/r10-workshop.webp',
-    imageAlt: 'Blue RFE R10 Air Proportioner standing under a workshop light',
+    imageAlt: 'Blue RFE air-driven proportioner standing under a workshop light',
   },
   {
     id: 'air-purge-gun',
-    name: 'ProForce Air Purge Gun',
+    name: 'RFE Air-Purge Gun',
     image: '/assets/landing/proforce-workshop.webp',
     imageAlt: 'Black RFE ProForce Air Purge Gun on a lit workbench',
   },
@@ -63,7 +63,7 @@ export function HeroSection({ slideshowSuspended }: HeroSectionProps) {
       </div>
       <div className="page-shell hero-body">
         <div className="hero-copy">
-          <p className="section-kicker hero-kicker">SPRAY FOAM EQUIPMENT · FAMILY-OWNED</p>
+          <p className="section-kicker hero-kicker">RFE FOAM EQUIPMENT · FAMILY-OWNED</p>
           <h1 id="hero-title" aria-label={headline}>
             {headline.split(' ').map((word, index) => (
               <Fragment key={word}>
@@ -75,7 +75,7 @@ export function HeroSection({ slideshowSuspended }: HeroSectionProps) {
             ))}
           </h1>
           <p className="hero-intro">
-            Shop spray foam machines, guns, and pumps direct from our family-owned shop, with parts and repair support.
+            Choose an air-driven or hydraulic machine, build out your rig, or talk to the people who service your equipment.
           </p>
           <div className="hero-actions">
             <a className="button hero-primary-cta" id="hero-primary-cta" href="#quote-form">
@@ -83,14 +83,14 @@ export function HeroSection({ slideshowSuspended }: HeroSectionProps) {
               <span className="hero-cta-slant" aria-hidden="true" />
             </a>
             <a className="hero-secondary-link" href="#equipment">
-              Browse equipment &amp; prices <ArrowDown size={16} aria-hidden="true" />
+              Browse equipment <ArrowDown size={16} aria-hidden="true" />
             </a>
           </div>
-          <ul className="hero-proof" aria-label="Direct pricing and support">
-            <li>RH500 <strong>$18,999</strong></li>
-            <li>Spray Gun <strong>$985</strong></li>
-            <li>Direct OEM Parts &amp; Repair</li>
-          </ul>
+          <div className="hero-proof">
+            <a href="/byot">Rig packages</a>
+            <a href="#service">Parts &amp; repair</a>
+            <a href="tel:2604149691">260-414-9691</a>
+          </div>
         </div>
 
         <ProductSlideshow

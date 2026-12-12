@@ -1,11 +1,11 @@
 import { useLayoutEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowUpRight, CalendarClock, Gauge, Siren, Wrench } from 'lucide-react';
+import { ArrowUpRight, CalendarClock, Gauge, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { SERVICE_CAPABILITIES, SERVICE_TYPE_OPTIONS } from '../data/equipment';
 import { MagneticButton, SelectionIndicator, TiltButton } from '../motion/PointerEffects';
 import { buildServiceRequestPayload, getAppsScriptUrl, submitInfoRequest } from '../utils/appsScriptClient';
-import { generateReferenceCode, getResponseWindow, hasValidationErrors, validateServiceForm } from '../utils/rfeLogic';
+import { generateReferenceCode, hasValidationErrors, validateServiceForm } from '../utils/rfeLogic';
 import type { ServiceFormErrors, ServiceFormInput } from '../utils/rfeLogic';
 import { focusInvalidRequestField, focusRequestElement, RequestField, RequestPanel, RequestSummary } from './RequestFields';
 import type { RequestDraft } from './RequestFields';
@@ -14,7 +14,6 @@ interface PreparedServiceTicket {
   ticketId: string;
   model: string;
   serviceType: string;
-  urgency: ServiceFormInput['urgency'];
 }
 
 interface ServiceRequestSectionProps {
@@ -26,22 +25,15 @@ const emptyService: ServiceFormInput = {
   phone: '',
   email: '',
   model: '',
-  serviceType: SERVICE_TYPE_OPTIONS[0],
-  urgency: 'standard',
+  serviceType: '',
   issue: '',
 };
 
 const capabilityIcons: Record<string, LucideIcon> = {
-  emergency: Siren,
   proportioner: Gauge,
   rebuild: Wrench,
   preventive: CalendarClock,
 };
-
-const urgencyOptions = [
-  { value: 'standard', label: 'Standard' },
-  { value: 'urgent', label: 'Urgent · Rig down' },
-] as const;
 
 export function ServiceRequestSection({ selection }: ServiceRequestSectionProps) {
   const [draft, setDraft] = useState<RequestDraft<ServiceFormInput>>({ form: emptyService, reference: null, isPrepared: false });
@@ -71,7 +63,7 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
     setErrors((current) => ({ ...current, [field]: undefined }));
   }
 
-  function selectCapability(serviceType: string) {
+  function selectCapability(serviceType: string, focusName = true) {
     setDraft((current) => ({
       form: { ...(current.isPrepared ? emptyService : current.form), serviceType },
       reference: current.isPrepared ? null : current.reference,
@@ -81,10 +73,10 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
       deliveryError: null,
     }));
     setErrors((current) => ({ ...current, serviceType: undefined }));
-    focusRequestElement('service-name', 'service-form');
+    if (focusName) focusRequestElement('service-name', 'service-form');
   }
 
-  async function dispatchService(updatedForm: ServiceFormInput, ticketId: string) {
+  async function sendService(updatedForm: ServiceFormInput, ticketId: string) {
     setIsSubmitting(true);
     try {
       const payload = buildServiceRequestPayload(updatedForm, ticketId, honeypot);
@@ -94,7 +86,6 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
         ticketId: resolvedId,
         model: updatedForm.model,
         serviceType: updatedForm.serviceType,
-        urgency: updatedForm.urgency,
       };
       setPreparedTickets((current) => [ticket, ...current.filter((entry) => entry.ticketId !== resolvedId)]);
       setDraft({
@@ -130,13 +121,13 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
       model: form.model.trim(),
       issue: form.issue.trim(),
     };
-    const ticketId = reference ?? generateReferenceCode('RFE-S', preparedTickets.length + 1);
-    await dispatchService(updatedForm, ticketId);
+    const ticketId = reference ?? generateReferenceCode('RFE-S');
+    await sendService(updatedForm, ticketId);
   }
 
   async function retryService() {
     if (!reference || isSubmitting) return;
-    await dispatchService(form, reference);
+    await sendService(form, reference);
   }
 
   function editService() {
@@ -156,12 +147,12 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
       <div className="page-shell request-layout">
         <div className="request-intro">
           <p className="section-kicker">Service &amp; repair</p>
-          <h2 id="service-section-title" className="section-title">Get back to work.</h2>
+          <h2 id="service-section-title" className="section-title">Parts, repairs and maintenance.</h2>
           <p className="section-intro">
-            Get repair help directly from technicians who work on spray foam equipment. Tell us what your
-            rig is doing and we’ll help you figure out what needs fixing.
+            Choose a service or call the shop. Tell us the model and what you’re seeing so we can help plan the repair.
           </p>
 
+          <a className="button button--dark service-call" href="tel:2604149691">Call the shop · 260-414-9691</a>
           <div className="service-options" role="group" aria-label="Service categories">
             {SERVICE_CAPABILITIES.map((capability) => {
               const Icon = capabilityIcons[capability.id] ?? Wrench;
@@ -175,7 +166,6 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
                   <span className="service-option-content">
                     <strong>{capability.title}</strong>
                     <span className="service-option-description">{capability.description}</span>
-                    <span className="service-option-time">{capability.turnaround}</span>
                   </span>
                   <ArrowUpRight size={17} className="service-option-arrow" aria-hidden="true" />
                 </TiltButton>
@@ -193,7 +183,6 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
                       <strong>{ticket.ticketId}</strong>
                       <p>{ticket.model} · {ticket.serviceType}</p>
                     </div>
-                    <span>{ticket.urgency === 'urgent' ? 'Urgent' : 'Standard'}</span>
                   </li>
                 ))}
               </ul>
@@ -220,7 +209,6 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
                 ['Email', form.email],
                 ['Equipment model', form.model],
                 ['Service type', form.serviceType],
-                ['Priority', form.urgency === 'urgent' ? 'Urgent · Rig down' : 'Standard'],
                 ['Issue description', form.issue],
               ]}
             />
@@ -265,26 +253,12 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
               <RequestField id="service-type" label="Service type" error={errors.serviceType} wide>
                 {(attributes) => (
                   <select {...attributes} name="serviceType" value={form.serviceType}
-                    onChange={(event) => updateField('serviceType', event.target.value)}>
+                    onChange={(event) => selectCapability(event.target.value, false)}>
+                    <option value="">Choose service</option>
                     {SERVICE_TYPE_OPTIONS.map((option) => <option key={option}>{option}</option>)}
                   </select>
                 )}
               </RequestField>
-              <fieldset className="request-urgency" aria-describedby="service-response-window">
-                <legend>Dispatch urgency</legend>
-                <div className="request-urgency-options">
-                  {urgencyOptions.map((option) => (
-                    <label key={option.value}>
-                      <input type="radio" name="urgency" value={option.value} checked={form.urgency === option.value}
-                        onChange={() => updateField('urgency', option.value)} />
-                      {option.label}
-                    </label>
-                  ))}
-                </div>
-                <p id="service-response-window" aria-live="polite">
-                  After contacting RFE, expect a {getResponseWindow(form.urgency).toLowerCase()}.
-                </p>
-              </fieldset>
               <RequestField id="service-issue" label="Issue description" error={errors.issue} wide>
                 {(attributes) => (
                   <textarea {...attributes} name="issue" rows={4} value={form.issue}
@@ -294,13 +268,13 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
               </RequestField>
               <div className="request-form-actions">
                   <MagneticButton className="button button--primary" type="submit" disabled={isSubmitting}>
-                  {isSubmitting ? 'Sending request…' : hasEndpoint ? 'Submit service request' : 'Prepare service request'}
+                  {isSubmitting ? 'Sending request…' : hasEndpoint ? 'Submit service request' : 'Create service draft'}
                   <ArrowUpRight size={17} aria-hidden="true" />
                   </MagneticButton>
                 <p>
                   {hasEndpoint
-                    ? 'Logs your ticket and sends an email confirmation right away.'
-                    : 'Creates a summary you can copy and logs automatically once Apps Script is connected.'}
+                    ? 'Send your equipment details and issue to the shop.'
+                    : 'This form creates a draft only. Call the shop to request service.'}
                 </p>
               </div>
             </form>

@@ -21,7 +21,6 @@ export interface ServiceFormInput {
   email: string;
   model: string;
   serviceType: string;
-  urgency: 'standard' | 'urgent';
   issue: string;
 }
 
@@ -114,15 +113,9 @@ export function filterEquipment(
   return items.filter((item) => item.category === category);
 }
 
-export function getResponseWindow(urgency: 'standard' | 'urgent'): string {
-  return urgency === 'urgent'
-    ? 'Priority tech callback within 2 business hours'
-    : 'Service coordinator response within 1 business day';
-}
-
-export function generateReferenceCode(prefix: string, sequence: number): string {
-  const padded = String(1000 + (sequence % 9000)).padStart(4, '0');
-  return `${prefix}-${padded}`;
+export function generateReferenceCode(prefix: 'RFE-Q' | 'RFE-S' | 'RFE-LP'): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(10));
+  return prefix + '-' + Array.from(bytes, n => n.toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 
 export function getEquipmentById(id: string): EquipmentItem | undefined {

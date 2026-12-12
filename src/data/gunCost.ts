@@ -1,6 +1,6 @@
 export const INSIGHTS_PATH = '/insights';
 export const CARTRIDGE_ARTICLE_PATH = `${INSIGHTS_PATH}/disposable-cartridge-trap`;
-export const CARTRIDGE_ARTICLE_TITLE = 'The $275 Disposable Cartridge Trap';
+export const CARTRIDGE_ARTICLE_TITLE = 'What do spray gun cartridges cost over time?';
 export const DEFAULT_WEAR_PARTS = 400;
 export const DEFAULT_CARTRIDGES = 12;
 

@@ -17,14 +17,13 @@ const emptyQuote: QuoteFormInput = {
   name: '',
   email: '',
   phone: '',
-  equipment: QUOTE_EQUIPMENT_OPTIONS[0],
+  equipment: '',
   notes: '',
 };
 
 export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
   const [draft, setDraft] = useState<RequestDraft<QuoteFormInput>>({ form: emptyQuote, reference: null, isPrepared: false });
   const [errors, setErrors] = useState<QuoteFormErrors>({});
-  const [nextSequence, setNextSequence] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const { form, reference, isPrepared, deliveryStatus, emailSent, deliveryError } = draft;
@@ -87,8 +86,7 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
       equipment: form.equipment,
       notes: form.notes.trim(),
     };
-    const refCode = reference ?? generateReferenceCode('RFE-Q', nextSequence);
-    if (!reference) setNextSequence((current) => current + 1);
+    const refCode = reference ?? generateReferenceCode('RFE-Q');
 
     await dispatchQuote(trimmedForm, refCode);
   }
@@ -128,7 +126,6 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
             Tell us what your crew runs and what you need next. We’ll help you choose the right spray foam
             equipment and quote it directly. Include hose length and voltage if you know them.
           </p>
-          <p className="quote-sales-note">Commercial financing is available.</p>
         </div>
 
         <RequestPanel id="quote-form" title="Request a quote" icon={FileText}>
@@ -181,6 +178,7 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
                 {(attributes) => (
                   <select {...attributes} name="equipment" value={form.equipment}
                     onChange={(event) => updateField('equipment', event.target.value)}>
+                    <option value="">Choose equipment</option>
                     {QUOTE_EQUIPMENT_OPTIONS.map((option) => <option key={option}>{option}</option>)}
                     {comparisonOption && !QUOTE_EQUIPMENT_OPTIONS.some((option) => option === comparisonOption) && (
                       <option>{comparisonOption}</option>
@@ -197,13 +195,13 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
               </RequestField>
               <div className="request-form-actions">
                   <MagneticButton className="button button--primary" type="submit" disabled={isSubmitting}>
-                  {isSubmitting ? 'Sending request…' : hasEndpoint ? 'Submit quote request' : 'Prepare quote request'}
+                  {isSubmitting ? 'Sending request…' : hasEndpoint ? 'Submit quote request' : 'Create quote draft'}
                   <ArrowUpRight size={17} aria-hidden="true" />
                   </MagneticButton>
                 <p>
                   {hasEndpoint
-                    ? 'Logs your contact details and sends an email confirmation right away.'
-                    : 'Creates a summary you can copy and logs automatically once Apps Script is connected.'}
+                    ? 'Send your equipment details to the shop for a written quote.'
+                    : 'This form creates a draft only. Copy it or call the shop to request a quote.'}
                 </p>
               </div>
             </form>

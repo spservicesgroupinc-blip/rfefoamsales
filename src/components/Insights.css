@@ -181,7 +181,7 @@
 
 .gun-calculator-range span, .gun-savings strong { color: var(--brand-gold); font-variant-numeric: tabular-nums; }
 
-.gun-calculator-range input {
+.gun-calculator-range input[type="range"] {
   grid-column: 1 / -1;
   width: 100%;
   min-height: 2.75rem;
@@ -243,3 +243,5 @@
     opacity: 0.76;
   }
 }
+
+.gun-calculator-range input[type="number"] { max-width: 5rem; }

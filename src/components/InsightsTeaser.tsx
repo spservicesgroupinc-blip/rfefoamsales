@@ -18,7 +18,7 @@ export function InsightsTeaser({ homepage = false }: { homepage?: boolean }) {
         <p className="section-kicker">{homepage ? 'From RFE Insights' : 'Equipment costs'}</p>
         <div>
           <h2 id="insights-teaser-title">{homepage ? `What it costs to run a ${rfePrice} spray gun` : CARTRIDGE_ARTICLE_TITLE}</h2>
-          <p>An RFE gun starts at {rfePrice} and comes to {formatDollars(defaultCosts.rfe.threeYears)} over three years in our model. At 12 paid cartridge replacements a year, the Fusion PC reaches {formatDollars(defaultCosts.graco.threeYears)}. Run the numbers for your own rigs.</p>
+          <p>An RFE gun starts at {rfePrice} and comes to {formatDollars(defaultCosts.rfe.threeYears)} over three years in our model. Change the wear costs and replacement frequency to match your own rigs.</p>
         </div>
         <a className="insights-link" href={CARTRIDGE_ARTICLE_PATH}>Read the breakdown <ArrowRight size={18} aria-hidden="true" /></a>
       </div>

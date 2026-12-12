@@ -9,7 +9,7 @@ import { BrandLogo } from './BrandLogo';
 type NavItem = {
   href: string;
   label: string;
-  /* Compact wording shown only in the ≥1024px desktop bar so nothing clips;
+  /* Compact wording shown only in the desktop bar so nothing clips;
      the full label stays in the mobile drawer and the footer. */
   shortLabel?: string;
   external?: boolean;
@@ -18,9 +18,9 @@ type NavItem = {
 const navigation: NavItem[] = [
   { href: '#equipment', label: 'Equipment' },
   { href: '#compare', label: 'Compare' },
+  { href: '#service', label: 'Service & repair' },
   { href: '#our-story', label: 'Our story' },
   { href: '#durability', label: 'Durability' },
-  { href: '#service', label: 'Service & repair' },
   { href: '/launch-partner', label: 'Turnkey Partnership', shortLabel: 'Turnkey', external: true },
 ];
 
@@ -61,10 +61,13 @@ function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
   return active;
 }
 
-export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'comparison' | 'byot' | 'launch-partner' }) {
+export function Header({ page = 'home', equipmentId }: { equipmentId?: string; page?: 'home' | 'insights' | 'comparison' | 'byot' | 'launch-partner' }) {
   const onHome = page === 'home';
+  const quoteHref = page === 'byot' ? '#byot-quote'
+    : equipmentId ? '/?equipment=' + equipmentId + '#quote-form'
+    : onHome ? '#quote-form' : '/#quote-form';
   const [menuOpen, setMenuOpen] = useState(false);
-  const compact = useMediaQuery('(max-width: 64rem)');
+  const compact = useMediaQuery('(max-width: 72rem)');
   const header = useRef<HTMLElement>(null);
   const active = useActiveNavigation(header);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -108,9 +111,9 @@ export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'compar
         }
       }}
     >
-      <a className="lp-announcement" href="/launch-partner" aria-label="Business starter rig 24950">
+      <a className="lp-announcement" href="/launch-partner" aria-label="Business starter rig $24,950 upfront">
         <span className="lp-announcement-label">BUSINESS STARTER RIG</span>
-        <span className="lp-announcement-pill">$24,950</span>
+        <span className="lp-announcement-pill">$24,950 upfront</span>
         <span className="lp-announcement-arrow">→</span>
       </a>
       <div className="page-shell header-inner">
@@ -120,7 +123,7 @@ export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'compar
 
         <nav id="primary-navigation" className="header-nav" aria-label="Primary" data-open={compact && menuOpen} inert={compact && !menuOpen}>
           {navigation.map(({ href, label, shortLabel, external }, index) => {
-            const current = onHome ? active === href : page === 'comparison' && href === '#compare';
+            const current = onHome ? active === href : (page === 'comparison' && href === '#compare') || (page === 'launch-partner' && external);
             const linkHref = external ? href : onHome ? href : `/${href}`;
             return (
               <a key={href} href={linkHref} ref={index === 0 ? firstMenuLink : undefined} onClick={closeAfterNavigation}
@@ -140,14 +143,14 @@ export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'compar
               </a>
             );
           })}
-          <a href="/byot" aria-current={page === 'byot' ? 'page' : undefined} onClick={closeAfterNavigation}>RFE BYOT</a>
+          <a href="/byot" aria-current={page === 'byot' ? 'page' : undefined} onClick={closeAfterNavigation}>Rig packages</a>
           <a href={INSIGHTS_PATH} onClick={closeAfterNavigation} aria-current={page === 'insights' ? 'location' : undefined}>
             Insights
             {page === 'insights' && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
           </a>
           <a
             className="header-nav-quote"
-            href={page === 'byot' ? '#byot-quote' : onHome ? '#quote-form' : '/#quote-form'}
+            href={quoteHref}
             onClick={closeAfterNavigation}
           >
             Request a quote <ArrowUpRight size={16} aria-hidden="true" />
@@ -158,7 +161,7 @@ export function Header({ page = 'home' }: { page?: 'home' | 'insights' | 'compar
           <a className="header-call" href="tel:2604149691" aria-label="Call RFE Foam Equipment" onClick={closeMenu}>
             <Phone size={19} aria-hidden="true" />
           </a>
-          <MagneticLink className="button button--primary header-quote" aria-label="Request a quote" href={page === 'byot' ? '#byot-quote' : onHome ? '#quote-form' : '/#quote-form'} onClick={closeMenu}>
+          <MagneticLink className="button button--primary header-quote" aria-label="Request a quote" href={quoteHref} onClick={closeMenu}>
             <span className="header-quote-label">Request a quote</span>
             <span className="header-quote-compact-label">Quote</span>
             <ArrowUpRight size={16} aria-hidden="true" />

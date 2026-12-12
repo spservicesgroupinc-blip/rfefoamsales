@@ -106,21 +106,14 @@ export function OurStorySection({ slideshowSuspended }: { slideshowSuspended: bo
         <div className="story-layout">
           <div className="story-copy">
             <p className="section-kicker">Our story</p>
-            <h2 id="story-title" className="section-title">Nearly 20 years in spray foam. Built because contractors deserved better.</h2>
+            <h2 id="story-title" className="section-title">Nearly 20 years in spray foam.</h2>
             <p className="section-intro">
-              I’ve spent nearly two decades in the spray foam business. Over the years, I’ve bought, run, and
-              wrench-tested just about every major brand of equipment on the market—and watched independent business
-              owners get squeezed harder every year.
+              I’ve run and worked on most major brands of spray foam equipment. When a rig went down,
+              I wanted to talk to someone who knew the machine and could help me find the right part.
             </p>
             <p className="section-intro">
-              Same hydraulic physics. Same maintenance headaches. Higher dealer markups, overpriced wear parts, and
-              slower support every time a rig went down. We were all overpaying simply because a handful of big brands
-              controlled the market.
-            </p>
-            <p className="section-intro">
-              That’s why we built RFE Foam Equipment. No corporate layers, no dealer markup, and no runaround—just
-              straightforward equipment pricing, honest help specking your setup, and direct support from a family-owned
-              shop that actually knows spray foam.
+              That’s why we built RFE. Our family-owned shop helps you choose a setup, gives you a written
+              quote and handles parts and repairs directly.
             </p>
             <p className="story-signature">— Ryan Russell <span>(Owner)</span></p>
           </div>

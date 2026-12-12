@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { buildQuoteRequestPayload, getAppsScriptUrl, submitInfoRequest } from '../utils/appsScriptClient';
 import type { QuoteRequestPayload, SubmissionResult } from '../utils/appsScriptClient';
-import { isValidPhone } from '../utils/rfeLogic';
-import { models, packageLabel, price, rigPrices, type RigSelection } from '../data/byot';
+import { generateReferenceCode, isValidPhone } from '../utils/rfeLogic';
+import { configurations, machineNames, models, modes, packageLabel, type RigSelection } from '../data/byot';
 import { RequestSummary } from './RequestFields';
 
 interface Props {
@@ -21,7 +21,7 @@ export function ByotQuote({ selection, onSelect }: Props) {
   }>();
   const summary = receipt?.selection === selection ? receipt : undefined;
   useEffect(() => {
-    if (summary) document.getElementById('quote-summary-title')?.focus({ preventScroll: true });
+    if (summary) document.getElementById('quote-summary-title')?.focus();
   }, [summary]);
 
   async function deliver(payload: QuoteRequestPayload) {
@@ -40,10 +40,9 @@ export function ByotQuote({ selection, onSelect }: Props) {
     const fields = new FormData(event.currentTarget);
     const value = (name: string) => String(fields.get(name) ?? '').trim();
     const notes = [
-      'Vehicle: ' + value('vehicle'),
-      'Install: ' + value('install'),
+      fields.has('vehicle') && 'Vehicle: ' + value('vehicle'),
+      fields.has('install') && 'Install: ' + value('install'),
       fields.has('prep') && 'Trailer prep / insulation requested',
-      fields.has('financing') && 'Commercial financing requested',
       value('dimensions') && 'Vehicle details: ' + value('dimensions'),
     ]
       .filter(Boolean)
@@ -57,7 +56,7 @@ export function ByotQuote({ selection, onSelect }: Props) {
           equipment: packageLabel(selection),
           notes,
         },
-        'RFE-Q-' + crypto.randomUUID().slice(0, 8).toUpperCase(),
+        generateReferenceCode('RFE-Q'),
         value('website'),
       ),
     );
@@ -68,57 +67,35 @@ export function ByotQuote({ selection, onSelect }: Props) {
     <section id="byot-quote" className="byot-quote" aria-labelledby="byot-quote-heading" tabIndex={-1}>
       <div className="page-shell">
         <p className="section-kicker">Shop quote</p>
-        <h2 id="byot-quote-heading">Get your RFE BYOT quote.</h2>
+        <h2 id="byot-quote-heading">Get a written rig quote.</h2>
         <form ref={formRef} hidden={Boolean(summary)} onSubmit={submit}>
           <fieldset disabled={busy} className="byot-fields">
             <legend className="sr-only">BYOT quote details</legend>
             <fieldset>
               <legend>RFE package</legend>
               <div className="byot-chips">
-                {(['rh500', 'air'] as const).map((m) => (
-                  <label key={m}>
-                    <input
-                      type="radio"
-                      name="package"
-                      checked={configuration === 'byot' && machine === m}
-                      onChange={() => onSelect({ machine: m, configuration: 'byot' })}
-                    />
-                    RFE BYOT {m === 'air' ? 'Air' : 'RH500'} ({price(rigPrices[m].byot)})
-                  </label>
-                ))}
-                {(['hardware', 'turnkey'] as const).map((mode) => (
+                {modes.map(mode => (
                   <label key={mode}>
-                    <input
-                      type="radio"
-                      name="package"
-                      checked={configuration === mode}
-                      onChange={() => onSelect({ machine, configuration: mode })}
-                    />
-                    {mode === 'hardware' ? 'RFE Hardware Only' : 'RFE Turnkey 7x16'}
+                    <input type="radio" name="package" checked={configuration === mode}
+                      onChange={() => onSelect({ machine, configuration: mode })} />
+                    {configurations[mode]}
                   </label>
                 ))}
               </div>
             </fieldset>
-            {configuration !== 'byot' && (
-              <fieldset>
-                <legend>Machine</legend>
-                <div className="byot-chips">
-                  {models.map((m) => (
-                    <label key={m}>
-                      <input
-                        type="radio"
-                        name="machine"
-                        checked={m === machine}
-                        onChange={() => onSelect({ machine: m, configuration })}
-                      />
-                      {rigPrices[m].name} · {price(rigPrices[m][configuration])}
-                      {configuration === 'hardware' && ' + install'}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            )}
-            {[
+            <fieldset>
+              <legend>Machine</legend>
+              <div className="byot-chips">
+                {models.map(m => (
+                  <label key={m}>
+                    <input type="radio" name="machine" required checked={machine === m}
+                      onChange={() => onSelect({ machine: m, configuration })} />
+                    {machineNames[m]}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            {configuration === 'byot' && [
               {
                 name: 'vehicle',
                 title: 'Your vehicle',
@@ -142,16 +119,11 @@ export function ByotQuote({ selection, onSelect }: Props) {
                 </div>
               </fieldset>
             ))}
-            <div className="byot-chips">
-              <label>
-                <input type="checkbox" name="prep" />
-                Need trailer prep / insulation
-              </label>
-              <label>
-                <input type="checkbox" name="financing" />
-                Interested in financing
-              </label>
-            </div>
+            {configuration === 'byot' && (
+              <div className="byot-chips">
+                <label><input type="checkbox" name="prep" />Need trailer prep / insulation</label>
+              </div>
+            )}
             <div className="byot-inputs">
               <label>
                 Name
@@ -186,10 +158,10 @@ export function ByotQuote({ selection, onSelect }: Props) {
                 Email
                 <input required name="email" type="email" autoComplete="email" maxLength={200} />
               </label>
-              <label>
+              {configuration === 'byot' && <label>
                 Trailer size / axle rating (optional)
                 <input name="dimensions" maxLength={500} />
-              </label>
+              </label>}
             </div>
             <div className="request-honeypot" aria-hidden="true">
               <label>
@@ -197,12 +169,13 @@ export function ByotQuote({ selection, onSelect }: Props) {
                 <input name="website" autoComplete="off" tabIndex={-1} />
               </label>
             </div>
+            {!getAppsScriptUrl() && <p>Copy your draft or call the shop to complete your request.</p>}
             <button type="submit" className="button button--primary">
               {busy
                 ? 'Preparing quote…'
                 : getAppsScriptUrl()
-                  ? 'Send RFE BYOT quote request'
-                  : 'Prepare RFE BYOT quote request'}
+                  ? 'Send quote request'
+                  : 'Create draft only'}
             </button>
           </fieldset>
         </form>
@@ -215,7 +188,7 @@ export function ByotQuote({ selection, onSelect }: Props) {
               ['Phone', summary.payload.phone],
               ['Email', summary.payload.email],
               ['Package', summary.payload.equipment],
-              ['Rig details', summary.payload.notes],
+              ...(summary.payload.notes ? [['Rig details', summary.payload.notes] as [string, string]] : []),
             ]}
             deliveryStatus={summary.result.status}
             emailSent={summary.result.status === 'sent' && summary.result.emailSent}
@@ -227,7 +200,7 @@ export function ByotQuote({ selection, onSelect }: Props) {
             onReset={() => {
               formRef.current?.reset();
               setReceipt(undefined);
-              onSelect({ machine: 'rh500', configuration: 'byot' });
+              onSelect({ configuration: 'byot' });
             }}
           />
         )}

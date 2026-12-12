@@ -20,6 +20,7 @@ const FILTER_OPTIONS: { id: EquipmentCategory; label: string }[] = [
   { id: 'proportioners', label: 'Proportioners' },
   { id: 'guns', label: 'Spray guns' },
   { id: 'pumps', label: 'Transfer pumps' },
+  { id: 'hoses', label: 'Hoses' },
 ];
 
 export function EquipmentShowcase({ onSelectForQuote, onRequestBundleQuote, onInspectSpecs, onInspectImage }: EquipmentShowcaseProps) {
@@ -33,10 +34,10 @@ export function EquipmentShowcase({ onSelectForQuote, onRequestBundleQuote, onIn
         <div className="equipment-heading">
           <div>
             <p className="section-kicker">Equipment lineup</p>
-            <h2 id="equipment-title" className="section-title">Spray foam equipment, direct.</h2>
+            <h2 id="equipment-title" className="section-title">Choose your equipment.</h2>
           </div>
           <p className="section-intro">
-            Get shop-direct pricing on the spray foam equipment your crew needs, from a replacement gun to a complete rig.
+            Compare output, pressure and hose capacity. Request a written quote for your setup.
           </p>
         </div>
 
@@ -85,7 +86,9 @@ export function EquipmentShowcase({ onSelectForQuote, onRequestBundleQuote, onIn
               <div className="equipment-card__body">
                 <p className="equipment-category">{item.categoryLabel}</p>
                 <h3>{item.name}</h3>
-                {item.directPrice !== undefined && <p className="equipment-direct-price">{formatPrice(item.directPrice)} <span>direct</span></p>}
+                {item.directPrice !== undefined
+                  ? <p className="equipment-direct-price">{formatPrice(item.directPrice)} <span>direct</span></p>
+                  : <p className="equipment-quote-price">Priced by written quote</p>}
                 <p className="equipment-summary">{item.summary}</p>
                 <dl className="equipment-specs">
                   {item.specs.slice(0, 2).map(({ label, value }) => (
@@ -118,19 +121,17 @@ export function EquipmentShowcase({ onSelectForQuote, onRequestBundleQuote, onIn
             </TiltCard>
           ))}
         </div>
-        <article className="equipment-bundle" aria-labelledby="starter-bundle-title">
-          <div>
-            <h3 id="starter-bundle-title">{bundle.name}</h3>
-            <p>RH500, one air-purge gun, and {bundle.hoseLength} ft of heated hose.</p>
-          </div>
-          <div>
-            <p className="equipment-direct-price">{formatPrice(bundle.price)} <span>direct</span></p>
-            <p>Save {formatPrice(bundle.separatePrice - bundle.price)} vs. {formatPrice(bundle.separatePrice)} separately.</p>
-          </div>
-          <button className="button button--primary" type="button" onClick={() => onRequestBundleQuote(bundle.name)}>
-            Get a bundle quote <ArrowUpRight size={16} aria-hidden="true" />
-          </button>
-        </article>
+        {(category === 'all' || category === 'proportioners') && (
+          <article className="equipment-bundle" aria-labelledby="starter-bundle-title">
+            <div>
+              <h3 id="starter-bundle-title">{bundle.name}</h3>
+              <p>RH500, one air-purge gun and {bundle.hoseLength} ft of heated hose. Installation quoted separately.</p>
+            </div>
+            <button className="button button--primary" type="button" onClick={() => onRequestBundleQuote(bundle.name)}>
+              Get a bundle quote <ArrowUpRight size={16} aria-hidden="true" />
+            </button>
+          </article>
+        )}
       </div>
     </section>
   );

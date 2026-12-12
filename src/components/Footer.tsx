@@ -3,7 +3,7 @@ import { INSIGHTS_PATH } from '../data/gunCost';
 import { BrandLogo } from './BrandLogo';
 import './Footer.css';
 
-export function Footer({ awayFromHome = false }: { awayFromHome?: boolean }) {
+export function Footer({ awayFromHome = false, byot = false }: { awayFromHome?: boolean; byot?: boolean }) {
   const home = awayFromHome ? '/' : '';
   return (
     <footer className="site-footer">
@@ -16,12 +16,12 @@ export function Footer({ awayFromHome = false }: { awayFromHome?: boolean }) {
           <nav className="footer-nav" aria-label="Footer">
             <a href={`${home}#equipment`}>Equipment</a>
             <a href={`${home}#compare`}>Compare</a>
-            <a href="/byot">RFE BYOT</a>
+            <a href="/byot">Rig packages</a>
             <a href="/launch-partner">Turnkey Rig Partnership</a>
             <a href={INSIGHTS_PATH}>Insights</a>
             <a href={`${home}#our-story`}>Our story</a>
             <a href={`${home}#service`}>Service &amp; repair</a>
-            <a href={`${home}#quote-form`}>Request a quote</a>
+            <a href={byot ? '#byot-quote' : home + '#quote-form'}>Request a quote</a>
           </nav>
           <a href="#top" className="footer-top">
             Back to top

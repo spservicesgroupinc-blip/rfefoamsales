@@ -543,3 +543,6 @@
 
   .compare-cta p { line-height: 1.55; }
 }
+
+.compare-source { margin-top: 1rem; font-size: .85rem; line-height: 1.6; color: #d9d2c9; }
+.compare-source a { color: var(--brand-gold); text-decoration: underline; }

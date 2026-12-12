@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Phone } from 'lucide-react';
 import './MobileStickyCta.css';
+import { useSectionVisible } from './useSectionVisible';
 
 export function MobileStickyCta() {
-  const [visible, setVisible] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const inRequest = useSectionVisible('#service, .quote-request-section, .site-footer');
+  const visible = pastHero && !inRequest;
 
   useEffect(() => {
     const cta = document.getElementById('hero-primary-cta');
     if (!cta) return;
     const observer = new IntersectionObserver(([entry]) => {
-      setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+      setPastHero(!entry.isIntersecting && entry.boundingClientRect.top < 0);
     });
     observer.observe(cta);
     return () => observer.disconnect();

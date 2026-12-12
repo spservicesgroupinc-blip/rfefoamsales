@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {
+  buildLaunchPartnerPayload,
   buildQuoteRequestPayload,
   buildServiceRequestPayload,
   isValidAppsScriptUrl,
@@ -52,15 +53,29 @@ test('payload builders produce normalized quote and service payloads', () => {
       phone: '555-309-4421',
       email: 'tom@rigpros.com',
       model: 'RH500',
-      serviceType: 'Emergency Breakdown Dispatch',
-      urgency: 'urgent',
+      serviceType: 'Proportioner Calibration & Repair',
       issue: 'A-side pressure drops by 400 PSI.',
     },
     'RFE-S-1001'
   );
   assert.equal(servicePayload.requestType, 'service');
   assert.equal(servicePayload.reference, 'RFE-S-1001');
-  assert.match(servicePayload.responseWindow, /2 business hours/i);
+  assert.equal('urgency' in servicePayload, false);
+  assert.equal('responseWindow' in servicePayload, false);
+});
+
+test('partnership submissions distinguish the core, RH500 and consultation options', () => {
+  const input = {
+    name: 'Test Crew', email: 'crew@example.invalid', phone: '5555550100',
+    cityState: 'Test, IN', capitalReadiness: 'gathering', experience: '',
+  };
+  const request = (turnkeyPackageInterest: string) =>
+    buildLaunchPartnerPayload({ ...input, turnkeyPackageInterest }, 'RFE-LP-TEST');
+  assert.match(request('core-turnkey').equipment, /upfront/);
+  assert.match(request('top-tier-rh500').equipment, /RH500/);
+  assert.doesNotMatch(request('top-tier-rh500').equipment, /\$/);
+  assert.match(request('discuss').equipment, /consultation/);
+  assert.equal(request('discuss').source, 'launch-partner-page');
 });
 
 test('submitInfoRequest returns local mode when endpoint is not configured', async () => {
@@ -138,6 +153,9 @@ function createAppsScriptSandbox() {
   const logs: string[] = [];
 
   class FakeRange {
+    constructor(private row?: unknown[], private column = 1) {}
+    setWrap() { return this; }
+    setValue(value: unknown) { if (this.row) this.row[this.column - 1] = value; return this; }
     setFontWeight() { return this; }
     setFontColor() { return this; }
     setBackground() { return this; }
@@ -153,7 +171,8 @@ function createAppsScriptSandbox() {
     }
     getLastRow() { return this.rows.length; }
     appendRow(row: unknown[]) { this.rows.push(row); }
-    getRange() { return new FakeRange(); }
+    getMaxRows() { return 1000; }
+    getRange(row: number, column: number) { return new FakeRange(this.rows[row - 1], column); }
     setRowHeight() {}
     setFrozenRows() {}
     setColumnWidth() {}
@@ -164,6 +183,7 @@ function createAppsScriptSandbox() {
     url = 'https://docs.google.com/spreadsheets/d/sheet-123/edit';
     sheets = new Map<string, FakeSheet>([['Sheet1', new FakeSheet('Sheet1')]]);
 
+    getSpreadsheetTimeZone() { return 'America/Chicago'; }
     getId() { return this.id; }
     getUrl() { return this.url; }
     getSheetByName(name: string) { return this.sheets.get(name) ?? null; }
@@ -207,6 +227,7 @@ function createAppsScriptSandbox() {
       }),
     },
     SpreadsheetApp: {
+      flush() {},
       getActiveSpreadsheet: () => activeSpreadsheet,
       openById: () => activeSpreadsheet,
       create: () => {
@@ -294,7 +315,7 @@ test('Code.gs setup(), doGet(), and doPost() log contacts, sanitize formulas/HTM
   assert.equal(env.sentEmails[1].to, 'team@rfefoamequipment.com');
   assert.equal(env.sentEmails[1].options.replyTo, 'sarah@apexinsulation.com');
 
-  // 4. doPost() for an Urgent Service Request
+  // 4. doPost() for a service request
   const serviceOut = env.context.doPost({
     postData: {
       contents: JSON.stringify({
@@ -304,8 +325,7 @@ test('Code.gs setup(), doGet(), and doPost() log contacts, sanitize formulas/HTM
         email: 'tom@rigpros.com',
         phone: '555-309-4421',
         model: 'RH500',
-        serviceType: 'Emergency Breakdown Dispatch',
-        urgency: 'urgent',
+        serviceType: 'Proportioner Calibration & Repair',
         issue: 'A-side pressure drops by 400 PSI when spraying.',
       }),
     },
@@ -314,7 +334,7 @@ test('Code.gs setup(), doGet(), and doPost() log contacts, sanitize formulas/HTM
   assert.equal(serviceResp.ok, true);
   assert.equal(ss.getSheetByName('Service Requests')!.rows.length, 2);
   assert.equal(ss.getSheetByName('All Contacts')!.rows.length, 3);
-  assert.match(env.sentEmails[2].subject, /\[URGENT\] Service request received/i);
+  assert.match(env.sentEmails[2].subject, /^Service request received/i);
 
   // 5. Honeypot bot submission is silently accepted without logging or emailing
   const countBeforeBot = env.sentEmails.length;

@@ -1,5 +1,4 @@
 import type { QuoteFormInput, ServiceFormInput } from './rfeLogic';
-import { getResponseWindow } from './rfeLogic';
 
 export interface QuoteRequestPayload {
   requestType: 'quote';
@@ -20,9 +19,7 @@ export interface ServiceRequestPayload {
   phone: string;
   model: string;
   serviceType: string;
-  urgency: ServiceFormInput['urgency'];
   issue: string;
-  responseWindow: string;
   website?: string;
 }
 
@@ -78,7 +75,7 @@ export function buildQuoteRequestPayload(
     phone: form.phone.trim(),
     equipment: form.equipment.trim(),
     notes: form.notes.trim(),
-    website: honeypot,
+    ...(honeypot && { website: honeypot }),
   };
 }
 
@@ -95,10 +92,8 @@ export function buildServiceRequestPayload(
     phone: form.phone.trim(),
     model: form.model.trim(),
     serviceType: form.serviceType.trim(),
-    urgency: form.urgency,
     issue: form.issue.trim(),
-    responseWindow: getResponseWindow(form.urgency),
-    website: honeypot,
+    ...(honeypot && { website: honeypot }),
   };
 }
 
@@ -113,7 +108,11 @@ export function buildLaunchPartnerPayload(
     name: form.name.trim(),
     email: form.email.trim(),
     phone: form.phone.trim(),
-    equipment: 'RFE Full Turnkey Launch Partner ($24,950)',
+    equipment: form.turnkeyPackageInterest === 'top-tier-rh500'
+      ? 'RFE RH500 Launch Partner'
+      : form.turnkeyPackageInterest === 'core-turnkey'
+        ? 'RFE Turnkey Launch Partner ($24,950 upfront)'
+        : 'RFE Launch Partner consultation',
     notes: [
       'Source: launch-partner-page',
       'City & State: ' + form.cityState.trim(),
@@ -123,7 +122,7 @@ export function buildLaunchPartnerPayload(
     ]
       .filter(Boolean)
       .join('\n'),
-    website: honeypot,
+    ...(honeypot && { website: honeypot }),
     source: 'launch-partner-page',
   };
 }

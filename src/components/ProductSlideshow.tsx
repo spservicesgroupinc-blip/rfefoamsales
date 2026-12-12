@@ -6,7 +6,7 @@ import { useMotionPreferences } from '../motion/SiteMotion';
 import { ResilientImage } from './ResilientImage';
 import './ProductSlideshow.css';
 
-const catalogProducts = [...EQUIPMENT_CATALOG].sort((first, second) => Number(Boolean(second.featured)) - Number(Boolean(first.featured)));
+const catalogProducts = EQUIPMENT_CATALOG.filter(item => item.category !== 'hoses').sort((first, second) => Number(Boolean(second.featured)) - Number(Boolean(first.featured)));
 const revealDuration = 1900;
 
 interface ProductPhoto {

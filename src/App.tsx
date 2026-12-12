@@ -185,25 +185,25 @@ export default function App() {
         ) : (
           <>
             <HeroSection slideshowSuspended={inspectedItem !== null || lightbox !== null} />
-            <ByotIntro />
-            <LaunchPartnerCallout />
-            <CompareSection onOpenComparison={openComparison} />
             <EquipmentShowcase
               onSelectForQuote={quoteEquipment}
               onRequestBundleQuote={selectQuoteOption}
               onInspectSpecs={setInspectedItem}
               onInspectImage={inspectEquipmentImage}
             />
-            <OurStorySection slideshowSuspended={inspectedItem !== null || lightbox !== null} />
-            <InsightsTeaser homepage />
-            <DurabilitySection />
+            <ByotIntro />
+            <LaunchPartnerCallout />
+            <CompareSection onOpenComparison={openComparison} />
             <ServiceRequestSection selection={serviceSelection} />
+            <OurStorySection slideshowSuspended={inspectedItem !== null || lightbox !== null} />
+            <DurabilitySection />
+            <InsightsTeaser homepage />
             <QuoteRequestSection selection={quoteSelection} />
             <MobileStickyCta />
           </>
         )}
       </main>
-      <Footer awayFromHome={inInsights || isByot} />
+      <Footer byot={isByot} awayFromHome={inInsights || isByot || isLaunchPartner} />
       {inspectedItem && (
         <EquipmentSpecModal
           item={inspectedItem}

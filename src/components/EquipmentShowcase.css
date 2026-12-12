@@ -248,7 +248,7 @@
   line-height: 1.5;
 }
 
-.equipment-bundle .equipment-direct-price { margin-top: 0; }
+
 
 .equipment-summary {
   margin: .875rem 0 1.25rem;
@@ -646,4 +646,13 @@
   @keyframes equipment-dialog-in {
     from { opacity: 0.72; transform: translateY(0.5rem); }
   }
+}
+
+.equipment-quote-price { font-size: .9rem; font-weight: 650; margin-top: .55rem; color: #634a20; }
+@media (max-width: 42rem) {
+  .equipment-filters { gap: .35rem; margin-block: 1rem; }
+  .equipment-filters button { padding-inline: .65rem; }
+  .equipment-grid .equipment-visual { aspect-ratio: 2 / 1; }
+  .equipment-grid .equipment-summary { display: none; }
+  .equipment-card .equipment-specs { margin-top: .9rem; }
 }

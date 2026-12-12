@@ -7,7 +7,7 @@ import { formatCents, formatDollars } from '../utils/gunCost';
 import { GunCostCalculator } from './GunCostCalculator';
 import { InsightsTeaser } from './InsightsTeaser';
 
-const articleDeck = 'Why corporate spray foam guns cost you thousands after the sale';
+const articleDeck = 'Compare cartridge costs and individual wear parts over three years';
 const rfeGun = EQUIPMENT_CATALOG.find((item) => item.id === 'air-purge-gun')!;
 const dealerGunPrices = 'https://www.idi-insulation.com/all-categories/spray-foam-parts-and-equipment/spray-foam-guns/guns.html';
 const pcParts = 'https://www.foampak.net/spray-application-products/25p589.html';
@@ -59,7 +59,7 @@ function GunCostTable() {
           </tr>
         </tbody>
       </table>
-      <p className="insights-note">Graco prices reflect published U.S. distributor retail pricing and may vary by dealer or discounts. See <a href={dealerGunPrices}>IDI gun listings</a>, <a href={pcParts}>Foampak PC cartridge prices</a>, and <a href={fxParts}>Spray Foam Systems FX cartridge prices</a>.</p>
+      <p className="insights-note" id="gun-price-sources">Published web list prices captured Dec 7, 2026. Excludes tax, freight and options. See <a href={dealerGunPrices}>IDI gun listings</a>, <a href={pcParts}>Foampak PC cartridge prices</a>, and <a href={fxParts}>Spray Foam Systems FX cartridge prices</a>.</p>
     </section>
   );
 }

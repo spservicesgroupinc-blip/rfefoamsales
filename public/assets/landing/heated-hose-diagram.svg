@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 390" fill="none">
+  <title>Heated hose paired line diagram</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#393734"/></pattern>
+    <path id="a" d="M60 153H178C220 153 220 95 300 95a100 100 0 1 1 0 200c-80 0-80-58-122-58H60"/>
+    <path id="b" d="M60 178H178C235 178 235 120 300 120a75 75 0 1 1 0 150c-65 0-65-58-122-58H60"/>
+  </defs>
+  <path fill="#181818" d="M0 0H600V390H0z"/><path fill="url(#grid)" d="M0 0H600V390H0z"/>
+  <g transform="translate(22)">
+    <g stroke="#0b0b0b" stroke-width="22"><use href="#a"/><use href="#b"/></g>
+    <g stroke-width="6"><use href="#a" stroke="#ef4742"/><use href="#b" stroke="#77b4e7"/></g>
+    <path d="M60 153H95M60 178H95M60 212H95M60 237H95" stroke="#ddd7cd" stroke-width="16"/>
+    <path d="M420 195H530m-10-6 10 6-10 6" stroke="#d4af37" stroke-width="2"/>
+  </g>
+  <g fill="#fff" font-family="monospace"><text x="446" y="179" font-size="23">100 FT</text><text x="300" y="353" text-anchor="middle" letter-spacing="3" font-size="16">A / B LINE DIAGRAM</text></g>
+</svg>

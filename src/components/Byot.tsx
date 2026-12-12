@@ -1,15 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownRight, Phone } from 'lucide-react';
 import { ByotQuote } from './ByotQuote';
-import {
-  competitorPrices,
-  models,
-  price,
-  rigPrices,
-  salesPhone,
-  trailerSavings,
-  type RigSelection,
-} from '../data/byot';
+import { byotStartingPrice, configurations, machineNames, models, modes, salesPhone, type RigSelection } from '../data/byot';
+import { useSectionVisible } from './useSectionVisible';
 import './Byot.css';
 
 const sharedEquipment = [
@@ -18,89 +11,12 @@ const sharedEquipment = [
   'Dual 2:1 transfer pumps',
   'RFE Air-Purge Gun',
   '200 ft of RFE heated hose plus whip',
-  'Clean-floor install or drop-in skid',
 ];
 
-function Comparison() {
-  const columns = [
-    {
-      title: 'RFE BYOT RH500 (Our Package)',
-      values: [
-        price(rigPrices.rh500.byot),
-        'RFE RH500 hydraulic · 45 lb/min at 3,000 psi',
-        '200 ft',
-        `Your own truck or trailer. RFE 7x16 turnkey is ${price(rigPrices.rh500.turnkey)} total with dual 5,200 lb axles and 10,400 lb GVWR.`,
-        `${price(rigPrices.rh500.byot)} BYOT or ${price(rigPrices.rh500.turnkey)} turnkey`,
-      ],
-    },
-    {
-      title: `Typical ${price(competitorPrices.starter)} Air Starter Rig (e.g., SprayEZ 3000)`,
-      values: [
-        price(competitorPrices.starter),
-        'Air-driven · 30 lb/min',
-        '150 ft',
-        'Uninsulated 7x16 with dual 3,500 lb axles and 7,000 lb GVWR.',
-        price(competitorPrices.highOutput),
-      ],
-    },
-  ];
-  const labels = [
-    'Starting price',
-    'Drive and output',
-    'Heated hose included',
-    'Trailer and axle capacity',
-    '45 lb/min hydraulic package',
-  ];
-  return (
-    <section className="byot-compare">
-      <div className="page-shell">
-        <h2>How RFE BYOT Compares to a {price(competitorPrices.starter)} Starter Rig</h2>
-        <div className="byot-vs-cards">
-          {columns.map((col) => (
-            <article key={col.title}>
-              <h3>{col.title}</h3>
-              <dl>
-                {labels.map((label, i) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{col.values[i]}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
-          ))}
-        </div>
-        <table className="byot-vs-table">
-          <thead>
-            <tr>
-              {columns.map((col) => (
-                <th scope="col" key={col.title}>
-                  {col.title}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {labels.map((label, i) => (
-              <tr key={label}>
-                {columns.map((col) => (
-                  <td key={col.title}>
-                    <small>{label}</small>
-                    {col.values[i]}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
-}
-
 export default function ByotPage() {
-  const [configuration, setConfiguration] = useState<'byot' | 'turnkey'>('byot');
-  const [selection, setSelection] = useState<RigSelection>({ machine: 'rh500', configuration: 'byot' });
+  const [selection, setSelection] = useState<RigSelection>({ configuration: 'byot' });
+  const { configuration } = selection;
+  const hideDock = useSectionVisible('#byot-quote, .site-footer');
   useEffect(() => {
     const previous = document.title;
     document.title = 'RFE BYOT Spray Foam Rigs | RFE Foam Equipment';
@@ -130,7 +46,7 @@ export default function ByotPage() {
             truck or trailer.
           </h1>
           <p>
-            Complete RFE spray rigs from <strong>{price(rigPrices.air.byot)}</strong>. Installed at our shop
+            BYOT spray rigs from <strong>{byotStartingPrice}</strong>. Installed at our shop
             or shipped on a skid.
           </p>
           <a className="button button--primary" href="#byot-packages">
@@ -141,106 +57,59 @@ export default function ByotPage() {
       <section className="byot-pricing page-shell" id="byot-packages">
         <h2>Choose your RFE rig.</h2>
         <div className="byot-switch" role="group" aria-label="Trailer configuration">
-          <button
-            type="button"
-            aria-pressed={configuration === 'byot'}
-            onClick={() => setConfiguration('byot')}
-          >
-            Bring Your Own Truck/Trailer (BYOT)
-          </button>
-          <button
-            type="button"
-            aria-pressed={configuration === 'turnkey'}
-            onClick={() => setConfiguration('turnkey')}
-          >
-            Include RFE 7x16 Trailer (Turnkey)
-          </button>
+          {modes.map(mode => (
+            <button type="button" key={mode} aria-pressed={configuration === mode}
+              onClick={() => setSelection({ ...selection, configuration: mode })}>
+              {configurations[mode]}
+            </button>
+          ))}
         </div>
         <p className="byot-mode-note" aria-live="polite">
-          {configuration === 'byot'
-            ? `Save ${price(trailerSavings)} by bringing your own truck or trailer.`
-            : 'Upgraded dual 5,200 lb axles (10,400 lb GVWR)'}
+          {configuration === 'hardware' ? 'Keep your generator and compressor. Installation is quoted separately.'
+            : configuration === 'byot' ? 'Use your vehicle. Choose shop installation or a shipped skid.'
+            : 'The trailer is included. Request a written quote for the complete rig.'}
         </p>
         <div className="byot-rigs">
-          {models.map((machine) => {
-            const rig = rigPrices[machine];
-            const hydraulic = machine === 'rh500';
-            const title = hydraulic
-              ? configuration === 'byot'
-                ? 'RFE RH500 Hydraulic Drop-In'
-                : 'RFE RH500 7x16 Hydraulic Turnkey'
-              : configuration === 'byot'
-                ? 'RFE Air Drop-In'
-                : 'RFE Air 7x16 Turnkey';
-            return (
-              <article key={machine} className={hydraulic ? 'byot-rig popular' : 'byot-rig'}>
-                <div className="byot-rig-head">
-                  <h3>{title}</h3>
-                  {hydraulic && <span>Most popular</span>}
-                </div>
-                <p className="byot-price">{price(rig[configuration])}</p>
-                <p>
-                  {hydraulic
-                    ? 'RH500 hydraulic proportioner · 45 lb/min · 3,000 psi'
-                    : 'RFE Air Machine · 25 lb/min'}
-                </p>
-                <details>
-                  <summary>Included equipment and installation</summary>
-                  <ul>
-                    {sharedEquipment.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </details>
-                <button
-                  type="button"
-                  className="button button--primary"
-                  onClick={() => choose({ machine, configuration })}
-                >
-                  Quote this {hydraulic ? 'RH500' : 'Air'} rig <ArrowDownRight size={16} />
-                </button>
-              </article>
-            );
-          })}
-        </div>
-        <article className="byot-hardware">
-          <h3>Already have a generator &amp; compressor?</h3>
-          <p>
-            RFE Hardware-Only Upgrade · Machine, RFE gun and 200 ft of heated hose for your existing rig.
-            Flat-rate installation is additional.
-          </p>
-          <div>
-            {models.map((machine) => (
-              <button
-                type="button"
-                key={machine}
-                className="button button--outline"
-                onClick={() => choose({ machine, configuration: 'hardware' })}
-              >
-                {rigPrices[machine].name} · {price(rigPrices[machine].hardware)} <ArrowDownRight size={16} />
+          {models.map(machine => (
+            <article key={machine} className="byot-rig">
+              <p className="section-kicker">{configurations[configuration]}</p>
+              <h3>{machineNames[machine]}</h3>
+              <p>{machine === 'rh500' ? 'Hydraulic · up to 45 lb/min' : 'Air-driven · up to 25 lb/min'}</p>
+              <details>
+                <summary>Included equipment</summary>
+                <ul>
+                  <li>{machineNames[machine]} proportioner</li>
+                  {configuration === 'hardware' ? (
+                    <><li>RFE Air-Purge Gun</li><li>200 ft of RFE heated hose</li></>
+                  ) : (
+                    <>
+                      <li>{configuration === 'turnkey' ? 'RFE 7x16 trailer' : 'Shop installation or drop-in skid'}</li>
+                      {sharedEquipment.map(item => <li key={item}>{item}</li>)}
+                    </>
+                  )}
+                </ul>
+              </details>
+              <button type="button" className="button button--primary" onClick={() => choose({ machine, configuration })}>
+                Quote this {machine === 'air' ? 'Air' : 'RH500'} {configuration === 'hardware' ? 'package' : 'rig'} <ArrowDownRight size={16} />
               </button>
-            ))}
-          </div>
-        </article>
-        <p className="byot-fine">
-          Prices exclude sales tax, freight, and optional trailer prep. Commercial financing available.
-        </p>
+            </article>
+          ))}
+        </div>
+        <p className="byot-fine">Request a written quote for your configuration. Starting price excludes tax, freight and optional trailer prep.</p>
       </section>
-      <Comparison />
-      <section className="byot-install page-shell">
+      {configuration === 'byot' && <section className="byot-install page-shell">
         <h2>Two ways to install.</h2>
         <div className="byot-methods">
           <article>
             <h3>In-shop custom install</h3>
             <p>
-              Drop off your clean, empty truck or trailer. RFE mounts, plumbs, wires, and wet-tests the system
-              under full thermal load.
+              Drop off your clean, empty truck or trailer. RFE mounts, plumbs and wires the system.
             </p>
           </article>
           <article>
             <h3>Pre-built drop-in skid</h3>
             <p>
-              RFE ships a pre-plumbed, wet-tested steel skid nationwide. Unload it with a forklift and bolt it
+              RFE ships a pre-plumbed steel skid nationwide. Unload it with a forklift and bolt it
               into your rig.
             </p>
           </article>
@@ -260,18 +129,18 @@ export default function ByotPage() {
             E-track and drum tie-downs, shore power and an electrical panel, or floor reinforcement.
           </p>
         </details>
-      </section>
+      </section>}
       <ByotQuote selection={selection} onSelect={setSelection} />
-      <div className="byot-dock">
+      {!hideDock && <div className="byot-dock">
         {salesPhone && (
           <a className="button button--outline-light" href={'tel:' + salesPhone.replace(/[^\d+]/g, '')}>
             <Phone size={16} /> Call RFE
           </a>
         )}
         <a className="button button--primary" href="#byot-quote">
-          Get RFE BYOT Quote
+          Get a written quote
         </a>
-      </div>
+      </div>}
     </div>
   );
 }

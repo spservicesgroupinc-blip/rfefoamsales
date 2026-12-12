@@ -4,7 +4,6 @@ import { EQUIPMENT_CATALOG } from '../data/equipment';
 import {
   filterEquipment,
   generateReferenceCode,
-  getResponseWindow,
   hasValidationErrors,
   isValidEmail,
   isValidPhone,
@@ -70,8 +69,7 @@ test('validateServiceForm validates all required repair fields including issue l
     phone: '555-309-4421',
     email: 'tom@rigpros.com',
     model: 'RH500',
-    serviceType: 'Emergency Breakdown Dispatch',
-    urgency: 'urgent',
+    serviceType: 'Proportioner Calibration & Repair',
     issue: 'Broken',
   });
   assert.equal(hasValidationErrors(shortIssueErrors), true);
@@ -82,23 +80,21 @@ test('validateServiceForm validates all required repair fields including issue l
     phone: '555-309-4421',
     email: 'tom@rigpros.com',
     model: 'RH500 Hydraulic Machine',
-    serviceType: 'Emergency Breakdown Dispatch',
-    urgency: 'urgent',
+    serviceType: 'Proportioner Calibration & Repair',
     issue: 'A-side pressure drops by 400 PSI when spraying closed-cell foam.',
   });
   assert.equal(hasValidationErrors(cleanErrors), false);
 });
 
 test('filterEquipment returns all units or only matching category', () => {
-  assert.equal(filterEquipment(EQUIPMENT_CATALOG, 'all').length, 3);
-  assert.equal(filterEquipment(EQUIPMENT_CATALOG, 'proportioners').length, 1);
+  assert.equal(filterEquipment(EQUIPMENT_CATALOG, 'all').length, 5);
+  assert.equal(filterEquipment(EQUIPMENT_CATALOG, 'proportioners').length, 2);
   assert.equal(filterEquipment(EQUIPMENT_CATALOG, 'guns')[0]?.id, 'air-purge-gun');
   assert.equal(filterEquipment(EQUIPMENT_CATALOG, 'pumps')[0]?.id, 'transfer-pump');
 });
 
-test('reference code and response window helpers return deterministic values', () => {
-  assert.equal(generateReferenceCode('RFE-Q', 42), 'RFE-Q-1042');
-  assert.equal(generateReferenceCode('RFE-S', 7), 'RFE-S-1007');
-  assert.match(getResponseWindow('urgent'), /2 business hours/i);
-  assert.match(getResponseWindow('standard'), /1 business day/i);
+test('references are unique across requests', () => {
+  const refs = new Set(Array.from({ length: 100 }, () => generateReferenceCode('RFE-Q')));
+  assert.equal(refs.size, 100);
+  assert.match(generateReferenceCode('RFE-S'), /^RFE-S-[A-F0-9]{20}$/);
 });

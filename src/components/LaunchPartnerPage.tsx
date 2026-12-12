@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Phone } from 'lucide-react';
 import {
   buildLaunchPartnerPayload,
+  getAppsScriptUrl,
   submitInfoRequest,
 } from '../utils/appsScriptClient';
 import type { LaunchPartnerFormInput } from '../utils/rfeLogic';
 import { generateReferenceCode, hasValidationErrors, validateLaunchPartnerForm } from '../utils/rfeLogic';
+import { useSectionVisible } from './useSectionVisible';
 import './LaunchPartnerPage.css';
 
 const SALES_PHONE = '260-414-9691';
@@ -20,7 +22,8 @@ const SEO_DESCRIPTION =
 function scrollToApplication() {
   const target = document.getElementById('partner-application');
   if (target) {
-    target.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
 }
 
@@ -75,6 +78,8 @@ function injectSeoMetadata() {
 
 export function LaunchPartnerPage() {
   const formRef = useRef<HTMLFormElement>(null);
+  const hideBar = useSectionVisible('#partner-application, .site-footer');
+  const connected = Boolean(getAppsScriptUrl());
   const [busy, setBusy] = useState(false);
   const [receipt, setReceipt] = useState<{
     payload: LaunchPartnerFormInput;
@@ -83,7 +88,7 @@ export function LaunchPartnerPage() {
 
   useEffect(() => {
     if (receipt) {
-      document.getElementById('lp-application-summary-title')?.focus({ preventScroll: true });
+      document.getElementById('lp-application-summary-title')?.focus();
     }
   }, [receipt]);
 
@@ -91,11 +96,11 @@ export function LaunchPartnerPage() {
     injectSeoMetadata();
   }, []);
 
-  async function deliver(payload: LaunchPartnerFormInput) {
+  async function deliver(payload: LaunchPartnerFormInput, reference = generateReferenceCode('RFE-LP')) {
     setBusy(true);
     try {
       const result = await submitInfoRequest(
-        buildLaunchPartnerPayload(payload, generateReferenceCode('RFE-LP', 1)),
+        buildLaunchPartnerPayload(payload, reference),
         { timeoutMs: 15000 }
       );
       setReceipt({
@@ -131,8 +136,13 @@ export function LaunchPartnerPage() {
 
     const errors = validateLaunchPartnerForm(input);
     if (hasValidationErrors(errors)) {
-      const firstInvalid = form.querySelector<HTMLElement>('[aria-invalid="true"]');
-      firstInvalid?.focus({ preventScroll: false });
+      const fieldsByKey = { name: 'lp-name', email: 'lp-email', phone: 'lp-phone', cityState: 'lp-citystate',
+        capitalReadiness: 'lp-capital', turnkeyPackageInterest: 'lp-package' };
+      const key = Object.keys(errors)[0] as keyof typeof fieldsByKey;
+      const field = form.querySelector<HTMLInputElement>('[name="' + fieldsByKey[key] + '"]');
+      field?.setCustomValidity(errors[key] ?? '');
+      field?.reportValidity();
+      field?.setCustomValidity('');
       return;
     }
 
@@ -145,14 +155,14 @@ export function LaunchPartnerPage() {
   const summaryHeading = isSent
     ? 'Application received'
     : isError
-      ? 'Application saved locally'
-      : 'Application ready to send';
+      ? 'Delivery unconfirmed'
+      : 'Draft only · Not sent';
 
   const summaryNote = isSent
     ? `Your application has been logged with the RFE team. Reference ${result?.reference ?? 'pending'}.`
     : isError
       ? result?.message ?? 'Could not send your application automatically. You can retry or call us directly.'
-      : 'Copy your details below to share with RFE. Automatic logging activates once the shop webhook is connected.';
+      : 'Copy your details before leaving this page. Call the shop to complete your application.';
 
   const copyText = [
     'RFE Foam Equipment — Launch Partner application',
@@ -198,10 +208,10 @@ export function LaunchPartnerPage() {
             Turnkey Rig Partnership
           </h1>
           <p className="lp-subhead lp-subhead--mobile">
-            Launch your own spray foam company for $24,950 upfront — not $60K+. Complete 7×16 rig, hands-on training &amp; 12–48 month coaching.
+            Launch your own spray foam company for $24,950 upfront. Complete 7×16 rig, hands-on training &amp; 12–48 month coaching.
           </p>
           <p className="lp-subhead lp-subhead--desktop">
-            Start your own spray foam company for $24,950 upfront — not $60,000+. We're a family-owned equipment shop
+            Start your own spray foam company for $24,950 upfront. We're a family-owned equipment shop
             that actually cares about people and wants to help you succeed. You get a complete wet-tested 7×16 trailer
             rig under your own company name, hands-on machine &amp; gun training in our shop, and 12–48 months of honest
             bidding and business coaching.
@@ -255,22 +265,21 @@ export function LaunchPartnerPage() {
               </span>
             </div>
             <h2 id="lp-comparison-title" className="lp-h2">
-              Why Tie Up $60,000+ Before Spraying Job #1?
+              Compare the purchase price with the upfront entry.
             </h2>
             <div className="lp-card-grid">
               <article className="lp-card lp-card--muted">
-                <h3 className="lp-card-title">Typical Turnkey Rig Purchase</h3>
+                <h3 className="lp-card-title">SprayEZ rig purchase prices</h3>
                 <div className="lp-card-big">$59,995 – $69,760+</div>
-                <p className="lp-card-note">upfront</p>
+                <p className="lp-card-note">Published starting prices</p>
                 <p className="lp-card-fine">
-                  Published competitor starting prices exclude tax, freight, foam, and ongoing business coaching.
+                  SprayEZ rig listings captured Dec 6, 2026. Prices exclude tax, freight and options. These are purchase prices. The RFE figure is the upfront payment only.
                 </p>
                 <ul className="lp-card-list">
                   <li>Graco GH-2 Insulated Rig starts at $59,995</li>
                   <li>SprayEZ 4500 (45 lb/min, 7×18 insulated) starts at $64,995</li>
                   <li>SprayEZ PMC PH-2 (7×18 insulated) starts at $67,053</li>
                   <li>Graco R2 E-30 Insulated Rig starts at $69,760</li>
-                  <li>You write a huge check up front, then figure out estimating, setup, and troubleshooting on your own.</li>
                 </ul>
               </article>
               <article className="lp-card lp-card--highlight">
@@ -305,13 +314,13 @@ export function LaunchPartnerPage() {
                 <p className="lp-card-body">
                   Full enclosed <strong>7×16 V-Nose trailer</strong> with upgraded <strong>dual 5,200 lb axles</strong>
                   (10,400 lb capacity) and an <strong>18 kW EFI generator</strong>, built around the field-serviceable
-                  <strong>RFE Air Machine</strong> ($7,500 retail, 25 lb/min), <strong>RFE R2 Air-Purge Spray Gun</strong>
+                  <strong>RFE Air Machine</strong> (up to 25 lb/min), <strong>RFE R2 Air-Purge Spray Gun</strong>
                   ($985 retail), and <strong>200 ft heated hose</strong> ($3,900 retail) — installed, plumbed, and
                   wet-tested under thermal load in our shop.
                 </p>
                 <p className="lp-card-body lp-card-body--small">
                   Want higher production? Ask about stepping up to the <strong>RFE RH500 Hydraulic Proportioner</strong>
-                  ($18,999 retail, 45 lb/min, 3,000 PSI) plus full custom brand, website &amp; marketing buildout — our
+                  (up to 45 lb/min, 3,000 PSI) plus full custom brand, website &amp; marketing buildout — our
                   Top-Tier Turnkey Launch Package — on your fit call.
                 </p>
               </article>
@@ -427,7 +436,7 @@ export function LaunchPartnerPage() {
                 <summary className="lp-faq-summary">Why does RFE offer a Turnkey Rig Partnership?</summary>
                 <p className="lp-faq-answer">
                   We’re a family-owned business that has spent years in the spray foam trade, and we know firsthand how
-                  tough it is for good, hardworking people to come up with $60,000+ upfront and figure everything out on
+                  tough it is for good, hardworking people to cover startup costs and figure everything out on
                   their own. We built this partnership to give committed operators a fair, honest path into their own
                   business — with real shop training and hands-on support from people who actually want to see you win.
                 </p>
@@ -489,16 +498,16 @@ export function LaunchPartnerPage() {
               </span>
             </div>
             <h2 id="lp-apply-title" className="lp-h2">Apply for the Turnkey Rig Partnership</h2>
-            <p className="lp-subhead">Takes 60 seconds. Goes straight to our family-owned shop — no sales call center, no pressure.</p>
+            <p className="lp-subhead">{connected ? 'Request a call with our family-owned shop.' : 'Create a draft here, then call the shop to complete your application.'}</p>
 
-            {receipt ? (
+            {receipt && (
               <div className="lp-confirmation" data-status={result?.status ?? 'local'}>
                 <div className="lp-confirmation-heading">
                   <span
-                    className={`lp-confirmation-icon ${isSent ? 'lp-icon--ok' : isError ? 'lp-icon--warn' : 'lp-icon--ok'}`}
+                    className={`lp-confirmation-icon ${isSent ? 'lp-icon--ok' : 'lp-icon--warn'}`}
                     aria-hidden="true"
                   >
-                    {isSent || !isError ? '✓' : '⚠'}
+                    {isSent ? '✓' : '⚠'}
                   </span>
                   <div>
                     <h4 id="lp-application-summary-title" tabIndex={-1}>
@@ -526,16 +535,20 @@ export function LaunchPartnerPage() {
                     <dd>{receipt.payload.cityState}</dd>
                   </div>
                 </dl>
+                {!isSent && (
+                  <textarea aria-label="Application details to copy" readOnly value={copyText}
+                    onFocus={event => event.currentTarget.select()} rows={6} />
+                )}
                 <div className="lp-confirmation-actions">
                   {isError && (
-                    <button
-                      type="button"
-                      className="lp-button lp-button--outline"
-                      onClick={() => {
-                        formRef.current?.reset();
-                        setReceipt(null);
-                      }}
-                    >
+                    <button type="button" className="lp-button lp-button--outline" disabled={busy}
+                      onClick={() => void deliver(receipt.payload, result?.reference)}>
+                      {busy ? 'Retrying…' : 'Retry sending'}
+                    </button>
+                  )}
+                  {!isSent && (
+                    <button type="button" className="lp-button lp-button--outline" disabled={busy}
+                      onClick={() => { setReceipt(null); requestAnimationFrame(() => document.getElementById('lp-name')?.focus()); }}>
                       Edit details
                     </button>
                   )}
@@ -544,8 +557,8 @@ export function LaunchPartnerPage() {
                   </a>
                 </div>
               </div>
-            ) : (
-              <form ref={formRef} onSubmit={submit} noValidate className="lp-form">
+            )}
+            <form ref={formRef} hidden={Boolean(receipt)} onSubmit={submit} className="lp-form">
                 <div className="lp-field">
                   <label htmlFor="lp-name">Full Name <span className="lp-required">*</span></label>
                   <input
@@ -676,7 +689,7 @@ export function LaunchPartnerPage() {
                   className="lp-button lp-button--primary lp-button--full"
                   disabled={busy}
                 >
-                  {busy ? 'Submitting…' : 'Request My Partnership Call'}
+                  {busy ? 'Submitting…' : connected ? 'Request My Partnership Call' : 'Create application draft'}
                 </button>
                 <p className="lp-form-note">
                   Prefer to talk right now?{' '}
@@ -684,14 +697,13 @@ export function LaunchPartnerPage() {
                     Call {SALES_PHONE}
                   </a>
                 </p>
-              </form>
-            )}
+            </form>
           </section>
         </div>
       </div>
 
       {/* Sticky mobile bottom bar */}
-      <nav className="lp-sticky-bar" aria-label="Launch partner actions">
+      {!hideBar && <nav className="lp-sticky-bar" aria-label="Launch partner actions">
         <a
           href={`tel:${SALES_PHONE_TEL}`}
           className="lp-sticky-button lp-sticky-button--call"
@@ -708,7 +720,7 @@ export function LaunchPartnerPage() {
           <ArrowUpRight size={18} aria-hidden="true" />
           <span>Apply Now</span>
         </button>
-      </nav>
+      </nav>}
     </section>
   );
 }

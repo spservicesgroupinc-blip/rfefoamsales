@@ -317,8 +317,6 @@ function validatePayload_(raw) {
   // Service request validation
   var model = sanitizeSingleLine_(raw.model, CONFIG.LIMITS.SHORT_TEXT);
   var serviceType = sanitizeSingleLine_(raw.serviceType, CONFIG.LIMITS.SHORT_TEXT);
-  var urgencyRaw = String(raw.urgency || 'standard').trim().toLowerCase();
-  var urgency = urgencyRaw.indexOf('urgent') === 0 ? 'urgent' : 'standard';
   var issue = sanitizeMultiLine_(raw.issue, CONFIG.LIMITS.LONG_TEXT);
 
   if (!phone || phone.replace(/\D/g, '').length < 10) {
@@ -334,11 +332,6 @@ function validatePayload_(raw) {
     return { ok: false, error: 'Please describe the issue (at least 10 characters).' };
   }
 
-  var responseWindow =
-    urgency === 'urgent'
-      ? 'Priority tech callback within 2 business hours'
-      : 'Service coordinator response within 1 business day';
-
   return {
     ok: true,
     data: {
@@ -349,10 +342,7 @@ function validatePayload_(raw) {
       phone: phone,
       model: model,
       serviceType: serviceType,
-      urgency: urgency,
-      urgencyLabel: urgency === 'urgent' ? 'Urgent · Rig down' : 'Standard',
       issue: issue,
-      responseWindow: responseWindow,
       submittedAt: submittedAt,
     },
   };
@@ -415,7 +405,7 @@ function getSheetSchemas_() {
         'Email',
         'Phone',
         'Equipment / Model',
-        'Priority / Service Type',
+        'Service Type',
         'Notes / Issue Summary',
         'Status',
         'Thank-You Email Sent',
@@ -451,9 +441,9 @@ function getSheetSchemas_() {
         'Phone',
         'Equipment Model',
         'Service Type',
-        'Urgency',
+        'Reserved (legacy)',
         'Issue Description',
-        'Response Window',
+        'Reserved (legacy timing)',
         'Status',
         'Thank-You Email Sent',
       ],
@@ -508,12 +498,12 @@ function ensureSheetStructure_(spreadsheet) {
   }
 }
 
-function appendDataRow_(sheet, values, statusColumn, urgentColumn) {
+function appendDataRow_(sheet, values, statusColumn) {
   sheet.appendRow(values);
   var rowIndex = sheet.getLastRow();
 
   // Explicitly reset data row formatting so it never inherits Row 1 header
-  // styling or a previous row's urgent highlight.
+  // styling or a previous row's highlight.
   sheet
     .getRange(rowIndex, 1, 1, values.length)
     .setFontWeight('normal')
@@ -524,14 +514,6 @@ function appendDataRow_(sheet, values, statusColumn, urgentColumn) {
 
   if (statusColumn) {
     sheet.getRange(rowIndex, statusColumn).setDataValidation(buildStatusValidation_());
-  }
-
-  if (urgentColumn) {
-    sheet
-      .getRange(rowIndex, urgentColumn)
-      .setBackground('#fbe4e6')
-      .setFontColor('#9a161d')
-      .setFontWeight('bold');
   }
 
   return rowIndex;
@@ -563,8 +545,7 @@ function appendToSheets_(spreadsheet, record, emailSent, timezone) {
         'New',
         emailFlag,
       ],
-      10,
-      null
+      10
     );
 
     var quoteSheet = spreadsheet.getSheetByName(CONFIG.SHEETS.QUOTES);
@@ -581,8 +562,7 @@ function appendToSheets_(spreadsheet, record, emailSent, timezone) {
         'New',
         emailFlag,
       ],
-      8,
-      null
+      8
     );
 
     return {
@@ -604,13 +584,12 @@ function appendToSheets_(spreadsheet, record, emailSent, timezone) {
       sanitizeSheetCell_(record.email),
       sanitizeSheetCell_(record.phone),
       sanitizeSheetCell_(record.model),
-      sanitizeSheetCell_(record.urgencyLabel + ' · ' + record.serviceType),
+      sanitizeSheetCell_(record.serviceType),
       sanitizeSheetCell_(record.issue),
       'New',
       emailFlag,
     ],
-    10,
-    record.urgency === 'urgent' ? 8 : null
+    10
   );
 
   var serviceSheet = spreadsheet.getSheetByName(CONFIG.SHEETS.SERVICE);
@@ -624,14 +603,13 @@ function appendToSheets_(spreadsheet, record, emailSent, timezone) {
       sanitizeSheetCell_(record.phone),
       sanitizeSheetCell_(record.model),
       sanitizeSheetCell_(record.serviceType),
-      sanitizeSheetCell_(record.urgencyLabel),
+      '', // Keep historical sheet column positions.
       sanitizeSheetCell_(record.issue),
-      sanitizeSheetCell_(record.responseWindow),
+      '', // Keep historical sheet column positions.
       'New',
       emailFlag,
     ],
-    11,
-    record.urgency === 'urgent' ? 8 : null
+    11
   );
 
   return {
@@ -684,12 +662,11 @@ function sendThankYouEmail_(record, timezone) {
 
 function buildCustomerEmailContent_(record, timezone) {
   var isService = record.requestType === 'service';
-  var isUrgent = isService && record.urgency === 'urgent';
   var reference = record.reference;
   var submittedLabel = formatSubmittedAt_(record.submittedAt, timezone);
 
   var subject = isService
-    ? (isUrgent ? '[URGENT] ' : '') + 'Service request received — ' + CONFIG.COMPANY_NAME + ' [' + reference + ']'
+    ? 'Service request received — ' + CONFIG.COMPANY_NAME + ' [' + reference + ']'
     : 'Thank you for your quote request — ' + CONFIG.COMPANY_NAME + ' [' + reference + ']';
 
   var preheader = isService
@@ -708,10 +685,8 @@ function buildCustomerEmailContent_(record, timezone) {
   // Keep SLA-style wording internal unless the brand-truth ledger marks it LIVE.
   var nextSteps = isService
     ? [
-        'Our service team reviews the model, issue, and priority you sent.',
-        isUrgent
-          ? 'Your request is flagged urgent. A technician will use your phone number to start triage.'
-          : 'A service coordinator will contact you to confirm the repair path.',
+        'Our service team reviews the model and issue you sent.',
+        'A service coordinator will contact you to confirm the repair path.',
         'We confirm the next step and estimate before work begins.',
       ]
     : [
@@ -729,7 +704,6 @@ function buildCustomerEmailContent_(record, timezone) {
         ['Phone', record.phone],
         ['Equipment Model', record.model],
         ['Service Type', record.serviceType],
-        ['Priority', record.urgencyLabel],
         ['Issue Summary', record.issue],
       ]
     : [
@@ -748,7 +722,6 @@ function buildCustomerEmailContent_(record, timezone) {
 
   return {
     isService: isService,
-    isUrgent: isUrgent,
     subject: subject,
     preheader: preheader,
     headline: headline,
@@ -814,9 +787,9 @@ function buildThankYouPlainText_(record, content) {
 }
 
 function buildThankYouHtml_(record, content) {
-  var accent = content.isUrgent ? '#d91e26' : '#e5b43b';
+  var accent = '#D4AF37';
   var eyebrow = content.isService
-    ? (content.isUrgent ? 'Urgent service · rig down' : 'Service & repair request')
+    ? 'Service & repair request'
     : 'Equipment quote request';
 
   var rowsHtml = content.detailRows
@@ -982,9 +955,7 @@ function sendTeamNotificationEmail_(record, sheetUrl, customerEmailSent) {
   if (recipients.length === 0) return;
 
   var isService = record.requestType === 'service';
-  var prefix = isService && record.urgency === 'urgent' ? '[URGENT RIG DOWN] ' : '';
   var subject =
-    prefix +
     'New ' +
     (isService ? 'Service' : 'Quote') +
     ' Request: ' +
@@ -1006,7 +977,6 @@ function sendTeamNotificationEmail_(record, sheetUrl, customerEmailSent) {
     lines.push(
       'Equipment Model: ' + record.model,
       'Service Type: ' + record.serviceType,
-      'Urgency: ' + record.urgencyLabel,
       'Issue: ' + record.issue
     );
   } else {

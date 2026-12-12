@@ -2,6 +2,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight, BadgeCheck, Expand, ExternalLink } 
 import { useEffect } from 'react';
 import type { Comparison } from '../data/comparisons';
 import { formatPrice, percentBelow } from '../data/comparisons';
+import { EQUIPMENT_CATALOG } from '../data/equipment';
 import { Header } from './Header';
 import type { LightboxImage } from './ImageLightbox';
 import './ComparisonPage.css';
@@ -15,7 +16,9 @@ interface ComparisonPageProps {
 
 export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onInspectImage }: ComparisonPageProps) {
   const { rfe, competitor, additionalBenchmark } = comparison;
-  const rfeImage = rfe.image;
+  const product = EQUIPMENT_CATALOG.find(item => item.id === comparison.equipmentId)!;
+  const rfeImage = rfe.image ?? product.image;
+  const rfePrice = rfe.price == null ? 'Written quote' : formatPrice(rfe.price);
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -28,7 +31,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
   return (
     <div className="compare-page">
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header page="comparison" />
+      <Header page="comparison" equipmentId={product.id} />
       <main id="main-content" tabIndex={-1}>
         <section className="compare-hero">
           <div className="page-shell">
@@ -46,7 +49,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
             <div className="compare-savings" role="group" aria-label="Upfront equipment prices">
               <div>
                 <span>RFE price</span>
-                <strong>{formatPrice(rfe.price)}</strong>
+                <strong>{rfePrice}</strong>
                 {comparison.priceBasis && <span>{comparison.priceBasis}</span>}
               </div>
               <div>
@@ -54,12 +57,13 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
                 <strong>{formatPrice(competitor.price)}</strong>
                 {comparison.priceBasis && <span>{comparison.priceBasis}</span>}
               </div>
-              <div className="compare-savings-callout">
+              {comparison.savings != null && <div className="compare-savings-callout">
                 <span>Price difference</span>
                 <strong>{formatPrice(comparison.savings)}</strong>
                 <em>{comparison.savingsPercent}% less with RFE</em>
-              </div>
+              </div>}
             </div>
+            <p className="compare-source"><a href={competitor.sourceUrl} target="_blank" rel="noreferrer">Christian Fabrication listing</a> · Published web list prices captured Dec 7, 2026. Excludes tax, freight and options.</p>
             <p className="compare-summary">{comparison.summary}</p>
           </div>
         </section>
@@ -76,22 +80,22 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
                   aria-haspopup="dialog"
                   onClick={() => onInspectImage({
                     src: rfeImage,
-                    alt: rfe.imageAlt ?? '',
+                    alt: rfe.imageAlt ?? product.imageAlt,
                     title: rfe.name,
                     eyebrow: 'RFE Foam Equipment',
                   })}
                 >
-                  <img src={rfeImage} alt={rfe.imageAlt ?? ''} loading="lazy" decoding="async" />
+                  <img src={rfeImage} alt={rfe.imageAlt ?? product.imageAlt} loading="lazy" decoding="async" />
                   <span className="compare-card-zoom" aria-hidden="true"><Expand size={17} /></span>
                 </button>
               )}
               <h2>{rfe.name}</h2>
               <p className="compare-card-model">Model {rfe.model}</p>
-              <p className="compare-card-price">{formatPrice(rfe.price)}{comparison.priceBasis && <span> {comparison.priceBasis}</span>}</p>
+              <p className="compare-card-price">{rfePrice}{comparison.priceBasis && <span> {comparison.priceBasis}</span>}</p>
               <button
                 className="button button--primary"
                 type="button"
-                onClick={() => onRequestQuote(rfe.name)}
+                onClick={() => onRequestQuote(product.quoteOption)}
               >
                 Request a quote <ArrowUpRight size={16} aria-hidden="true" />
               </button>
@@ -177,7 +181,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
                 The {competitor.brand} price and specifications come from the Christian Fabrication listing.
                 Dealer pricing changes over time.
               </p>
-              {additionalBenchmark && (
+              {additionalBenchmark && rfe.price != null && (
                 <p className="compare-benchmark">
                   RFE is {percentBelow(rfe.price, additionalBenchmark.price)}% ({formatPrice(additionalBenchmark.price - rfe.price)}) below the{' '}
                   <a href={additionalBenchmark.sourceUrl} target="_blank" rel="noreferrer">{additionalBenchmark.name} listing</a>
@@ -190,9 +194,9 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
 
         <section className="compare-cta">
           <div className="page-shell">
-            <h2>Put the {formatPrice(comparison.savings)} back in the business.</h2>
-            <p>Tell us the job and we’ll spec the {rfe.name} with the hose and gun to match.</p>
-            <button className="button button--primary" type="button" onClick={() => onRequestQuote(rfe.name)}>
+            <h2>Get a written quote for your setup.</h2>
+            <p>Tell us which equipment you already have and what you need for your next job.</p>
+            <button className="button button--primary" type="button" onClick={() => onRequestQuote(product.quoteOption)}>
               Get pricing on the {rfe.name} <ArrowUpRight size={16} aria-hidden="true" />
             </button>
           </div>

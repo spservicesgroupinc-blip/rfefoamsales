@@ -9,102 +9,24 @@
 .byot-route .footer-nav a, .byot-route .footer-top { display: inline-flex; align-items: center; }
 .byot-intro, .byot-mast { color: #faf6ef; --section-accent: var(--brand-gold); background: linear-gradient(90deg, #100e0dfc 4%, #100e0dcc 56%, #100e0d33), url('/assets/landing/r10-workshop.webp') 77% 58% / cover; }
 .byot-intro { padding-block: clamp(2.5rem, 6vw, 5rem); }
-.byot-popup {
-  position: fixed;
-  inset: auto 0 max(.75rem, env(safe-area-inset-bottom));
-  margin: 0 auto;
-  width: min(calc(100% - 1.5rem), 27rem);
-  max-height: calc(100dvh - 2rem - env(safe-area-inset-bottom));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 0;
-  border: 1px solid #635548;
-  border-radius: 1rem;
-  color: #faf6ef;
-  background: #191512;
-  box-shadow: 0 1rem 4rem #0008;
-  --section-accent: var(--brand-gold);
-  --focus-color: var(--brand-gold);
-}
-.byot-popup::backdrop { background: #080605a8; }
-.byot-popup-panel { position: relative; }
-.byot-popup-grip {
-  position: absolute;
-  z-index: 1;
-  top: .55rem;
-  left: 50%;
-  width: 2.75rem;
-  height: .3rem;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: #ffffffa8;
-  box-shadow: 0 1px 2px #0006;
-  touch-action: none;
-}
-.byot-popup-photo {
-  aspect-ratio: 1792 / 1180;
-  max-height: 45dvh;
-  background: linear-gradient(0deg, #191512, transparent 22%), url('/assets/landing/byot-banner.jpg') center / cover;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.byot-popup-close {
-  position: absolute;
-  top: .5rem;
-  right: .5rem;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #ffffff48;
-  border-radius: 50%;
-  background: #191512e8;
-  color: #fff;
-}
-.byot-popup-copy { padding: .5rem 1.25rem 1.25rem; }
-.byot-popup-copy h2 { margin: .5rem 0; font: 800 clamp(2.15rem, 10vw, 3rem)/1 var(--font-display); }
-.byot-popup-copy p:not(.section-kicker) { color: #e6ddd4; line-height: 1.5; }
-.byot-popup-copy .button { width: 100%; min-height: 48px; margin-top: 1rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .byot-popup[open] { animation: byot-sheet-enter 700ms cubic-bezier(.22,.9,.24,1) both; }
-  .byot-popup[open]::backdrop { animation: byot-backdrop-enter 450ms ease-out both; }
-  @keyframes byot-sheet-enter { from { opacity: 0; transform: translateY(calc(100% + 2rem)); } }
-  @keyframes byot-backdrop-enter { from { opacity: 0; } }
-}
 .byot-mast { padding-block: clamp(2rem, 6vw, 5rem); }
 .byot-mast h1, .byot-intro h2 { margin: .65rem 0 .9rem; }
 .byot-mast p:not(.section-kicker), .byot-intro p:not(.section-kicker) { max-width: 31rem; color: #ece4d8; }
 .byot-mast .button, .byot-intro .button { margin-top: 1rem; }
-.byot-pricing, .byot-install, .byot-compare, .byot-quote { padding-block: clamp(2rem, 5vw, 4rem); }
-.byot-switch, .byot-rigs, .byot-methods, .byot-vs-cards, .byot-inputs { display: grid; gap: .85rem; }
-.byot-switch { gap: .25rem; margin-top: 1.25rem; padding: .25rem; border: 1px solid var(--line); border-radius: .7rem; background: #eae3da; }
-.byot-switch button { padding: .5rem .75rem; background: transparent; color: var(--ink); border: 0; border-radius: .5rem; font: 650 .95rem/1.25 var(--font-sans); }
+.byot-pricing, .byot-install, .byot-quote { padding-block: clamp(2rem, 5vw, 4rem); }
+.byot-switch, .byot-rigs, .byot-methods, .byot-inputs { display: grid; gap: .85rem; }
+.byot-switch { gap: .25rem; margin-top: 1.25rem; padding: .25rem; border: 1px solid var(--line); border-radius: 3px; background: #eae3da; }
+.byot-switch button { padding: .5rem .75rem; background: transparent; color: var(--ink); border: 0; border-radius: 3px; font: 650 .95rem/1.25 var(--font-sans); }
 .byot-switch button[aria-pressed="true"] { background: var(--ink); color: white; }
 .byot-mode-note { margin: .7rem 0 1.15rem; font-weight: 600; }
-.byot-rig, .byot-hardware { padding: clamp(1rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: .6rem; background: #fffdf9; }
-.byot-rig.popular { border-top: 3px solid var(--brand-red); }
-.byot-rig-head { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
-.byot-rig-head span { color: #8f1019; font: 650 .75rem/1.2 var(--font-sans); }
-.byot-rig .byot-price { margin: .5rem 0; font: 800 clamp(2.5rem, 4vw, 3.8rem)/1 var(--font-display); }
-.byot details { margin-top: .75rem; border-block-start: 1px solid var(--line); }
-.byot summary { display: list-item; align-content: center; cursor: pointer; font-weight: 650; padding-block: .75rem; }
-.byot details ul { padding-inline-start: 1.3rem; line-height: 1.5; }
+.byot-rig, .byot-hardware { padding: clamp(1rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 3px; background: #fffdf9; }
+.byot-rig h3 { margin-block: .6rem; font-size: 2rem; }
 .byot-rig .button { margin-top: .6rem; }
-.byot-hardware { margin-top: 1rem; }
-.byot-hardware p, .byot-methods p { margin-top: .5rem; }
-.byot-hardware div, .byot-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-.byot-hardware div { margin-top: .75rem; }
+
+.byot-methods p { margin-top: .5rem; }
+.byot-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+
 .byot-fine { font-size: .83rem; color: var(--muted); margin-top: .75rem; }
-.byot-compare { background: #201b18; color: #faf6ef; }
-.byot-compare h2 { max-width: 21ch; margin-bottom: 1.5rem; }
-.byot-vs-cards article, .byot-vs-table { border: 1px solid #665a4d; }
-.byot-vs-cards article { padding: 1rem; }
-.byot-vs-cards article:first-child h3, .byot-vs-table th:first-child { color: var(--brand-gold); }
-.byot-vs-cards dl div { margin-top: .75rem; }
-.byot dt, .byot-vs-table small { display: block; color: #d0c4b6; font: 600 .8rem/1.5 var(--font-sans); }
-.byot-vs-table { display: none; width: 100%; table-layout: fixed; border-collapse: collapse; }
-.byot-vs-table th, .byot-vs-table td { padding: 1rem; text-align: left; vertical-align: top; border: 1px solid #51463c; }
 .byot-methods { margin-block: 1.3rem; }
 .byot-quote { background: #ebe3d7; }
 .byot-quote h2 { margin-block: .5rem 1.25rem; }
@@ -112,22 +34,22 @@
 .byot-fields fieldset, .byot-fields { border: 0; min-width: 0; margin: 0; padding-inline: 0; }
 .byot-fields legend, .byot-inputs label { font-weight: 650; }
 .byot-fields legend { margin-bottom: .45rem; }
-.byot-chips label { display: inline-flex; align-items: center; min-height: 48px; gap: .5rem; border-radius: 2rem; padding: .5rem .85rem; background: #fffdf9; border: 1px solid #a59989; cursor: pointer; }
+.byot-chips label { display: inline-flex; align-items: center; min-height: 48px; gap: .5rem; border-radius: 3px; padding: .5rem .85rem; background: #fffdf9; border: 1px solid #a59989; cursor: pointer; }
 .byot-chips label:has(:checked) { border-color: var(--ink); background: var(--ink); color: white; }
 .byot-chips label:focus-within { outline: 2px solid var(--brand-red); outline-offset: 2px; }
 .byot-chips input { accent-color: var(--brand-red); }
 .byot-inputs label { display: grid; gap: .3rem; }
-.byot-inputs input { min-width: 0; width: 100%; min-height: 48px; border: 1px solid #a59989; border-radius: .4rem; padding: .6rem; background: white; font-size: 1rem; }
+.byot-inputs input { min-width: 0; width: 100%; min-height: 48px; border: 1px solid #a59989; border-radius: 3px; padding: .6rem; background: white; font-size: 1rem; }
 .byot-fields > button { justify-self: start; }
 .byot-dock { position: fixed; z-index: 35; inset: auto 0 0; display: flex; gap: .5rem; padding: .5rem var(--page-gutter) calc(.5rem + env(safe-area-inset-bottom)); background: #151211; border-top: 1px solid #52483d; }
 .byot-dock a { flex: 1; }
 .byot-route { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
-.byot-quote { scroll-margin-top: var(--header-height); padding-bottom: 6rem; }
+.byot-quote { scroll-margin-top: 1rem; }
 .byot [hidden] { display: none; }
 @media (min-width: 768px) {
-  .byot-dock, .byot-vs-cards { display: none; }
+  .byot-dock { display: none; }
   .byot-route { padding-bottom: 0; }
   .byot-switch, .byot-rigs, .byot-methods, .byot-inputs { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .byot-vs-table { display: table; }
+  .byot-switch { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .byot-quote .page-shell { max-width: 54rem; }
 }

@@ -144,23 +144,23 @@ export function RequestSummary({
     deliveryStatus === 'sent'
       ? 'Request received'
       : deliveryStatus === 'error'
-        ? 'Request saved locally'
-        : 'Request ready to share';
+        ? 'Delivery unconfirmed'
+        : 'Draft only · Not sent';
 
   const summaryNote =
     deliveryStatus === 'sent'
       ? emailSent && recipientEmail
-        ? `Your contact information was added to our log and a thank-you email was sent to ${recipientEmail}.`
-        : 'Your contact information was logged with the RFE team.'
+        ? `We received your request and sent confirmation to ${recipientEmail}.`
+        : 'The shop received your request.'
       : deliveryStatus === 'error'
-        ? deliveryError || 'Could not send your request automatically. You can retry or copy your summary below.'
-        : 'Copy these details to share with RFE. Automatic confirmation emails and Google Sheet logging activate once your Apps Script web app is connected.';
+        ? 'We couldn’t confirm receipt. Retry or call the shop. Copy the details before leaving this page.'
+        : 'Copy your details before leaving this page. Call the shop to complete your request.';
 
   return (
     <div className="request-summary" data-testid={`${kind}-confirmation`} data-delivery-status={deliveryStatus}>
       <div className="request-summary-heading">
-        <span className={deliveryStatus === 'error' ? 'request-summary-icon request-summary-icon--warning' : 'request-summary-icon'}>
-          {deliveryStatus === 'error' ? <AlertCircle size={20} aria-hidden="true" /> : <Check size={20} aria-hidden="true" />}
+        <span className={deliveryStatus !== 'sent' ? 'request-summary-icon request-summary-icon--warning' : 'request-summary-icon'}>
+          {deliveryStatus !== 'sent' ? <AlertCircle size={20} aria-hidden="true" /> : <Check size={20} aria-hidden="true" />}
         </span>
         <div>
           <h4 id={`${kind}-summary-title`} tabIndex={-1}>{summaryHeading}</h4>
@@ -199,7 +199,12 @@ export function RequestSummary({
           {copyStatus === 'copied' ? <ClipboardCheck size={17} aria-hidden="true" /> : <Clipboard size={17} aria-hidden="true" />}
           Copy request
         </button>
-        <button type="button" className="button button--outline" onClick={onEdit}>Edit details</button>
+        {deliveryStatus !== 'sent' && (
+          <>
+            <a className="shop-call" href="tel:2604149691">Call 260-414-9691</a>
+            <button type="button" className="button button--outline" onClick={onEdit}>Edit details</button>
+          </>
+        )}
         <button type="button" className="request-text-button" onClick={onReset}>Start another</button>
       </div>
       <p className="request-copy-status" role="status">{copyStatus === 'copied' && 'Request copied to your clipboard.'}</p>

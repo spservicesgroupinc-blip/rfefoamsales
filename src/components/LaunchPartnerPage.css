@@ -575,6 +575,8 @@
 }
 
 /* --- Application form --- */
+.lp-form[hidden] { display: none; }
+.lp-confirmation textarea { width: 100%; padding: .75rem; color: #fff; background: #111; font: inherit; }
 .lp-form {
   display: flex;
   flex-direction: column;
