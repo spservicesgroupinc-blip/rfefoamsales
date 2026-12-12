@@ -1,27 +1,23 @@
-# AGENTS.md — RFE Foam Equipment (rfefoamequipment-header)
+# RFE Foam Equipment · rfefoamsales
 
-## Brand truth comes first
+## Start here
 
-Load the **`rfe-brand-truth`** skill before doing any of the following, and treat it as authoritative over memory and code:
+Load the [rfe-brand-truth skill](.opencode/skills/rfe-brand-truth/SKILL.md) before quoting prices, specifications, warranty or financing terms, writing product or marketing copy, designing claim-bearing UI, researching competitors, auditing RFE assets or pushing to main. It owns claim status. Report contradictions to the owner and keep disputed values out of public output pending review.
 
-- Quoting a price, spec, warranty, SLA, or financing term
-- Writing marketing, product, or comparison copy
-- Designing or changing any UI that shows prices, specs, or claims
-- Researching or citing competitors
-- Auditing any RFE asset or page for drift
+For app or website design, read the [companion app UI specification](docs/rfe-companion-app-ui.md). It defines the refreshed visual direction and recommends interaction patterns. Its example screens do not establish new offers or backend capabilities.
 
-Skill file: `.opencode/skills/rfe-brand-truth/SKILL.md`
+## Brand and offer rules
 
-**Key rules from the ledger:**
+- Use the original transparent RFE lockup, dark workshop headers, warm paper work areas and strong condensed headings. Keep controls upright with 2–4 px corners. Safety Red `#E60012` marks the primary action. Metallic Gold `#D4AF37` highlights key information on dark surfaces.
+- Keep partnership entry, outright turnkey purchase, bring-your-own builds and hardware-only quotes distinct. State “upfront” next to any partnership entry figure. Only the specific approved partnership structure is public. Keep general financing claims, APRs, monthly calculations, fixed payoff totals and approval promises out of public copy.
+- Machine and bundle amounts under review require a written quote. Do not derive discounts or savings from them. Read the skill for current pricing status instead of maintaining a second price table here.
+- Offer routine repair, calibration, rebuild and maintenance service. Omit emergency dispatch, priority callbacks and turnaround promises. Preserve verified equipment safety specifications.
+- Never invent claims, specifications, prices, testimonials, warranty periods, availability or training fees. For competitor prices, name the source, actual capture date, price basis and exclusions. Compare equivalent configurations.
+- Retain chosen products and packages through forms. Distinguish drafts, uncertain delivery and confirmed receipt. A partnership inquiry is a request for a call.
+- Keep internal studies, target economics and unapproved offers out of the public site, app, metadata and outbound messages.
 
-1. Never invent prices, specs, warranties, APRs, SLAs, or testimonials. Unpublished items are `[REQUEST WRITTEN QUOTE]` or `[CONFIRM WITH SHOP FLOOR]`.
-2. LIVE pricing: RH500 **$18,999**, Air Machine **$7,500**, RFE Air-Purge Gun **$985**, 100 ft Heated Hose **$1,950**. If code or copy disagrees, surface the conflict to the user — do not silently pick one.
-3. Competitor prices must always carry a capture date and source. The canonical dated study is `RFESITEANDRESEARCH/MARKET RESEARCH/rig-package-matrix.csv` (captured 2026-12-07).
-4. HOLD items (warranty durations, APRs, SLAs, channel program, training price) must never appear in public-facing output.
-5. Visual system: industrial, sharp corners (no `rounded-full` pill SaaS look), Safety Red `#E60012` for primary CTAs, Metallic Gold `#D4AF37` for accents.
+## Repository conventions
 
-## Repo conventions
-
-- This is the production site repo (Vite + React). The BYOT/research knowledge pack lives in `RFESITEANDRESEARCH/` — read it, do not modify it from here.
-- Work lands on `main` via the current branch and CI previews; nothing ships unverified.
-- Run `npm run lint` and `npm run build` before pushing.
+- Check the checkout and branch before editing. This repository contains the Vite + React site and its Apps Script source. The surrounding RFESITEANDRESEARCH knowledge pack is read-only from here.
+- Work lands on main through the current branch and CI previews. Run `npm run lint` and `npm run build` before pushing. For request changes, run `node --import tsx --test src/utils/*.test.ts` and exercise affected flows with synthetic data.
+- Verify the deployed site and Apps Script separately. A Git commit or push alone proves neither deployment nor live request delivery.

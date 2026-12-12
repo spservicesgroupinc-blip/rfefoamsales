@@ -5,23 +5,27 @@ description: Authoritative single source of truth for RFE Foam Equipment — str
 
 # RFE Brand Truth
 
+**Brand and publication rules updated December 12, 2026.** Applies to the website, companion app and customer communications.
+
 **Purpose:** One authoritative ledger for every RFE public claim, internal quote calculation, and compliance guardrail. If any asset contradicts this file, the asset is wrong until this file is updated with evidence.
 
 **When to load:** Before quoting a price, writing copy, designing UI, researching competitors, auditing any RFE asset, or pushing anything to `main`.
 
-**Verified source files (repo precedence — newer verified repo docs override baked-in baselines):**
+**Reference material**
+
+Check the dated owner decisions below before using an older study. Some external research files may be unavailable in a standalone checkout.
 
 | Source | What it verifies |
 |---|---|
 | `RFESITEANDRESEARCH/agents/marketing-team/OFFER-FACTS.md` | LIVE/VERIFY/HOLD/NEVER claim ledger for products, service, warranty, company facts |
 | `RFESITEANDRESEARCH/MARKET RESEARCH/rig-package-matrix.csv` | 90-row competitor rig package study, captured 2026-12-07 |
-| `RFESITEANDRESEARCH/MARKET RESEARCH/competitor-matrix.csv` | 25 companies × 15 columns |
+| `RFESITEANDRESEARCH/agents/MARKET RESEARCH/competitor-matrix.csv` | 25 companies × 15 columns |
 | `RFESITEANDRESEARCH/agents/research/sprayez-rig-packages.md` | All 16 SprayEZ packages, platform specs, warranty fine print |
 | `RFESITEANDRESEARCH/agents/research/sprayez-rig-details.json` | Raw scraped body text for all 16 SprayEZ rig pages |
 | `RFESITEANDRESEARCH/agents/marketing-team/COMPLIANCE.md` | Evidence tags, claim gates, comparative-advertising, platform policy |
 | `RFESITEANDRESEARCH/agents/marketing-team/BRAND-VOICE.md` | Voice pillars, tone by channel, headline and CTA formulas |
 
-Never invent prices, specs, warranties, APRs, SLAs, or testimonials; use `[REQUEST WRITTEN QUOTE]` or `[CONFIRM WITH SHOP FLOOR]`.
+Never invent prices, specs, warranties, APRs, SLAs or testimonials. Use [REQUEST WRITTEN QUOTE] or [CONFIRM WITH SHOP FLOOR] in internal drafts. In the interface, offer “Get a written quote” or omit an unconfirmed specification.
 
 ---
 
@@ -33,9 +37,9 @@ Never invent prices, specs, warranties, APRs, SLAs, or testimonials; use `[REQUE
 | **Tier 2** | **INTERNAL ONLY** | For internal battlecards, margin checks, and quoting prep ONLY. NEVER publish externally unless explicitly marked LIVE by the user. |
 | **Tier 3** | **HOLD** | Strictly prohibited in public-facing copy until user confirms live. |
 
-**Repo Precedence:** Newer verified repo docs override baked-in baselines. When a price or spec conflicts between this skill, the site code, and the verified source files, the newest dated verified repo doc wins — and the conflict itself must be surfaced to the user, never silently resolved.
+**Resolve conflicts.** Apply the latest explicit owner decision to the specific offer it covers. Use the latest verified source for remaining facts. Surface contradictions and hold the affected public figure until resolved. A value in code, a mockup or historical internal math does not establish approval.
 
-**Known live conflict to surface:** the site hero publishes RH500 at **$18,999**, while `src/data/equipment.ts` still holds `DIRECT_RETAIL.rh500 = 22995` and `airMachine = 10995`. Canonical (OFFER-FACTS.md): RH500 **$18,999**, Air Machine **$7,500**. Any work touching equipment pricing must flag and reconcile this drift before shipping.
+**Machine price review · December 12, 2026.** The owner requested continued review. The December 9 offer sheet and earlier catalog disagreed on the RH500 and Air Machine. The current local catalog requests written quotes for both. Keep their figures, related hardware bundle totals, discounts and derived savings out of public material until reconfirmed. This hold does not change the separate Core partnership entry, approved BYOT starting price or individually confirmed gun and hose prices.
 
 ---
 
@@ -45,47 +49,66 @@ Never invent prices, specs, warranties, APRs, SLAs, or testimonials; use `[REQUE
 |---|---|
 | **Company** | RFE Foam Equipment |
 | **Tagline** | `INNOVATIVE EQUIPMENT SOLUTIONS` |
-| **Contact** | `260-414-9691` · `rfefoamequipment.vercel.app` |
-| **Primary CTA** | `"Get a written quote."` |
-| **Positioning** | `"Hydraulic performance, direct support"` — capital-efficient direct OEM without corporate dealer markup (NEVER position as "the cheapest"). |
+| **Contact** | `260-414-9691` · `www.rfefoamequipment.com` |
+| **Equipment action** | Get a written quote |
+| **Partnership action** | Request a partnership call |
+| **Service action** | Request service or Call the shop |
+| **Positioning** | Family-owned spray foam equipment shop. Direct help choosing a rig, getting parts and planning repairs. |
 
 **Founder Story (LIVE):** Nearly 20 years in the spray foam business, personally running and wrench-testing all major equipment brands — founded RFE as a direct family-owned shop so independent business owners get straightforward pricing, honest setup guidance, and direct parts & repair support without corporate markups. Signed on-page: **— Ryan Russell (Owner)**.
 
-**Visual System:**
+### Visual identity · December 2026 refresh
 
-- **Palette:** Matte Black/Dark Workshop (`#080808`–`#111113`), Safety Red (`#E60012`), Metallic Gold (`#D4AF37`), Crisp White (`#FFFFFF`), thin gold-to-red divider rules.
-- **Logo Lockup:** 12-degree forward-slanted red `RFE` badge + bold italic `RFE` with red dot + metallic gold `FOAM EQUIPMENT` + `INNOVATIVE EQUIPMENT SOLUTIONS`. Logo artwork must have a transparent background; no dark bounding box on the header.
-- **UI/Voice Rules:** Heavy-duty industrial workshop aesthetic, sharp corners (`rounded-sm`, NOT SaaS `rounded-full` pills), zero marketing fluff ("world-class," "cutting-edge"). Contractors buy on lb/min, PSI, GVWR, included hose length, CFM, uptime, and TCO.
+Use the [companion app UI specification](../../../docs/rfe-companion-app-ui.md) for color pairs, type scale, spacing, controls and review criteria. This is design direction for future work. Existing screens may still use older treatments.
+
+- **Mark.** Preserve the original transparent RFE lockup in public/assets/landing/rfe-logo.png. Keep its proportions, forward lean and gold lettering. A single 12° red slash can echo the badge near a heading. Never skew body text or interactive controls.
+- **Surfaces.** Workshop black #111113 frames the brand and equipment imagery. Warm paper #F4F0E9 and ink #141211 carry forms, lists and comparisons. White #FFFFFF carries text on Safety Red #E60012. Reserve Metallic Gold #D4AF37 for highlights on dark surfaces or purely decorative light-surface details.
+- **Type and structure.** Barlow Condensed 700–800 for display, Public Sans for reading and controls, IBM Plex Mono for model codes and references. Align measurements, use tabular numerals and keep units beside values. Keep corners at 2–4 px and divide groups with thin rules. Avoid pill navigation and repeated promotional cards.
+- **Interaction.** One clear primary action per task. Keep the current package and product selected across all entry points. Avoid timed promotional popups and duplicate sticky actions. Show receipt only after successful delivery. Keep drafts and failed requests clearly labeled.
+- **Voice.** Lead with the equipment, its use and what the buyer needs next. Use plain language and specific labels. Distinguish included hose from supported length. Avoid superlatives, competitor insults and manufactured urgency.
 
 ---
 
-## Section 3: Verified RFE Products & Hardware Bundles (TIER 1 — LIVE)
+## Section 3: Product facts and offer-specific publication status
 
 | Product | Price | Verified specs |
 |---|---|---|
-| **RH500 Hydraulic Proportioner** | **$18,999** | Up to 45 lb/min, 3,000 PSI working pressure, up to 310 ft heated hose capacity, hydraulic 1:1, digital touch display, emergency stop, standard 3,500 PSI hose compatibility, wet-tested under full thermal load. |
-| **RFE Air Machine** | **$7,500** | 25 lb/min air-driven proportioner on heavy-duty wheeled frame, simple field-serviceable analog gauges, dual-zone temperature controls. |
-| **RFE Air-Purge Spray Gun** | **$985** | Split side-block architecture (isolated bolt-on ISO & Poly blocks, external rear-access 40-mesh filter screens, open flat-face seals, double air piston with 300+ lbs trigger force, replaceable orifice inserts). Zero $235–$275 disposable cartridges. |
+| **RH500 Hydraulic Proportioner** | Written quote · under review | Up to 45 lb/min, 3,000 PSI working pressure, up to 310 ft heated hose capacity, hydraulic 1:1, digital touch display, emergency stop, standard 3,500 PSI hose compatibility. Confirm testing for an individual machine before making a blanket wet-test claim. |
+| **RFE Air Machine** | Written quote · under review | Up to 25 lb/min air-driven proportioner on heavy-duty wheeled frame, simple field-serviceable analog gauges, dual-zone temperature controls. |
+| **RFE Air-Purge Spray Gun** | **$985** | Split side-block architecture (isolated bolt-on ISO & Poly blocks, external rear-access 40-mesh filter screens, open flat-face seals, double air piston with 300+ lbs trigger force, replaceable orifice inserts). No sealed disposable cartridge. |
 | **RFE 100 ft Heated Hose** | **$1,950** | Standard 3,500 PSI rated. (Volume bundle math: 200 ft = $3,900; 300 ft = $5,850.) |
 
-**RH500 Transparent Exclusions (publish upfront):** No cellular gateway, no auto pressure balancing, no proprietary remote telemetry; hose, gun, and transfer pumps priced separately.
+**RH500 Transparent Exclusions (publish upfront):** The RH500 omits a cellular gateway, automatic pressure balancing and proprietary remote telemetry. Quote the hose, gun and transfer pumps separately.
 
-**Hardware-Only Upgrade Bundles (Verified Line-Item Math):**
+**Hardware-only upgrades · written quote.** Air Machine or RH500, RFE gun and 200 ft of heated hose. Quote installation separately. Keep the Starter Hydraulic Bundle and other machine-dependent totals under review.
 
-| Bundle | Math | Total |
-|---|---|---|
-| RH500 + RFE Gun + 200 ft Heated Hose | $18,999 + $985 + $3,900 | **$23,884** |
-| Air Machine + RFE Gun + 200 ft Heated Hose | $7,500 + $985 + $3,900 | **$12,385** |
+**Standard turnkey sales · written quote.** Trailer-included purchases have their own quote path. Do not transfer the partnership entry amount to an ordinary sale. Never require the buyer to supply a vehicle for a trailer-included build.
 
 **RFE BYOT (Bring Your Own Truck/Trailer) Drop-In — Starting from $25,995:** Pre-plumbed, wet-tested drop-in skid (Air or RH500), installed in a spec-ready rig or shipped nationwide as a forkliftable skid. Min. vehicle spec: **10,000 lb GVWR (dual 5,200 lb axles), clean box, 3/4" subfloor**.
 
-**Turnkey Rig Partnership (`/launch-partner`, LIVE — owner-confirmed Dec 9, 2026):** Upfront entry **$24,950**; flexible **12–48 month** partnership/payoff term (never state a fixed 12-month term). Includes the complete wet-tested 7×16 V-nose dual-axle trailer rig (Air Machine + R2 gun + 200 ft heated hose + 18 kW EFI generator), multi-day hands-on shop training, and 12–48 month bidding/estimating/launch coaching. "**Not a franchise**": partner's own LLC and company name on the rig, zero permanent royalties. Top-Tier RH500 + full brand/marketing launch: price unpublished — quote on the fit call. The retired fixed "**$48,950 capped total payoff**" figure and any monthly payment math derived from it are NEVER-publish (internal only; removed from all public assets Dec 9, 2026).
+### Turnkey Rig Partnership · /launch-partner
+
+Owner-confirmed December 9, 2026. This specific offer is separate from a general financing program.
+
+| Choice | Public presentation |
+|---|---|
+| Core | **$24,950 upfront** and a **flexible 12–48 month partnership term**. Keep “upfront” beside the amount. Explain that remaining terms are reviewed with the shop. |
+| Top-Tier | RH500 with custom brand, website and marketing support. Discuss pricing on the fit call. Do not attach the Core price. |
+| Undecided | Offer a discussion of both options without preselecting a priced package. |
+
+Core includes the wet-tested 7×16 V-nose dual-axle trailer rig, Air Machine, R2 gun, 200 ft heated hose, 18 kW EFI generator, multi-day shop training and 12–48 months of bidding, estimating and launch coaching. The partner operates under their own LLC and company name with zero permanent royalties. The partner supplies their tow vehicle, foam sets, PPE, insurance and local advertising budget.
+
+A call request or received application does not establish approval. The retired fixed payoff, derived monthly payment math and a fixed 12-month promise remain prohibited. Do not subtract an entry payment from a competitor’s full purchase price to claim savings.
+
+### Service and repair
+
+Owner direction on December 12, 2026 removed emergency service. Offer proportioner calibration and repair, gun and transfer pump rebuilds, and preventive maintenance. Omit emergency dispatch, triage, urgency fields, priority flags, response times and turnaround promises in UI, email and generated summaries. Preserve historical records and verified machine emergency-stop specifications.
 
 **Transfer Pumps:** `[REQUEST WRITTEN QUOTE]` (2:1 transfer pumps available; price NOT published — never invent a price).
 
 ---
 
-## Section 4: Target Buyers, Anti-ICP & Q1 Funnel Targets
+## Section 4: Target Buyers, Anti-ICP & Q1 Funnel Targets (INTERNAL ONLY)
 
 **Primary Buyer (Independent Hydraulic Contractor):** 3–15 crews, ~$1M–$10M revenue, resi/light commercial + some polyurea/concrete lifting, owns trailer or works with a rig builder, needs 30–50 lb/min, upgrading from air or aging hydraulics. Core skepticism: *"If it is that cheap, what is missing?"*
 
@@ -98,6 +121,8 @@ Never invent prices, specs, warranties, APRs, SLAs, or testimonials; use `[REQUE
 ---
 
 ## Section 5: Internal Quoting & Turnkey Target Math (TIER 2 — INTERNAL ONLY)
+
+**Historical planning only.** Machine inputs are under review. Revalidate all inputs before relying on these calculations. Never use this section as a current price list.
 
 **Target 7×16 Turnkey Packages (DO NOT PUBLISH AS LIVE PRICES UNTIL BALANCE-OF-RIG LOCKED):**
 
@@ -118,7 +143,7 @@ Never invent prices, specs, warranties, APRs, SLAs, or testimonials; use `[REQUE
 
 ## Section 6: Competitor Benchmarks (Captured Dec 7, 2026 — Published Web List)
 
-*Always include capture date + caveat: "Published web list prices captured Dec 7, 2026; excludes tax, freight, and options."*
+Always cite the listing or study, its actual capture date, price basis and exclusions. For the December 7 study use “Published web list prices captured Dec 7, 2026. Excludes tax, freight and options.” The separate SprayEZ package extract in agents/research/sprayez-rig-packages.md was captured December 6. Keep that date on figures taken from the extract. If a referenced matrix is unavailable, identify the source actually used or omit the figure.
 
 **Proportioners (Machine Only):**
 
@@ -163,8 +188,8 @@ Never invent prices, specs, warranties, APRs, SLAs, or testimonials; use `[REQUE
 | Claim type | Rule | Fallback |
 |---|---|---|
 | Specific warranty durations (e.g., "18-month warranty") | HOLD. Requires owner approval, a written policy, and a reserve. | "Ask for written warranty terms with your quote." |
-| Financing availability, APR, or monthly payments | HOLD. Do not publish "Commercial Financing Available." | Only if asked: "Ask about financing options." |
-| Guaranteed service/dispatch SLAs ("48-Hour Bench Repair Target", "Same-Week Uptime", numeric response times) | HOLD. Do not publish numeric promises without 60 days of measured data. | Use "typical" phrasing, or omit. |
+| General financing availability, APR, approval or monthly payments | HOLD. Section 3 permits only the specific partnership structure. | Offer a partnership call for that program. |
+| Dispatch and service times | Emergency service removed. Numeric service promises remain on hold. | Offer routine shop service. |
 | Service radius or "nationwide field service" | HOLD. | Do not publish a radius. |
 | Loaner program, service plans (Pro/Fleet), CPO program | HOLD. | Draft internally only. |
 | Channel / builder program terms and discounts | HOLD. | 1-to-1 pitch only; no public program ads. |
@@ -179,6 +204,6 @@ Never invent prices, specs, warranties, APRs, SLAs, or testimonials; use `[REQUE
 - Publish competitor prices without the capture-date caveat and source.
 - Call RFE "the cheapest in America" or disparage competitors ("Graco overcharges").
 - Publish any Tier 2 target math, headroom figures, or street-cost component prices externally.
-- Let the site publish one price while this ledger says another — surface the conflict first.
+- Publish an amount under review or use it to calculate savings. Flag the conflict and use a written quote.
 
 **Gate rule:** Any copy, pricing, spec, or UI change that introduces a new public number or promise must pass this section before merge.
