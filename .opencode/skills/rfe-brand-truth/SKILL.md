@@ -93,7 +93,9 @@ Use the [site design reference](../../../design) for the shared visual system an
 
 **RFE BYOT (Bring Your Own Truck/Trailer) Drop-In — Starting from $25,995:** Pre-plumbed, wet-tested drop-in skid (Air or RH500), installed in a spec-ready rig or shipped nationwide as a forkliftable skid. Min. vehicle spec: **10,000 lb GVWR (dual 5,200 lb axles), clean box, 3/4" subfloor**.
 
-### Turnkey Rig Partnership · homepage at `/`
+**Homepage offer order (December 13, 2026).** Market the standalone shore power starter rig first to people starting a spray foam business. Keep “delivered” beside its price and direct buyers to a written quote. The rig price covers the equipment package. Keep training, financing and the local eligibility rules with the separate partnership.
+
+### Turnkey Rig Partnership · homepage at `/#launch-partner`
 
 Owner-confirmed December 9, 2026. This specific offer is separate from a general financing program.
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Phone, Plus } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check, Phone, Plus } from 'lucide-react';
 import { PartnerApplicationForm, type PackageId } from './PartnerApplicationForm';
 import { PARTNERSHIP_AREA } from '../utils/rfeLogic';
 import { formatPrice } from '../data/comparisons';
@@ -9,13 +9,15 @@ import './LaunchPartnerPage.css';
 const SITE_URL = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env
   ?.VITE_SITE_URL ?? 'https://rfefoamsales.vercel.app';
 
-const SEO_TITLE = 'Spray Foam Business Launch Partnership | RFE Foam Equipment';
+const rig = SHORE_POWER_STARTER_RIG;
+const rigPrice = formatPrice(rig.deliveredPrice);
+const SEO_TITLE = `Turnkey Spray Foam Rig | ${rigPrice} Delivered | RFE Foam Equipment`;
 const SEO_DESCRIPTION =
-  'Learn from veteran spray foam business owners. Apply for a turnkey rig, hands-on training and bidding support within 80 miles of Fort Wayne, Indiana.';
+  `Start your own spray foam business with a turnkey shore power trailer rig for ${rigPrice} delivered. Includes machine, hose, transfer pumps, dryer and compressor. No generator.`;
 
-function Overview() {
+function ShorePowerOffer() {
   return (
-    <section id="launch-partner" aria-labelledby="lp-hero-title" tabIndex={-1}>
+    <section id="shore-power-rig" aria-labelledby="lp-hero-title" tabIndex={-1}>
       <div className="lp-hero">
         <figure className="lp-hero-photo">
           <img
@@ -30,16 +32,29 @@ function Overview() {
         </figure>
         <div className="page-shell lp-hero-inner">
           <div className="lp-intro">
-            <p className="lp-kicker">Turnkey rig partnership</p>
-            <h1 id="lp-hero-title">Build your own spray foam business.</h1>
-            <p className="lp-lead">Learn from our team of veteran spray foam business owners. Get a turnkey rig, train in our shop and work through your first bids with us.</p>
-            <p className="lp-eligibility">Open to individuals and groups {PARTNERSHIP_AREA} who are ready to learn.</p>
+            <p className="lp-kicker">Turnkey shore power starter rig</p>
+            <h1 id="lp-hero-title">Bid your next spray foam job under your own name.</h1>
+            <p className="lp-starter-price">{rigPrice} <span>delivered</span></p>
+            <p className="lp-lead">Start your own spray foam business with a turnkey trailer rig that runs on jobsite power. No generator included.</p>
             <div className="lp-actions">
-              <a className="button button--primary" href="#partner-application">Apply for the partnership <ArrowUpRight size={19} /></a>
-              <a className="lp-more" href="#shore-power-rig">Explore the starter rig <ArrowDown size={17} /></a>
+              <a className="button button--primary" href={'/equipment?equipment=' + rig.id + '#quote-form'}>
+                Get a written quote <ArrowUpRight size={19} aria-hidden="true" />
+              </a>
+              <a className="lp-more" href="#launch-partner">Explore the partnership <ArrowDown size={17} aria-hidden="true" /></a>
             </div>
           </div>
         </div>
+      </div>
+      <div className="page-shell lp-starter">
+        <div>
+          <h2>What’s in the rig</h2>
+          <p>We’ll confirm the power requirements and delivery to your location in your written quote.</p>
+        </div>
+        <ul>
+          {['Turnkey trailer rig', ...rig.includes].map(item => (
+            <li key={item}><Check size={18} aria-hidden="true" />{item}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -110,27 +125,21 @@ function DetailsList({ items, numbered = false }: { items: string[][]; numbered?
   </div>;
 }
 
-function ShorePowerOffer() {
-  const rig = SHORE_POWER_STARTER_RIG;
-
+function PartnershipOffer() {
   return (
-    <section className="page-shell lp-starter" id="shore-power-rig" aria-labelledby="lp-starter-title">
-      <div>
-        <p className="lp-kicker">Standalone rig purchase</p>
-        <h2 id="lp-starter-title">Turnkey shore power starter rig</h2>
-        <p className="lp-starter-price">{formatPrice(rig.deliveredPrice)} <span>delivered</span></p>
-        <p className="lp-starter-description">Runs on shore power. Generator excluded. Confirm site power requirements and delivery details with the shop.</p>
-        <a className="button button--primary" href={'/equipment?equipment=' + rig.id + '#quote-form'}>
-          Get a written quote <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
+    <section id="launch-partner" className="lp-partnership" aria-labelledby="lp-partner-title" tabIndex={-1}>
+      <div className="page-shell lp-partner-intro">
+        <div>
+          <p className="lp-kicker">Business financing partnership · By application</p>
+          <h2 id="lp-partner-title">Want a hand getting started?</h2>
+          <p className="lp-lead">Learn from our team of veteran spray foam business owners. Our separate partnership pairs a generator-equipped Core rig with hands-on training and help pricing your first jobs.</p>
+        </div>
+        <div>
+          <p className="lp-eligibility">Open to individuals and groups {PARTNERSHIP_AREA} who are ready to learn.</p>
+          <a className="button button--primary" href="#partner-application">Apply for the partnership <ArrowUpRight size={19} aria-hidden="true" /></a>
+        </div>
       </div>
-      <div className="lp-starter-includes">
-        <h3>What’s included</h3>
-        <ul>
-          <li>Turnkey trailer rig</li>
-          {rig.includes.map(item => <li key={item}>{item}</li>)}
-        </ul>
-      </div>
+      <PartnershipTerms />
     </section>
   );
 }
@@ -253,12 +262,11 @@ export function LaunchPartnerPage() {
 
   return (
     <div className="launch-partner">
-      <Overview />
-      <PartnershipTerms />
+      <ShorePowerOffer />
+      <PartnershipOffer />
       <WhyRFE />
       <PartnershipSteps />
       <PackageGuide choose={setChoice} />
-      <ShorePowerOffer />
       <section className="page-shell lp-faq lp-block" id="partner-faq" aria-labelledby="lp-faq-title">
         <div>
           <p className="lp-kicker">FAQ</p>

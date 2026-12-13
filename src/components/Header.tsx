@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { ArrowUpRight, Menu, Phone, X } from 'lucide-react';
 import { INSIGHTS_PATH } from '../data/gunCost';
+import { SHORE_POWER_STARTER_RIG } from '../data/equipment';
+import { formatPrice } from '../data/comparisons';
 import { MagneticLink, SelectionIndicator } from '../motion/PointerEffects';
 import { useMediaQuery } from '../motion/SiteMotion';
 import { BrandLogo } from './BrandLogo';
@@ -21,12 +23,12 @@ const navigation: NavItem[] = [
   { href: '#service', label: 'Service & repair' },
   { href: '#our-story', label: 'Our story' },
   { href: '#durability', label: 'Durability' },
-  { href: '/', label: 'Turnkey Partnership', shortLabel: 'Turnkey', external: true },
+  { href: '/#launch-partner', label: 'Turnkey Partnership', shortLabel: 'Partnership', external: true },
 ];
 
 const partnerNavigation: NavItem[] = [
-  { href: '#launch-partner', label: 'Overview' },
   { href: '#shore-power-rig', label: 'Starter rig' },
+  { href: '#launch-partner', label: 'Partnership' },
   { href: '#how-it-works', label: 'How it works' },
   { href: '#packages', label: 'Packages' },
   { href: '#partner-faq', label: 'FAQ' },
@@ -123,9 +125,9 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
         }
       }}
     >
-      {!onPartner && <a className="lp-announcement" href="/" aria-label="Turnkey rig partnership $24,950 upfront">
-        <span className="lp-announcement-label">Turnkey rig partnership</span>
-        <span className="lp-announcement-pill">$24,950 upfront</span>
+      {!onPartner && <a className="lp-announcement" href="/#shore-power-rig">
+        <span className="lp-announcement-label">Shore power starter rig</span>
+        <span className="lp-announcement-pill">{formatPrice(SHORE_POWER_STARTER_RIG.deliveredPrice)} delivered</span>
         <span className="lp-announcement-arrow">→</span>
       </a>}
       <div className="page-shell header-inner">
@@ -148,7 +150,7 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
                 ) : (
                   label
                 )}
-                {href === '/' && (
+                {href === '/#launch-partner' && (
                   <span className="header-nav-badge" aria-hidden="true">$24,950 upfront</span>
                 )}
                 {current && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}

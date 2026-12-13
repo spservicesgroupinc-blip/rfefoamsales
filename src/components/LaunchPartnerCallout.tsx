@@ -15,7 +15,7 @@ export function LaunchPartnerCallout() {
           </p>
         </div>
         <a
-          href="/"
+          href="/#launch-partner"
           className="lp-callout-button button button--primary"
           aria-label="See the Turnkey Rig Partnership"
         >

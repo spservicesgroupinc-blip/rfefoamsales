@@ -92,8 +92,8 @@
 }
 .lp-intro { position: relative; width: min(43%, 36rem); }
 .lp-hero h1 {
-  max-width: 16ch;
-  font-size: clamp(2.75rem, 4.45vw, 4.65rem);
+  max-width: 17ch;
+  font-size: clamp(2.5rem, 4.1vw, 4.25rem);
 }
 .lp-lead {
   max-width: 29rem;
@@ -103,7 +103,7 @@
   line-height: 1.65;
   text-wrap: pretty;
 }
-.lp-eligibility { max-width: 42ch; margin: -.55rem 0 1.5rem; color: var(--muted); font-size: .92rem; }
+.lp-eligibility { max-width: 42ch; margin-bottom: 1.25rem; color: var(--muted); }
 .lp-hero .lp-more svg { color: var(--oxide); }
 .lp-invitation svg { color: var(--brand-gold); }
 .lp-hero-photo {
@@ -156,30 +156,49 @@
   color: var(--ink);
 }
 
-.lp-starter {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  gap: clamp(1.75rem, 5vw, 5rem);
-  margin-top: clamp(2.5rem, 5vw, 4.75rem);
-  padding: clamp(1.4rem, 4vw, 4rem);
-  background: #ebe5dc;
-  border-radius: var(--radius-panel);
-}
-.lp-starter h2 { max-width: 19ch; text-wrap: pretty; }
 .lp-starter-price {
-  margin-top: 1rem;
-  font-size: clamp(1.9rem, 4vw, 3.5rem);
+  margin-top: 1.25rem;
+  font-size: clamp(2rem, 3vw, 3rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
   letter-spacing: -.035em;
+  color: var(--oxide);
 }
-.lp-starter-price span { font-size: .5em; letter-spacing: 0; }
-.lp-starter-description { max-width: 47ch; margin: 1rem 0 1.5rem; color: var(--muted); }
-.lp-starter-includes { align-self: center; }
-.lp-starter-includes ul { margin: 1rem 0 0; padding: 0; list-style: none; }
-.lp-starter-includes li { padding-block: .55rem; border-top: 1px solid #c7bfb4; }
-@container (max-width: 46rem) {
-  .lp-starter { grid-template-columns: minmax(0, 1fr); }
+.lp-starter-price span { font-size: .55em; letter-spacing: 0; }
+.lp-starter, .lp-partner-intro {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.65fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 3.5vw, 3.5rem);
+}
+.lp-starter { border-top: 1px solid #c7bfb4; }
+.launch-partner .lp-starter h2 { font-size: clamp(1.45rem, 2vw, 2rem); }
+.lp-starter p { margin-top: .65rem; color: var(--muted); max-width: 45ch; }
+.lp-starter ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.lp-starter li { display: flex; align-items: center; gap: .55rem; font-weight: 600; }
+.lp-starter li svg { flex: none; color: var(--oxide); }
+.lp-partnership { background: #ebe4d9; }
+.lp-partner-intro { grid-template-columns: 1.6fr 1fr; border-bottom: 1px solid #c7bfb4; }
+.lp-partner-intro .lp-lead { max-width: 62ch; margin: 1rem 0 0; }
+.lp-partnership .lp-facts { border-bottom: 0; }
+@container (max-width: 68rem) {
+  .lp-starter ul { grid-template-columns: repeat(2, 1fr); }
+}
+@container (max-width: 52rem) {
+  .lp-starter, .lp-partner-intro { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+@container (max-width: 29rem) {
+  .lp-starter ul { gap: .85rem .6rem; font-size: .9rem; }
+  .lp-starter li { gap: .3rem; }
+  .lp-partner-intro .button { width: 100%; justify-content: center; padding-inline: .6rem; }
 }
 
 /* Jobsite and founder note */
