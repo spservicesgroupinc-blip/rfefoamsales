@@ -8,9 +8,9 @@ export function HeroSection() {
       <div className="page-shell hero-body">
         <div className="hero-copy">
           <p className="section-kicker hero-kicker">Family-owned equipment shop</p>
-          <h1 id="hero-title">Spray foam equipment, direct from our shop.</h1>
+          <h1 id="hero-title">Spray foam equipment for independent contractors.</h1>
           <p className="hero-intro">
-            Choose an air-driven or hydraulic machine, build out your rig, or talk to the people who service your equipment.
+            Tell us what you spray, how far you run hose and what you already own. We’ll help you decide what to keep, what to add and what it’ll cost.
           </p>
           <div className="hero-actions">
             <a className="button button--primary" id="hero-primary-cta" href="#quote-form">Get a written quote</a>

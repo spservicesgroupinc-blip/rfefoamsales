@@ -127,7 +127,7 @@ export function PartnerApplicationForm({ choice, choose }: Props) {
         <div className="lp-invitation">
           <p className="lp-kicker">Business financing partnership</p>
           <h2 id="lp-apply-title">Apply for the partnership</h2>
-          <p>This partnership is for individuals and groups {PARTNERSHIP_AREA} who are willing to learn the spray foam business. Tell us who’s applying and where you plan to operate.</p>
+          <p>Tell us where you plan to work and what you’d like to learn. We review each application from individuals and groups {PARTNERSHIP_AREA} who want to run their own spray foam business.</p>
           <a className="lp-more" href="tel:2604149691"><Phone size={18} /> 260-414-9691</a>
         </div>
         <div className="lp-panel" ref={panel}>

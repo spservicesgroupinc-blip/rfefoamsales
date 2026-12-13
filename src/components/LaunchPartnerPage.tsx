@@ -84,12 +84,12 @@ function WhyRFE() {
     <section className="page-shell lp-mission lp-block" aria-labelledby="lp-mission-title">
       <div>
         <p className="lp-kicker">Why we started RFE</p>
-        <h2 id="lp-mission-title">The industry got expensive. We decided to do something about it.</h2>
+        <h2 id="lp-mission-title">We believe owning a spray foam business should be within reach again.</h2>
       </div>
       <div className="lp-mission-copy">
         <p>Over the past five years, we’ve watched spray foam equipment prices get out of hand. We believe big corporations have had too much say in what it costs to get started.</p>
-        <p>We’ve been on the buying side of that equipment quote. Every dollar tied up in a rig is a dollar you can’t put toward foam, insurance or payroll.</p>
-        <p>That’s why we built the partnership we wish we’d had. We’re looking for one local partner, whether you’re starting solo or as a group. We’ll help you set up your rig, price your first jobs and build a business under your own name.</p>
+        <p>We’ve owned spray foam businesses. We know what it’s like to price a rig and wonder what’ll be left for materials, insurance and that first payroll.</p>
+        <p>That’s why we offer a starter rig that uses power at the jobsite. It’s also why we created a local partnership where you can sit down with experienced owners and work through a bid before you send it to a customer.</p>
       </div>
     </section>
   );
@@ -131,11 +131,11 @@ function PartnershipOffer() {
       <div className="page-shell lp-partner-intro">
         <div>
           <p className="lp-kicker">Business financing partnership · By application</p>
-          <h2 id="lp-partner-title">Want a hand getting started?</h2>
-          <p className="lp-lead">Learn from our team of veteran spray foam business owners. Our separate partnership pairs a generator-equipped Core rig with hands-on training and help pricing your first jobs.</p>
+          <h2 id="lp-partner-title">The partnership we wish we’d had.</h2>
+          <p className="lp-lead">Learn from our team of veteran spray foam business owners. With the Core partnership, you’ll train on your own generator-equipped rig and work through real estimates with us, from material costs to the price you quote.</p>
         </div>
         <div>
-          <p className="lp-eligibility">Open to individuals and groups {PARTNERSHIP_AREA} who are ready to learn.</p>
+          <p className="lp-eligibility">We’re looking for one local partner. Apply on your own or as a group if you’re {PARTNERSHIP_AREA} and ready to learn the business.</p>
           <a className="button button--primary" href="#partner-application">Apply for the partnership <ArrowUpRight size={19} aria-hidden="true" /></a>
         </div>
       </div>
@@ -184,7 +184,7 @@ function PackageGuide({ choose }: { choose: (choice: PackageId) => void }) {
         <div className="lp-build-head">
           <div>
             <p className="lp-kicker">Partnership packages</p>
-            <h2 id="lp-build-title">Choose your setup.</h2>
+            <h2 id="lp-build-title">Compare rigs and business support.</h2>
           </div>
           <div className="lp-toggle" role="group" aria-label="View package details">
             <button type="button" aria-pressed={core} onClick={() => setCore(true)}>Core</button>
@@ -270,7 +270,7 @@ export function LaunchPartnerPage() {
       <section className="page-shell lp-faq lp-block" id="partner-faq" aria-labelledby="lp-faq-title">
         <div>
           <p className="lp-kicker">FAQ</p>
-          <h2 id="lp-faq-title">Before you start.</h2>
+          <h2 id="lp-faq-title">Before you apply.</h2>
           <a className="lp-more" href="tel:2604149691"><Phone size={17} /> 260-414-9691</a>
         </div>
         <DetailsList items={questions} />

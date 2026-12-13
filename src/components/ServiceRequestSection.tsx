@@ -149,7 +149,7 @@ export function ServiceRequestSection({ selection }: ServiceRequestSectionProps)
           <p className="section-kicker">Service &amp; repair</p>
           <h2 id="service-section-title" className="section-title">Parts, repairs and maintenance.</h2>
           <p className="section-intro">
-            Choose a service or call the shop. Tell us the model and what you’re seeing so we can help plan the repair.
+            When your rig is down, your crew is waiting. Tell our shop the model and what’s happening so we can help you identify the parts or repairs you need.
           </p>
 
           <a className="button button--dark service-call" href="tel:2604149691">Call the shop · 260-414-9691</a>

@@ -160,7 +160,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
         <section className="compare-why">
           <div className="page-shell compare-why-grid">
             <div>
-              <h2 className="compare-section-title">Why crews switch</h2>
+              <h2 className="compare-section-title">What you get with RFE</h2>
               <ul className="compare-points">
                 {comparison.rfeAdvantages.map((point) => (
                   <li key={point}>
@@ -195,7 +195,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
         <section className="compare-cta">
           <div className="page-shell">
             <h2>Get a written quote for your setup.</h2>
-            <p>Tell us which equipment you already have and what you need for your next job.</p>
+            <p>Tell us what’s on your rig and what your next job calls for. We’ll help you work out what you need to buy.</p>
             <button className="button button--primary" type="button" onClick={() => onRequestQuote(product.quoteOption)}>
               Get pricing on the {rfe.name} <ArrowUpRight size={16} aria-hidden="true" />
             </button>

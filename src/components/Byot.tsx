@@ -46,8 +46,8 @@ export default function ByotPage() {
             truck or trailer.
           </h1>
           <p>
-            BYOT spray rigs from <strong>{byotStartingPrice}</strong>. Installed at our shop
-            or shipped on a skid.
+            Turn your truck or trailer into a spray foam rig from <strong>{byotStartingPrice}</strong>.
+            We’ll check the fit with you, then install the system at our shop or ship it on a skid.
           </p>
           <a className="button button--primary" href="#byot-packages">
             See RFE packages <ArrowDownRight size={17} />

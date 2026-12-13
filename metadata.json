@@ -1,6 +1,6 @@
 {
   "name": "RFE Foam Equipment",
-  "description": "Buy spray foam equipment direct from family-owned RFE. Get straightforward pricing, stocked parts, and repair support from the shop.",
+  "description": "Start or grow your own spray foam business. Get rigs, equipment, parts and repair help from a family-owned shop run by veteran spray foam business owners.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

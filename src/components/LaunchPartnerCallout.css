@@ -19,13 +19,14 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.25rem;
   line-height: 1.4;
   color: #FFFFFF;
 }
 
 .lp-callout-text {
-  margin: 0;
+  margin: .45rem 0 0;
+  max-width: 70ch;
   font-size: 0.95rem;
   line-height: 1.5;
   color: #D4D4D4;

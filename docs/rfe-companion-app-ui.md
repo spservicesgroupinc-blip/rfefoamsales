@@ -1,12 +1,14 @@
 # RFE Foam Equipment · Companion app UI specification
 
-**Design direction · December 12, 2026**
+**Design direction · December 13, 2026**
 
 **Audience** — Designers and developers building the app alongside the RFE website.
 
 The app should feel like the same shop a contractor just visited online. Use the site’s warm paper surfaces, rounded controls and sentence-case type. Blend equipment imagery into the screen beside the related text. A buyer should be able to read a model, understand a price and reach the shop with one hand.
 
 This is a mobile-first design proposal for a customer-facing app. The visual rules apply across the app. The navigation and screens below illustrate a contractor buying equipment or exploring the partnership. They do not imply that accounts, financing approvals, payment collection or service tracking exist.
+
+**Brand voice.** RFE believes owning a spray foam business should be within reach again. Speak directly to independent contractors. Help them use equipment they own, understand the costs of a job and reach the shop. Keep the starter rig quote separate from the local partnership application. Use plain action labels and factual status messages.
 
 ## 1. Refresh the identity
 

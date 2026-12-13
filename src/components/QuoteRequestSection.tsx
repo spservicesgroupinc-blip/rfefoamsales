@@ -121,10 +121,10 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
       <div className="page-shell request-layout">
         <div className="request-intro">
           <p className="section-kicker">Direct shop pricing</p>
-          <h2 id="quote-section-title" className="section-title">Talk to the shop.</h2>
+          <h2 id="quote-section-title" className="section-title">Know the cost before you commit.</h2>
           <p className="section-intro">
-            Tell us what your crew runs and what you need next. We’ll help you choose the right spray foam
-            equipment and quote it directly. Include hose length and voltage if you know them.
+            Buying your first rig or upgrading one you own? Tell us what you plan to spray. Include hose length
+            and site voltage if you know them. We’ll put the equipment and price in writing.
           </p>
         </div>
 

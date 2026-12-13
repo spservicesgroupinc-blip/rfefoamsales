@@ -82,9 +82,9 @@ export default function InsightsPage({ article }: { article: boolean }) {
   if (!article) return (
     <div className="insights">
       <div className="page-shell insights-measure insights-heading">
-        <p className="section-kicker">RFE Foam Equipment</p>
-        <h1>Insights</h1>
-        <p className="insights-deck">What it costs to buy, run, and maintain the spray foam equipment on your rig.</p>
+        <p className="section-kicker">RFE Insights</p>
+        <h1>What it costs to run your rig</h1>
+        <p className="insights-deck">A worn seal or a replacement cartridge comes out of your job budget. Use your own numbers to compare equipment costs before you buy.</p>
       </div>
       <InsightsTeaser />
     </div>

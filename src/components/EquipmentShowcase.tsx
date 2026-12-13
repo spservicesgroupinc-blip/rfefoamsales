@@ -34,10 +34,10 @@ export function EquipmentShowcase({ onSelectForQuote, onRequestBundleQuote, onIn
         <div className="equipment-heading">
           <div>
             <p className="section-kicker">Equipment lineup</p>
-            <h2 id="equipment-title" className="section-title">Choose your equipment.</h2>
+            <h2 id="equipment-title" className="section-title">Match your rig to the work you bid.</h2>
           </div>
           <p className="section-intro">
-            Compare output, pressure and hose capacity. Request a written quote for your setup.
+            Start with your typical job. Compare machine output, pressure and hose capacity, then ask the shop for a written quote.
           </p>
         </div>
 

@@ -59,7 +59,11 @@ Never invent prices, specs, warranties, APRs, SLAs or testimonials. Use [REQUEST
 
 **Partnership voice (owner-approved December 13, 2026).** Lead with “Learn from our team of veteran spray foam business owners.” Describe the partnership as the opportunity the team wishes it had when starting out. Show what the team teaches with concrete examples such as estimating foam, accounting for crew time and reviewing a bid. RFE is looking for one local partner, an individual or a group. Keep Ryan’s personal experience attributed to him.
 
-**Why RFE exists.** “The industry got expensive. We decided to do something about it.” Explain the team’s concern about equipment prices over the past five years and its view that large corporations have too much influence over startup costs. Keep this in the team’s voice. Avoid unsourced market statistics, accusations about specific competitors and promises of savings or earnings.
+**Brand direction (owner-approved December 13, 2026).** “We believe owning a spray foam business should be within reach again.” RFE works toward that goal one independent contractor at a time. Preserve the logo tagline. Use the mission in the homepage story and show how it works throughout the site, app and customer communications.
+
+**Why RFE exists.** Explain the team’s concern about equipment prices over the past five years and its view that large corporations have too much influence over startup costs. Keep this in the team’s voice. Avoid unsourced market statistics, accusations about specific competitors and promises of savings or earnings.
+
+**Writing for owners.** Connect each decision to the work a contractor does. Show which jobs fit shore power, where existing equipment can be reused, how to compare running costs and how to get parts from the shop. Describe mentoring through actual tasks like estimating materials and pricing a bid. Keep mentoring with the local partnership. Keep forms and receipts factual.
 
 ### Visual identity
 
