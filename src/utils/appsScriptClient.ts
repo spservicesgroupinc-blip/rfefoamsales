@@ -1,4 +1,4 @@
-import type { QuoteFormInput, ServiceFormInput } from './rfeLogic';
+import { PARTNERSHIP_AREA, type LaunchPartnerFormInput, type QuoteFormInput, type ServiceFormInput } from './rfeLogic';
 
 export interface QuoteRequestPayload {
   requestType: 'quote';
@@ -98,7 +98,7 @@ export function buildServiceRequestPayload(
 }
 
 export function buildLaunchPartnerPayload(
-  form: { name: string; email: string; phone: string; cityState: string; capitalReadiness: string; turnkeyPackageInterest: string; experience: string },
+  form: LaunchPartnerFormInput,
   reference: string,
   honeypot = ''
 ): LaunchPartnerRequestPayload {
@@ -115,7 +115,9 @@ export function buildLaunchPartnerPayload(
         : 'RFE Launch Partner consultation',
     notes: [
       'Source: launch-partner-page',
-      'City & State: ' + form.cityState.trim(),
+      'Applicant type: ' + form.applicantType,
+      'Operating location: ' + form.cityState.trim(),
+      form.eligibilityConfirmed && 'Applicant confirms they are ' + PARTNERSHIP_AREA + ' and willing to learn the business.',
       'Capital Readiness: ' + form.capitalReadiness,
       'Turnkey Package: ' + form.turnkeyPackageInterest,
       form.experience.trim() && 'Experience: ' + form.experience.trim(),

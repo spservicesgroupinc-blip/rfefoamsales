@@ -2,7 +2,7 @@
 .lp-callout {
   background: #1A1A1A;
   border: 1px solid #2A2A2A;
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   margin-bottom: clamp(3rem, 6vw, 4rem);
   min-width: 0;
 }

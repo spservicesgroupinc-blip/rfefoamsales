@@ -30,7 +30,7 @@
     justify-content: center;
     gap: .4rem;
     min-height: 2.75rem;
-    border-radius: 2px;
+    border-radius: var(--radius-control);
     font-size: .875rem;
     font-weight: 700;
     line-height: 1.2;

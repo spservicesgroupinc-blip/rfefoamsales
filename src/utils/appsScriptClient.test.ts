@@ -67,7 +67,8 @@ test('payload builders produce normalized quote and service payloads', () => {
 test('partnership submissions distinguish the core, RH500 and consultation options', () => {
   const input = {
     name: 'Test Crew', email: 'crew@example.invalid', phone: '5555550100',
-    cityState: 'Test, IN', capitalReadiness: 'gathering', experience: '',
+    cityState: 'Test, IN', applicantType: 'Group', eligibilityConfirmed: true,
+    capitalReadiness: 'gathering', experience: '',
   };
   const request = (turnkeyPackageInterest: string) =>
     buildLaunchPartnerPayload({ ...input, turnkeyPackageInterest }, 'RFE-LP-TEST');
@@ -76,6 +77,8 @@ test('partnership submissions distinguish the core, RH500 and consultation optio
   assert.doesNotMatch(request('top-tier-rh500').equipment, /\$/);
   assert.match(request('discuss').equipment, /consultation/);
   assert.equal(request('discuss').source, 'launch-partner-page');
+  assert.match(request('discuss').notes, /Applicant type: Group/);
+  assert.match(request('discuss').notes, /within 80 miles of Fort Wayne, Indiana/);
 });
 
 test('submitInfoRequest returns local mode when endpoint is not configured', async () => {
@@ -365,4 +368,23 @@ test('Code.gs setup(), doGet(), and doPost() log contacts, sanitize formulas/HTM
     },
   }) as { getContent: () => string };
   assert.equal(JSON.parse(badEmailOut.getContent()).ok, false);
+});
+
+test('partnership applications receive an application receipt while using the existing quote log', () => {
+  const env = createAppsScriptSandbox();
+  env.context.setup();
+  const payload = buildLaunchPartnerPayload({
+    name: 'Sample Crew', email: 'sample@example.invalid', phone: '5555550100',
+    applicantType: 'Group', eligibilityConfirmed: true, cityState: 'Fort Wayne, IN',
+    turnkeyPackageInterest: 'discuss', capitalReadiness: 'gathering', experience: '',
+  }, 'RFE-LP-TEST');
+  const response = env.context.doPost({ postData: { contents: JSON.stringify(payload) } }) as { getContent: () => string };
+  assert.equal(JSON.parse(response.getContent()).ok, true);
+  const rows = env.getSpreadsheet()?.getSheetByName('Quote Requests')?.rows;
+  assert.ok(rows?.some(row => row.some(cell => typeof cell === 'string' && cell.includes('Applicant type: Group'))));
+  const receipt = env.sentEmails.find(email => email.to === payload.email);
+  assert.ok(receipt);
+  assert.match(receipt.subject, /Partnership application received/);
+  assert.match(receipt.body, /pending review/);
+  assert.doesNotMatch(receipt.subject, /quote request/i);
 });

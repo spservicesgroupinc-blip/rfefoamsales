@@ -5,7 +5,7 @@ description: Authoritative single source of truth for RFE Foam Equipment — str
 
 # RFE Brand Truth
 
-**Brand and publication rules updated December 12, 2026.** Applies to the website, companion app and customer communications.
+**Brand and publication rules updated December 13, 2026.** Applies to the website, companion app and customer communications.
 
 **Purpose:** One authoritative ledger for every RFE public claim, internal quote calculation, and compliance guardrail. If any asset contradicts this file, the asset is wrong until this file is updated with evidence.
 
@@ -51,19 +51,20 @@ Never invent prices, specs, warranties, APRs, SLAs or testimonials. Use [REQUEST
 | **Tagline** | `INNOVATIVE EQUIPMENT SOLUTIONS` |
 | **Contact** | `260-414-9691` · `www.rfefoamequipment.com` |
 | **Equipment action** | Get a written quote |
-| **Partnership action** | Request a partnership call |
+| **Partnership action** | Apply for the partnership |
 | **Service action** | Request service or Call the shop |
 | **Positioning** | Family-owned spray foam equipment shop. Direct help choosing a rig, getting parts and planning repairs. |
 
 **Founder Story (LIVE):** Nearly 20 years in the spray foam business, personally running and wrench-testing all major equipment brands — founded RFE as a direct family-owned shop so independent business owners get straightforward pricing, honest setup guidance, and direct parts & repair support without corporate markups. Signed on-page: **— Ryan Russell (Owner)**.
 
-### Visual identity · December 2026 refresh
+### Visual identity
 
-Use the [companion app UI specification](../../../docs/rfe-companion-app-ui.md) for color pairs, type scale, spacing, controls and review criteria. This is design direction for future work. Existing screens may still use older treatments.
+Use the [site design reference](../../../design) for the shared visual system and the [companion app UI specification](../../../docs/rfe-companion-app-ui.md) for app screens.
 
 - **Mark.** Preserve the original transparent RFE lockup in public/assets/landing/rfe-logo.png. Keep its proportions, forward lean and gold lettering. A single 12° red slash can echo the badge near a heading. Never skew body text or interactive controls.
 - **Surfaces.** Workshop black #111113 frames the brand and equipment imagery. Warm paper #F4F0E9 and ink #141211 carry forms, lists and comparisons. White #FFFFFF carries text on Safety Red #E60012. Reserve Metallic Gold #D4AF37 for highlights on dark surfaces or purely decorative light-surface details.
-- **Type and structure.** Barlow Condensed 700–800 for display, Public Sans for reading and controls, IBM Plex Mono for model codes and references. Align measurements, use tabular numerals and keep units beside values. Keep corners at 2–4 px and divide groups with thin rules. Avoid pill navigation and repeated promotional cards.
+- **Type and structure.** Use Public Sans throughout, with sentence-case headings at weight 700. Reserve IBM Plex Mono for model codes and references. Align figures and keep units beside values. Use 10 px corners on controls and 16 px on panels. Separate groups with spacing and thin rules.
+- **Photography.** Favor bright workshop and jobsite imagery placed directly beside related copy. Use a subtle edge fade where a photo meets a page surface. Label illustrative scenes and preserve equipment identity.
 - **Interaction.** One clear primary action per task. Keep the current package and product selected across all entry points. Avoid timed promotional popups and duplicate sticky actions. Show receipt only after successful delivery. Keep drafts and failed requests clearly labeled.
 - **Voice.** Lead with the equipment, its use and what the buyer needs next. Use plain language and specific labels. Distinguish included hose from supported length. Avoid superlatives, competitor insults and manufactured urgency.
 
@@ -82,7 +83,9 @@ Use the [companion app UI specification](../../../docs/rfe-companion-app-ui.md) 
 
 **Hardware-only upgrades · written quote.** Air Machine or RH500, RFE gun and 200 ft of heated hose. Quote installation separately. Keep the Starter Hydraulic Bundle and other machine-dependent totals under review.
 
-**Standard turnkey sales · written quote.** Trailer-included purchases have their own quote path. Do not transfer the partnership entry amount to an ordinary sale. Never require the buyer to supply a vehicle for a trailer-included build.
+**Turnkey Shore Power Starter Rig · $19,985 delivered (LIVE as of December 13, 2026).** Standalone turnkey rig purchase with machine, hose, transfer pumps, air dryer and air compressor. The rig uses shore power and excludes a generator. Get a written quote to confirm equipment details, site power requirements and delivery for the buyer’s location. Machine model, hose length, electrical requirements, delivery area, timing and tax treatment are unconfirmed. The price is specific to this package.
+
+**Other standard turnkey sales · written quote.** Trailer-included purchases have their own quote path. Do not transfer the partnership entry amount to an ordinary sale. Never require the buyer to supply a vehicle for a trailer-included build.
 
 **RFE BYOT (Bring Your Own Truck/Trailer) Drop-In — Starting from $25,995:** Pre-plumbed, wet-tested drop-in skid (Air or RH500), installed in a spec-ready rig or shipped nationwide as a forkliftable skid. Min. vehicle spec: **10,000 lb GVWR (dual 5,200 lb axles), clean box, 3/4" subfloor**.
 
@@ -98,7 +101,7 @@ Owner-confirmed December 9, 2026. This specific offer is separate from a general
 
 Core includes the wet-tested 7×16 V-nose dual-axle trailer rig, Air Machine, R2 gun, 200 ft heated hose, 18 kW EFI generator, multi-day shop training and 12–48 months of bidding, estimating and launch coaching. The partner operates under their own LLC and company name with zero permanent royalties. The partner supplies their tow vehicle, foam sets, PPE, insurance and local advertising budget.
 
-A call request or received application does not establish approval. The retired fixed payoff, derived monthly payment math and a fixed 12-month promise remain prohibited. Do not subtract an entry payment from a competitor’s full purchase price to claim savings.
+On December 13, 2026, the owner confirmed that this special business financing partnership is application-only. It is open to individuals and groups within 80 miles of Fort Wayne, Indiana, who are willing to learn the spray foam business. Ask for the operating location and eligibility confirmation. RFE reviews the application before agreeing on any terms. An application receipt records delivery only. The retired fixed payoff, derived monthly payment math and a fixed 12-month promise remain prohibited. Do not subtract an entry payment from a competitor’s full purchase price to claim savings.
 
 ### Service and repair
 
@@ -188,7 +191,7 @@ Always cite the listing or study, its actual capture date, price basis and exclu
 | Claim type | Rule | Fallback |
 |---|---|---|
 | Specific warranty durations (e.g., "18-month warranty") | HOLD. Requires owner approval, a written policy, and a reserve. | "Ask for written warranty terms with your quote." |
-| General financing availability, APR, approval or monthly payments | HOLD. Section 3 permits only the specific partnership structure. | Offer a partnership call for that program. |
+| General financing availability, APR, approval or monthly payments | HOLD. Section 3 permits only the specific partnership structure. | Use the partnership application for that program. |
 | Dispatch and service times | Emergency service removed. Numeric service promises remain on hold. | Offer routine shop service. |
 | Service radius or "nationwide field service" | HOLD. | Do not publish a radius. |
 | Loaner program, service plans (Pro/Fleet), CPO program | HOLD. | Draft internally only. |

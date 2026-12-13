@@ -3,7 +3,6 @@ import { MessagesSquare, Tag, Wrench } from 'lucide-react';
 import { useInView } from 'motion/react';
 import { useMotionPreferences } from '../motion/SiteMotion';
 import { gsap, ScrollTrigger } from '../motion/scroll';
-import { ProductSlideshow } from './ProductSlideshow';
 import './OurStorySection.css';
 
 const shopBenefits = [
@@ -42,7 +41,7 @@ function StoryBenefit({ benefit }: { benefit: typeof shopBenefits[number] }) {
   );
 }
 
-export function OurStorySection({ slideshowSuspended }: { slideshowSuspended: boolean }) {
+export function OurStorySection() {
   const { desktop } = useMotionPreferences();
   const showcase = useRef<HTMLDivElement>(null);
 
@@ -118,16 +117,13 @@ export function OurStorySection({ slideshowSuspended }: { slideshowSuspended: bo
             <p className="story-signature">— Ryan Russell <span>(Owner)</span></p>
           </div>
 
-          <ProductSlideshow
-            label="Equipment from our shop"
+          <img
             className="story-photo"
-            suspended={slideshowSuspended}
-            renderCaption={(product) => (
-              <figcaption className="story-photo-caption">
-                <p>{product.name}</p>
-                <strong>Your uptime is <span>our reputation.</span></strong>
-              </figcaption>
-            )}
+            src="/assets/turnkey-trailer-daylight.jpg"
+            alt="RFE trailer in a brightly lit workshop"
+            loading="lazy"
+            width={2336}
+            height={1752}
           />
         </div>
 

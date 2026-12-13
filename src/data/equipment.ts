@@ -53,7 +53,15 @@ export const STARTER_HYDRAULIC_BUNDLE = {
   hoseLength: starterHoseCount * 100,
 };
 
+export const SHORE_POWER_STARTER_RIG = {
+  id: 'shore-power-starter-rig',
+  name: 'Turnkey Shore Power Starter Rig',
+  deliveredPrice: 19985,
+  includes: ['Spray foam machine', 'Hose', 'Transfer pumps', 'Air dryer', 'Air compressor'],
+};
+
 export const QUOTE_EQUIPMENT_OPTIONS = [
+  SHORE_POWER_STARTER_RIG.name,
   'RH500 Hydraulic Proportioner',
   'RFE Air-Purge Spray Gun',
   'RFE 2:1 Pneumatic Transfer Pump',
@@ -105,7 +113,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     modelCode: 'RFE-AIR',
     category: 'proportioners',
     categoryLabel: 'Air-driven proportioner',
-    image: '/assets/landing/r10-workshop.webp',
+    image: '/assets/compare/rfe-r10-air-machine.jpg',
     imageAlt: 'Blue RFE air-driven proportioner on a wheeled frame',
     summary: 'A wheeled machine with analog pressure gauges and separate temperature controls for each side.',
     hoverHighlight: 'Confirm the power configuration and hose length with the shop.',

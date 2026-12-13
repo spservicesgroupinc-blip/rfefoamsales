@@ -1,25 +1,45 @@
 .byot-route { overflow-x: clip; }
 .byot { overflow-x: hidden; color: var(--ink); background: var(--paper); }
-.byot h1, .byot h2, .byot-intro h2 { font-family: var(--font-display); font-weight: 800; line-height: .98; letter-spacing: -.025em; }
-.byot h1 { font-size: clamp(3rem, 8vw, 6.5rem); }
+.byot h1, .byot h2, .byot-intro h2 { font-family: var(--font-display); font-weight: 700; line-height: 1.14; letter-spacing: -.04em; }
+.byot h1 { font-size: clamp(2.35rem, 5.7vw, 4.5rem); }
 .byot h2, .byot-intro h2 { font-size: clamp(2.1rem, 4vw, 3.8rem); }
 .byot h3 { font: 700 clamp(1.25rem, 2vw, 1.75rem)/1.1 var(--font-display); }
 .byot p, .byot dd, .byot td, .byot-intro p { line-height: 1.5; }
 .byot button, .byot summary, .byot .button, .byot-intro .button, .byot-route .header-nav a, .byot-route .header-actions > *, .byot-route .footer-nav a, .byot-route .footer-top { min-height: 48px; }
 .byot-route .footer-nav a, .byot-route .footer-top { display: inline-flex; align-items: center; }
-.byot-intro, .byot-mast { color: #faf6ef; --section-accent: var(--brand-gold); background: linear-gradient(90deg, #100e0dfc 4%, #100e0dcc 56%, #100e0d33), url('/assets/landing/r10-workshop.webp') 77% 58% / cover; }
+.byot-intro, .byot-mast {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.byot-intro::before, .byot-mast::before {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 48%;
+  content: '';
+  background: url('/assets/compare/rfe-r10-air-machine.jpg') 52% center / cover;
+  mask-image: linear-gradient(to right, transparent, #000 52%);
+}
+.byot-mast h1 { max-width: 15ch; }
+@media (max-width: 48rem) {
+  .byot-intro::before, .byot-mast::before { opacity: .16; }
+  .byot-intro p:not(.section-kicker), .byot-mast p:not(.section-kicker) { max-width: 31rem; }
+}
 .byot-intro { padding-block: clamp(2.5rem, 6vw, 5rem); }
 .byot-mast { padding-block: clamp(2rem, 6vw, 5rem); }
 .byot-mast h1, .byot-intro h2 { margin: .65rem 0 .9rem; }
-.byot-mast p:not(.section-kicker), .byot-intro p:not(.section-kicker) { max-width: 31rem; color: #ece4d8; }
+.byot-mast p:not(.section-kicker), .byot-intro p:not(.section-kicker) { max-width: min(31rem, 58%); color: var(--muted); }
 .byot-mast .button, .byot-intro .button { margin-top: 1rem; }
 .byot-pricing, .byot-install, .byot-quote { padding-block: clamp(2rem, 5vw, 4rem); }
 .byot-switch, .byot-rigs, .byot-methods, .byot-inputs { display: grid; gap: .85rem; }
-.byot-switch { gap: .25rem; margin-top: 1.25rem; padding: .25rem; border: 1px solid var(--line); border-radius: 3px; background: #eae3da; }
-.byot-switch button { padding: .5rem .75rem; background: transparent; color: var(--ink); border: 0; border-radius: 3px; font: 650 .95rem/1.25 var(--font-sans); }
+.byot-switch { gap: .25rem; margin-top: 1.25rem; padding: .25rem; border: 1px solid var(--line); border-radius: var(--radius-control); background: #eae3da; }
+.byot-switch button { padding: .5rem .75rem; background: transparent; color: var(--ink); border: 0; border-radius: var(--radius-control); font: 650 .95rem/1.25 var(--font-sans); }
 .byot-switch button[aria-pressed="true"] { background: var(--ink); color: white; }
 .byot-mode-note { margin: .7rem 0 1.15rem; font-weight: 600; }
-.byot-rig, .byot-hardware { padding: clamp(1rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 3px; background: #fffdf9; }
+.byot-rig, .byot-hardware { padding: clamp(1rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius-panel); background: #fffdf9; }
 .byot-rig h3 { margin-block: .6rem; font-size: 2rem; }
 .byot-rig .button { margin-top: .6rem; }
 
@@ -34,12 +54,12 @@
 .byot-fields fieldset, .byot-fields { border: 0; min-width: 0; margin: 0; padding-inline: 0; }
 .byot-fields legend, .byot-inputs label { font-weight: 650; }
 .byot-fields legend { margin-bottom: .45rem; }
-.byot-chips label { display: inline-flex; align-items: center; min-height: 48px; gap: .5rem; border-radius: 3px; padding: .5rem .85rem; background: #fffdf9; border: 1px solid #a59989; cursor: pointer; }
+.byot-chips label { display: inline-flex; align-items: center; min-height: 48px; gap: .5rem; border-radius: var(--radius-control); padding: .5rem .85rem; background: #fffdf9; border: 1px solid #a59989; cursor: pointer; }
 .byot-chips label:has(:checked) { border-color: var(--ink); background: var(--ink); color: white; }
 .byot-chips label:focus-within { outline: 2px solid var(--brand-red); outline-offset: 2px; }
 .byot-chips input { accent-color: var(--brand-red); }
 .byot-inputs label { display: grid; gap: .3rem; }
-.byot-inputs input { min-width: 0; width: 100%; min-height: 48px; border: 1px solid #a59989; border-radius: 3px; padding: .6rem; background: white; font-size: 1rem; }
+.byot-inputs input { min-width: 0; width: 100%; min-height: 48px; border: 1px solid #a59989; border-radius: var(--radius-control); padding: .6rem; background: white; font-size: 1rem; }
 .byot-fields > button { justify-self: start; }
 .byot-dock { position: fixed; z-index: 35; inset: auto 0 0; display: flex; gap: .5rem; padding: .5rem var(--page-gutter) calc(.5rem + env(safe-area-inset-bottom)); background: #151211; border-top: 1px solid #52483d; }
 .byot-dock a { flex: 1; }

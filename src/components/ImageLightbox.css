@@ -14,7 +14,7 @@
   overflow: auto;
   overscroll-behavior: contain;
   border: 1px solid #48403a;
-  border-radius: 8px;
+  border-radius: var(--radius-panel);
   color: #f9f5ee;
   background: #181512;
   color-scheme: dark;
@@ -41,14 +41,14 @@
   color: var(--brand-gold);
   font: 500 .6875rem / 1.4 var(--font-mono);
   letter-spacing: .07em;
-  text-transform: uppercase;
+
 }
 
 .image-lightbox h2 {
   margin: 0;
-  font: 750 clamp(1.4rem, 4vw, 2.25rem) / 1.05 var(--font-display);
+  font: 700 clamp(1.4rem, 4vw, 2.25rem) / 1.14 var(--font-display);
   letter-spacing: -.01em;
-  text-transform: uppercase;
+
   text-wrap: initial;
 }
 
@@ -59,7 +59,7 @@
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid #fff3;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   color: #fff;
   background: transparent;
   cursor: pointer;

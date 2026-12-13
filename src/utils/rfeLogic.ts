@@ -126,7 +126,11 @@ export function getEquipmentById(id: string): EquipmentItem | undefined {
 /*  Launch Partner application form                                   */
 /* ------------------------------------------------------------------ */
 
+export const PARTNERSHIP_AREA = 'within 80 miles of Fort Wayne, Indiana';
+
 export interface LaunchPartnerFormInput {
+  applicantType: string;
+  eligibilityConfirmed: boolean;
   name: string;
   email: string;
   phone: string;
@@ -137,6 +141,8 @@ export interface LaunchPartnerFormInput {
 }
 
 export interface LaunchPartnerFormErrors {
+  applicantType?: string;
+  eligibilityConfirmed?: string;
   name?: string;
   email?: string;
   phone?: string;
@@ -148,12 +154,20 @@ export interface LaunchPartnerFormErrors {
 export function validateLaunchPartnerForm(input: LaunchPartnerFormInput): LaunchPartnerFormErrors {
   const errors: LaunchPartnerFormErrors = {};
 
+  if (input.applicantType !== 'Individual' && input.applicantType !== 'Group') {
+    errors.applicantType = 'Choose individual or group.';
+  }
+
+  if (!input.eligibilityConfirmed) {
+    errors.eligibilityConfirmed = 'Confirm your location and willingness to learn.';
+  }
+
   if (input.name.trim().length < 2) {
     errors.name = 'Enter your name or company contact.';
   }
 
   if (!isValidEmail(input.email.trim())) {
-    errors.email = 'Enter a valid email address for your call request.';
+    errors.email = 'Enter a valid email address for your application.';
   }
 
   if (!isValidPhone(input.phone.trim())) {

@@ -32,79 +32,10 @@
 }
 
 .story-photo {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  color: #faf6ef;
-  background: radial-gradient(ellipse at 58% 34%, #675036, #211912 58%, #171311 100%);
-  border: 1px solid #6d5239;
-  border-radius: 0.3rem;
-}
-
-.story-photo .product-slideshow-stage {
-  aspect-ratio: 16 / 11;
-  overflow: hidden;
-}
-
-.story-photo [data-product="rh500"] img {
-  position: absolute;
-  inset-block: 0;
-  left: 50%;
-  width: auto;
-  height: 100%;
-  object-fit: contain;
-  mask-image: linear-gradient(90deg, transparent, black 14% 86%, transparent);
-  transform: translateX(-50%);
-}
-
-.story-photo .product-slideshow-frame:not([data-product="rh500"]) {
-  display: grid;
-  place-items: center;
-  padding: 2.75rem 15% 2.6rem;
-  background: radial-gradient(ellipse at 53% 35%, #f7f0e6, #b69d80 90%);
-}
-
-.story-photo .product-slideshow-frame:not([data-product="rh500"]) img {
   width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-
-.story-photo .product-slideshow-stage::after {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 38%, #12100d99 63%, #12100df5 100%);
-  pointer-events: none;
-  content: "";
-}
-
-.story-photo-caption {
-  position: absolute;
-  z-index: 2;
-  inset: auto 0 0;
-  padding: clamp(1rem, 2.5vw, 2rem);
-}
-
-.story-photo-caption p {
-  color: #eee1d0;
-  font: 500 0.68rem / 1.5 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.story-photo-caption strong {
-  display: block;
-  margin-top: 0.25rem;
-  font: 800 clamp(1.65rem, 3.6vw, 3rem) / 1 var(--font-display);
-  text-transform: uppercase;
-}
-
-.story-photo-caption strong span {
-  display: inline-block;
-  color: var(--brand-gold);
+  height: auto;
+  border-radius: var(--radius-panel);
+  mask-image: linear-gradient(to right, transparent, black 12%);
 }
 
 .story-benefits {
@@ -146,14 +77,14 @@
   height: 2.4rem;
   place-items: center;
   border: 1px solid #cfbdac;
-  border-radius: 0.25rem;
+  border-radius: var(--radius-control);
   color: #a81a20;
   background: #f6f0e7;
 }
 
 .story-benefit h3 {
   font: 700 1.45rem / 1.05 var(--font-display);
-  text-transform: uppercase;
+
 }
 
 .story-benefit p {
@@ -191,26 +122,7 @@
 
   .story-copy .section-title { max-width: 17ch; }
 
-  .story-photo {
-    border: 0;
-    border-radius: var(--radius-panel);
-  }
-
-  .story-photo-caption { padding: 1.125rem; }
-
-  .story-photo-caption p {
-    font: 600 0.75rem / 1.4 var(--font-sans);
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  .story-photo-caption strong {
-    font: 700 clamp(1.25rem, 5vw, 2rem) / 1.08 var(--font-sans);
-    letter-spacing: -0.04em;
-    text-transform: none;
-  }
-
-  .story-photo-caption strong span { color: inherit; }
+  .story-photo { mask-image: linear-gradient(to bottom, black 84%, transparent); }
 
   .story-benefit { padding: 1rem 0; }
 

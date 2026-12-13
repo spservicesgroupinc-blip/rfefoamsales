@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Phone, Plus } from 'lucide-react';
-import { PartnerCallForm, type PackageId } from './PartnerCallForm';
+import { ArrowDown, ArrowUpRight, Phone, Plus } from 'lucide-react';
+import { PartnerApplicationForm, type PackageId } from './PartnerApplicationForm';
+import { PARTNERSHIP_AREA } from '../utils/rfeLogic';
+import { formatPrice } from '../data/comparisons';
+import { SHORE_POWER_STARTER_RIG } from '../data/equipment';
 import './LaunchPartnerPage.css';
 
 const SITE_URL = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env
@@ -10,44 +13,30 @@ const SEO_TITLE = 'Spray Foam Business Launch Partnership | RFE Foam Equipment';
 const SEO_DESCRIPTION =
   'Start a spray foam business under your own name. Explore the RFE turnkey rig, shop training and sales coaching. Core is $24,950 upfront with a remaining balance over 12–48 months.';
 
-const rigPhotos = [
-  { src: '/assets/turnkey-trailer-hero.jpg', alt: 'RFE dual-axle trailer with a black and red wrap in the shop', label: '7×16 turnkey rig' },
-  { src: '/assets/landing/r10-workshop.webp', alt: 'Blue RFE Air Machine on its wheeled frame', label: 'RFE Air Machine' },
-  { src: '/assets/landing/proforce-workshop.webp', alt: 'RFE air-purge spray gun on the workbench', label: 'R2 air-purge gun' },
-];
-
-function RigGallery() {
-  const [index, setIndex] = useState(0);
-  const photo = rigPhotos[index];
-  const move = (by: number) => setIndex(i => (i + by + rigPhotos.length) % rigPhotos.length);
-
-  return (
-    <figure className="lp-gallery" aria-label="Core rig gallery">
-      <img key={photo.src} src={photo.src} alt={photo.alt} fetchPriority="high" width="1920" height="1440" />
-      <figcaption>
-        <span className="lp-photo-name" aria-live="polite" aria-atomic="true">
-          <span>0{index + 1} / 0{rigPhotos.length}</span> {photo.label}
-        </span>
-        <button type="button" aria-label="Previous rig photo" onClick={() => move(-1)}><ChevronLeft /></button>
-        <button type="button" aria-label="Next rig photo" onClick={() => move(1)}><ChevronRight /></button>
-      </figcaption>
-    </figure>
-  );
-}
-
 function Overview() {
   return (
     <section id="launch-partner" aria-labelledby="lp-hero-title" tabIndex={-1}>
       <div className="lp-hero">
-        <RigGallery />
+        <figure className="lp-hero-photo">
+          <img
+            className="lp-hero-image"
+            src="/assets/partnership-handoff.jpg"
+            alt="Two people shake hands beside a spray foam trailer"
+            width={2336}
+            height={1752}
+            fetchPriority="high"
+          />
+          <figcaption>Illustration of a rig handoff</figcaption>
+        </figure>
         <div className="page-shell lp-hero-inner">
           <div className="lp-intro">
             <p className="lp-kicker">Turnkey rig partnership</p>
-            <h1 id="lp-hero-title">Build your own<br />spray foam<br /><em>business.</em></h1>
+            <h1 id="lp-hero-title">Build your own spray foam business.</h1>
             <p className="lp-lead">Get a turnkey rig and hands-on training. Learn to bid your first jobs with help from a former spray foam business owner.</p>
+            <p className="lp-eligibility">Open to individuals and groups {PARTNERSHIP_AREA} who are ready to learn.</p>
             <div className="lp-actions">
-              <a className="button button--primary" href="#partner-application">Request a partnership call <ArrowUpRight size={19} /></a>
-              <a className="lp-more" href="#how-it-works">How it works <ArrowDown size={17} /></a>
+              <a className="button button--primary" href="#partner-application">Apply for the partnership <ArrowUpRight size={19} /></a>
+              <a className="lp-more" href="#shore-power-rig">Explore the starter rig <ArrowDown size={17} /></a>
             </div>
           </div>
         </div>
@@ -76,7 +65,7 @@ function PartnershipTerms() {
 }
 
 const steps = [
-  ['Talk through the numbers', 'Tell us what you’ve built or sprayed and where you plan to work. Your term and training level determine your total. We’ll review the full price, payment schedule and support in writing before you commit.'],
+  ['Apply and talk through the numbers', 'Tell us what you’ve built or sprayed and where you plan to work. We review your application before discussing terms. Your term and training level determine your total. We’ll review the full price, payment schedule and support in writing before you commit.'],
   ['Build the rig and train in the shop', 'We install and wet-test the rig. Over several days in the shop you’ll practice startup, spraying, shutdown and rebuilding the R2 gun on the equipment you’ll use.'],
   ['Put your name on the business', 'We help you set up your local brand, business profile and quote format. If you want a custom identity, website and marketing setup, ask about the RH500 package.'],
   ['Price jobs and win your own work', 'Bring a job to the table. We’ll work through measurements, material costs, a minimum job price and how to explain the bid to your customer. You find the leads and make the sale.'],
@@ -86,6 +75,7 @@ const questions = [
   ['How much do I need beyond the upfront payment?', 'Plan for roughly $8,000–$12,000 in separate working capital for initial foam sets, protective equipment and commercial insurance. You’ll also need a suitable tow vehicle and a budget for local advertising and operating costs. The partnership balance is separate.'],
   ['How are the remaining payments set?', 'The length of the partnership and the level of training determine the total price. Sales and elapsed time shape the payment schedule. Review the full amount, how sales are measured, payment dates and what happens in a slow month with RFE before you sign.'],
   ['Who owns the business and the rig?', 'You run the business under your own LLC and name. The rig secures the remaining balance. Review title, insurance, early payoff and release terms in the written agreement. There are no permanent royalties.'],
+  ['Who can apply?', 'Individuals and groups ' + PARTNERSHIP_AREA + ' who are willing to learn the business can apply. RFE reviews your application and confirms eligibility.'],
   ['Do I need spray foam experience?', 'Tell us about your background, whether you already spray or work in a trade like framing, roofing or remodeling. We’ll talk through the training you’d need and the work you plan to take on.'],
   ['Does RFE provide jobs or leads?', 'You’re responsible for finding customers. We help with local positioning, sales conversations, estimates and bids. We don’t guarantee jobs or income.'],
 ];
@@ -104,16 +94,50 @@ function DetailsList({ items, numbered = false }: { items: string[][]; numbered?
   </div>;
 }
 
+function ShorePowerOffer() {
+  const rig = SHORE_POWER_STARTER_RIG;
+
+  return (
+    <section className="page-shell lp-starter" id="shore-power-rig" aria-labelledby="lp-starter-title">
+      <div>
+        <p className="lp-kicker">Standalone rig purchase</p>
+        <h2 id="lp-starter-title">Turnkey shore power starter rig</h2>
+        <p className="lp-starter-price">{formatPrice(rig.deliveredPrice)} <span>delivered</span></p>
+        <p className="lp-starter-description">Runs on shore power. Generator excluded. Confirm site power requirements and delivery details with the shop.</p>
+        <a className="button button--primary" href={'/equipment?equipment=' + rig.id + '#quote-form'}>
+          Get a written quote <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      </div>
+      <div className="lp-starter-includes">
+        <h3>What’s included</h3>
+        <ul>
+          <li>Turnkey trailer rig</li>
+          {rig.includes.map(item => <li key={item}>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function PartnershipSteps() {
   return (
-    <section className="page-shell lp-steps lp-block" aria-labelledby="lp-how-title">
+    <section id="how-it-works" className="page-shell lp-steps lp-block" aria-labelledby="lp-how-title">
       <div>
         <p className="lp-kicker">How it works</p>
-        <h2 id="lp-how-title">From the shop <br />to your first bid.</h2>
+        <h2 id="lp-how-title">From the shop to your first bid.</h2>
         <DetailsList items={steps} numbered />
       </div>
       <aside className="lp-founder">
-        <img loading="lazy" src="/assets/landing/framed-jobsite.webp" alt="" />
+        <figure className="lp-steps-rig">
+          <img
+            loading="lazy"
+            src="/assets/turnkey-trailer-daylight.jpg"
+            alt="Black and red RFE trailer in a brightly lit shop"
+            width={2336}
+            height={1752}
+          />
+          <figcaption>RFE turnkey trailer</figcaption>
+        </figure>
         <div>
           <p className="lp-kicker">From the owner</p>
           <p>I’ve spent nearly 20 years in spray foam, including running my own insulation company. I’m looking for one operator to work with. My goal is to help you walk a job, price it and run it on your own.</p>
@@ -126,7 +150,9 @@ function PartnershipSteps() {
 
 function PackageGuide({ choose }: { choose: (choice: PackageId) => void }) {
   const [core, setCore] = useState(true);
-  const machine = core ? rigPhotos[1] : { src: '/assets/aistudio/rh500_9e7f2b98.jpg', alt: 'RFE RH500 hydraulic machine' };
+  const machine = core
+    ? { src: '/assets/compare/rfe-r10-air-machine.jpg', alt: 'Blue RFE Air Machine on its wheeled frame' }
+    : { src: '/assets/aistudio/rh500_9e7f2b98.jpg', alt: 'RFE RH500 hydraulic machine' };
   return (
     <section id="packages" className="lp-packages" aria-labelledby="lp-build-title">
       <div className="page-shell lp-block">
@@ -151,7 +177,7 @@ function PackageGuide({ choose }: { choose: (choice: PackageId) => void }) {
               <div><dt>Terms</dt><dd>{core ? <><b>$24,950 upfront</b> plus a remaining balance over 12–48 months.</> : 'Discuss pricing and a written schedule with the shop.'}</dd></div>
             </dl>
             <a className="lp-more" href="#partner-application" onClick={() => choose(core ? 'core-turnkey' : 'top-tier-rh500')}>
-              Discuss {core ? 'Core' : 'the RH500'} on a call <ArrowUpRight size={19} />
+              Apply for {core ? 'Core' : 'the RH500 package'} <ArrowUpRight size={19} />
             </a>
           </div>
         </div>
@@ -212,10 +238,9 @@ export function LaunchPartnerPage() {
   return (
     <div className="launch-partner">
       <Overview />
-      <div id="how-it-works">
-        <PartnershipTerms />
-        <PartnershipSteps />
-      </div>
+      <PartnershipTerms />
+      <ShorePowerOffer />
+      <PartnershipSteps />
       <PackageGuide choose={setChoice} />
       <section className="page-shell lp-faq lp-block" id="partner-faq" aria-labelledby="lp-faq-title">
         <div>
@@ -225,7 +250,7 @@ export function LaunchPartnerPage() {
         </div>
         <DetailsList items={questions} />
       </section>
-      <PartnerCallForm choice={choice} choose={setChoice} />
+      <PartnerApplicationForm choice={choice} choose={setChoice} />
     </div>
   );
 }

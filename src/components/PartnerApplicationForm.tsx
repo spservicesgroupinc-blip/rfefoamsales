@@ -4,7 +4,7 @@ import {
   buildLaunchPartnerPayload, getAppsScriptUrl, submitInfoRequest, type SubmissionResult,
 } from '../utils/appsScriptClient';
 import {
-  generateReferenceCode, hasValidationErrors, validateLaunchPartnerForm, type LaunchPartnerFormInput,
+  PARTNERSHIP_AREA, generateReferenceCode, hasValidationErrors, validateLaunchPartnerForm, type LaunchPartnerFormInput,
 } from '../utils/rfeLogic';
 
 const packages = {
@@ -26,7 +26,9 @@ type Props = { choice: PackageId | ''; choose: (choice: PackageId) => void };
 
 function describe(input: Request) {
   return [
+    ['Applicant type', input.applicantType],
     ['Package', packages[input.turnkeyPackageInterest]],
+    ['Eligibility', 'Applicant confirms location and willingness to learn'],
     ['Readiness', readiness[input.capitalReadiness]],
     ['Name', input.name],
     ['Phone', input.phone],
@@ -36,7 +38,7 @@ function describe(input: Request) {
   ];
 }
 
-export function PartnerCallForm({ choice, choose }: Props) {
+export function PartnerApplicationForm({ choice, choose }: Props) {
   const [review, setReview] = useState<Request | null>(null);
   const [result, setResult] = useState<SubmissionResult | null>(null);
   const [busy, setBusy] = useState(false);
@@ -73,6 +75,8 @@ export function PartnerCallForm({ choice, choose }: Props) {
     const data = new FormData(form);
     const field = (name: string) => String(data.get('lp-' + name) ?? '').trim();
     const input: Request = {
+      applicantType: field('applicant-type'),
+      eligibilityConfirmed: data.has('lp-eligibility'),
       name: field('name'), email: field('email'), phone: field('phone'),
       cityState: field('citystate'), experience: field('experience'),
       capitalReadiness: field('capital'), turnkeyPackageInterest: choice,
@@ -80,9 +84,9 @@ export function PartnerCallForm({ choice, choose }: Props) {
     const errors = validateLaunchPartnerForm(input);
     if (hasValidationErrors(errors)) {
       const ids = { name: 'name', email: 'email', phone: 'phone', cityState: 'citystate',
-        capitalReadiness: 'capital', turnkeyPackageInterest: 'package' };
+        capitalReadiness: 'capital', turnkeyPackageInterest: 'package', applicantType: 'applicant-type', eligibilityConfirmed: 'eligibility' };
       const key = Object.keys(errors)[0] as keyof typeof ids;
-      const control = form.querySelector<HTMLInputElement>('[name="lp-' + ids[key] + '"]');
+      const control = form.querySelector<HTMLInputElement | HTMLSelectElement>('[name="lp-' + ids[key] + '"]');
       control?.setCustomValidity(errors[key] ?? '');
       control?.reportValidity();
       control?.setCustomValidity('');
@@ -104,7 +108,7 @@ export function PartnerCallForm({ choice, choose }: Props) {
 
   const details = review ? describe(review) : [];
   const summary = [
-    'RFE partnership call request', 'Reference: ' + result?.reference,
+    'RFE business partnership application', 'Reference: ' + result?.reference,
     ...details.map(([key, value]) => key + ': ' + value),
   ].join('\n');
 
@@ -121,13 +125,24 @@ export function PartnerCallForm({ choice, choose }: Props) {
     <section id="partner-application" className="lp-apply" tabIndex={-1} aria-labelledby="lp-apply-title">
       <div className="page-shell lp-block lp-call">
         <div className="lp-invitation">
-          <p className="lp-kicker">Talk to the shop</p>
-          <h2 id="lp-apply-title">Request a <br />partnership call.</h2>
-          <p>Tell us where you plan to work and what you already know. We’ll talk through the build, training and payment terms.</p>
+          <p className="lp-kicker">Business financing partnership</p>
+          <h2 id="lp-apply-title">Apply for the partnership</h2>
+          <p>This partnership is for individuals and groups {PARTNERSHIP_AREA} who are willing to learn the spray foam business. Tell us who’s applying and where you plan to operate.</p>
           <a className="lp-more" href="tel:2604149691"><Phone size={18} /> 260-414-9691</a>
         </div>
         <div className="lp-panel" ref={panel}>
           <form hidden={Boolean(review)} onSubmit={prepare} className="lp-form">
+            <label>Who is applying?
+              <select name="lp-applicant-type" defaultValue="" required>
+                <option value="" disabled>Select applicant type</option>
+                <option value="Individual">Individual</option>
+                <option value="Group">Group</option>
+              </select>
+            </label>
+            <label className="lp-option">
+              <input name="lp-eligibility" type="checkbox" required />
+              I’m applying from {PARTNERSHIP_AREA} and willing to learn the spray foam business.
+            </label>
             <fieldset>
               <legend>Which package interests you?</legend>
               {Object.entries(packages).map(([id, label]) => (
@@ -151,34 +166,34 @@ export function PartnerCallForm({ choice, choose }: Props) {
               </label>
             </>}
             <div className="lp-contact">
-              <label>Full name<input id="lp-name" name="lp-name" autoComplete="name" required minLength={2} maxLength={100} /></label>
+              <label>Contact name<input id="lp-name" name="lp-name" autoComplete="name" required minLength={2} maxLength={100} /></label>
               <label>Phone<input id="lp-phone" name="lp-phone" type="tel" autoComplete="tel" required maxLength={40} /></label>
               <label>Email<input id="lp-email" name="lp-email" type="email" autoComplete="email" required maxLength={200} /></label>
-              <label>City and state<input id="lp-citystate" name="lp-citystate" required maxLength={100} /></label>
+              <label>Operating city and state<input id="lp-citystate" name="lp-citystate" required maxLength={100} /></label>
             </div>
             <label>Trade experience or questions <span>(optional)</span>
               <textarea name="lp-experience" id="lp-experience" rows={3} maxLength={500} />
             </label>
-            {!connected && <p className="lp-note">Online delivery is unavailable. Create a draft to copy, then call the shop.</p>}
-            <button type="submit" className="button button--primary">Review details <ArrowRight size={18} /></button>
+            {!connected && <p className="lp-note">Online submission is unavailable. You can prepare a draft, then call the shop for help submitting it.</p>}
+            <button type="submit" className="button button--primary">Review application <ArrowRight size={18} /></button>
           </form>
           {review && (
             <div className="lp-summary" data-status={result?.status ?? 'review'}>
-              <h3 tabIndex={-1}>{!result ? 'Review your request' : sent ? 'Request received' : failed ? 'Delivery unconfirmed' : 'Draft only · Not sent'}</h3>
+              <h3 tabIndex={-1}>{!result ? 'Review your application' : sent ? 'Application received' : failed ? 'Delivery unconfirmed' : 'Draft only · Not sent'}</h3>
               {result && <p className="lp-reference">Reference {result.reference}</p>}
-              <p>{!result ? 'Check your details before continuing. You won’t be committing to a purchase.'
-                : sent ? 'The shop has received your call request. This is an inquiry only.'
+              <p>{!result ? 'Review your details before submitting your application.'
+                : sent ? 'Your application is pending review. The shop will review your location and discuss next steps.'
                 : failed ? result.message
-                : 'Copy your draft before leaving this page. Call the shop to discuss your plans.'}</p>
+                : 'Copy your draft before leaving this page. Call the shop for help submitting your application.'}</p>
               <dl>{details.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
               {result && !sent && <>
-                <textarea aria-label="Request details to copy" readOnly rows={4} value={summary} onFocus={e => e.currentTarget.select()} />
+                <textarea aria-label="Application details to copy" readOnly rows={4} value={summary} onFocus={e => e.currentTarget.select()} />
                 <button className="button button--outline" onClick={copy}>{copied && <Check size={16} />}{copied ? 'Copied' : 'Copy details'}</button>
               </>}
               <div className="lp-actions">
                 {!sent && <button className="button button--outline" disabled={busy} onClick={edit}>Edit details</button>}
                 {(!result || failed) && <button className="button button--primary" disabled={busy} onClick={deliver}>
-                  {busy ? 'Sending…' : failed ? 'Retry sending' : connected ? 'Send call request' : 'Create draft'}
+                  {busy ? 'Sending…' : failed ? 'Retry sending' : connected ? 'Submit application' : 'Create draft'}
                 </button>}
                 {result && <a href="tel:2604149691" className="lp-more">Call 260-414-9691</a>}
               </div>

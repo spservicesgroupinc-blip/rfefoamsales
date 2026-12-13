@@ -291,6 +291,7 @@ function validatePayload_(raw) {
     fallbackPrefix + String(now.getTime()).slice(-6);
 
   if (requestType === 'quote') {
+    var isPartnership = raw.source === 'launch-partner-page';
     var equipment = sanitizeSingleLine_(raw.equipment, CONFIG.LIMITS.SHORT_TEXT);
     var notes = sanitizeMultiLine_(raw.notes, CONFIG.LIMITS.LONG_TEXT);
 
@@ -302,13 +303,14 @@ function validatePayload_(raw) {
       ok: true,
       data: {
         requestType: 'quote',
+        isPartnership: isPartnership,
         reference: reference,
         name: name,
         email: email,
         phone: phone,
         equipment: equipment,
         notes: notes,
-        responseWindow: 'Sales specialist response within 1 business day',
+        responseWindow: isPartnership ? '' : 'Sales specialist response within 1 business day',
         submittedAt: submittedAt,
       },
     };
@@ -665,6 +667,31 @@ function buildCustomerEmailContent_(record, timezone) {
   var reference = record.reference;
   var submittedLabel = formatSubmittedAt_(record.submittedAt, timezone);
 
+  if (record.isPartnership) {
+    return {
+      eyebrow: 'Business partnership application',
+      subject: 'Partnership application received — ' + CONFIG.COMPANY_NAME + ' [' + reference + ']',
+      preheader: 'Your partnership application is ready for review. Reference ' + reference + '.',
+      headline: 'We received your application.',
+      intro: 'Thank you for applying for the RFE Business Launch Partnership. Your application is pending review.',
+      submittedLabel: submittedLabel,
+      nextSteps: [
+        'We review your operating location, experience and package interest.',
+        'If your application is a fit, we’ll contact you to discuss equipment, training and written payment terms.',
+      ],
+      detailRows: [
+        ['Reference ID', reference],
+        ['Submitted', submittedLabel],
+        ['Contact name', record.name],
+        ['Email', record.email],
+        ['Phone', record.phone || 'Not provided'],
+        ['Package interest', record.equipment],
+        ['Application details', record.notes || 'None provided'],
+      ],
+      closing: 'Need to update your application? Reply with reference ' + reference + ' in the subject line.',
+    };
+  }
+
   var subject = isService
     ? 'Service request received — ' + CONFIG.COMPANY_NAME + ' [' + reference + ']'
     : 'Thank you for your quote request — ' + CONFIG.COMPANY_NAME + ' [' + reference + ']';
@@ -721,7 +748,7 @@ function buildCustomerEmailContent_(record, timezone) {
     : 'Need to add hose length, voltage, photos, or rig details? Reply to this email and keep reference ' + reference + ' in the subject line.';
 
   return {
-    isService: isService,
+    eyebrow: isService ? 'Service & repair request' : 'Equipment quote request',
     subject: subject,
     preheader: preheader,
     headline: headline,
@@ -788,9 +815,7 @@ function buildThankYouPlainText_(record, content) {
 
 function buildThankYouHtml_(record, content) {
   var accent = '#D4AF37';
-  var eyebrow = content.isService
-    ? 'Service & repair request'
-    : 'Equipment quote request';
+  var eyebrow = content.eyebrow;
 
   var rowsHtml = content.detailRows
     .map(function (pair, index) {
@@ -955,17 +980,18 @@ function sendTeamNotificationEmail_(record, sheetUrl, customerEmailSent) {
   if (recipients.length === 0) return;
 
   var isService = record.requestType === 'service';
+  var submissionLabel = record.isPartnership
+    ? 'partnership application'
+    : isService ? 'service request' : 'quote request';
   var subject =
-    'New ' +
-    (isService ? 'Service' : 'Quote') +
-    ' Request: ' +
+    'New ' + submissionLabel + ' from ' +
     record.name +
     ' [' +
     record.reference +
     ']';
 
   var lines = [
-    'A new ' + (isService ? 'service' : 'quote') + ' request was submitted on the RFE Foam Equipment website.',
+    'A new ' + submissionLabel + ' was submitted on the RFE Foam Equipment website.',
     '',
     'Reference: ' + record.reference,
     'Name / Company: ' + record.name,

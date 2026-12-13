@@ -30,7 +30,7 @@
   min-height: 2.75rem;
   padding: .5rem 1rem;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   color: var(--ink);
   background: transparent;
   font-size: .875rem;
@@ -74,7 +74,7 @@
   overflow: hidden;
   background: #fffcf7;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-panel);
   box-shadow: 0 8px 18px #1d17100a;
 }
 
@@ -92,7 +92,7 @@
 }
 
 .equipment-visual[data-category="proportioners"] {
-  background: radial-gradient(ellipse at 58% 43%, #614728 2%, #21170f 51%, #120f0e 100%);
+  background: radial-gradient(ellipse at 52% 31%, #f4eee4, #e7e0d4);
 }
 
 .equipment-visual__image {
@@ -154,9 +154,10 @@
 }
 
 .equipment-visual[data-category="proportioners"] img {
-  width: auto;
-  max-width: 100%;
-  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 86%, transparent);
+  max-width: 88%;
+  max-height: 92%;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 
 .equipment-visual[data-category="guns"] img {
@@ -178,7 +179,7 @@
   inset: .875rem auto auto .875rem;
   padding: .375rem .5rem;
   border: 1px solid #fff2;
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   color: #fff;
   background: #171412;
   font: 500 .6875rem / 1 var(--font-mono);
@@ -198,14 +199,14 @@
   color: #922421;
   font: 600 .6875rem / 1.4 var(--font-mono);
   letter-spacing: .08em;
-  text-transform: uppercase;
+
 }
 
 .equipment-card h3 {
   margin: .375rem 0 0;
-  font: 700 clamp(1.65rem, 2.8vw, 2.25rem) / 1 var(--font-display);
+  font: 700 clamp(1.65rem, 2.8vw, 2.25rem) / 1.14 var(--font-display);
   letter-spacing: -.015em;
-  text-transform: uppercase;
+
   text-wrap: initial;
 }
 
@@ -355,14 +356,14 @@
   color: var(--brand-gold);
   font: 500 .6875rem / 1.4 var(--font-mono);
   letter-spacing: .07em;
-  text-transform: uppercase;
+
 }
 
 .equipment-dialog h2 {
   margin: 0;
-  font: 750 clamp(1.75rem, 5vw, 2.875rem) / 1 var(--font-display);
+  font: 700 clamp(1.75rem, 5vw, 2.875rem) / 1.14 var(--font-display);
   letter-spacing: -.015em;
-  text-transform: uppercase;
+
   text-wrap: initial;
 }
 
@@ -373,7 +374,7 @@
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid #fff3;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   color: #fff;
   background: transparent;
   cursor: pointer;
@@ -426,7 +427,7 @@
   color: var(--brand-gold);
   font: 500 .75rem / 1.4 var(--font-mono);
   letter-spacing: .08em;
-  text-transform: uppercase;
+
 }
 
 .equipment-dialog__features ul {
@@ -534,7 +535,7 @@
   .equipment-filters button {
     padding-inline: 0.875rem;
     border-color: transparent;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     background: #eee8df;
     touch-action: manipulation;
   }
@@ -570,7 +571,7 @@
   }
 
   .equipment-model {
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     border: 0;
     font: 600 0.75rem / 1.35 var(--font-sans);
     letter-spacing: 0.015em;

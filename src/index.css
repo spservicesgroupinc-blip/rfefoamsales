@@ -1,5 +1,5 @@
 :root {
-  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-display: var(--font-sans);
   --font-sans: "Public Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --brand-red: #E60012;
@@ -10,6 +10,9 @@
   --muted: #615a53;
   --line: #dfd9d0;
   --focus-color: #a81a20;
+  --radius-control: .625rem;
+  --radius-panel: 1rem;
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --header-height: 5rem;
   --page-gutter: clamp(1rem, 4.4vw, 4.5rem);
   font-family: var(--font-sans);
@@ -63,7 +66,7 @@ img {
   background: #26211d;
   font: 700 1.15rem / 1.15 var(--font-display);
   text-align: center;
-  text-transform: uppercase;
+
 }
 
 .image-fallback svg {
@@ -107,7 +110,7 @@ img {
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0.11em;
-  text-transform: uppercase;
+
 }
 
 .section-kicker::before {
@@ -121,10 +124,10 @@ img {
 
 .section-title {
   margin-block: 0.55rem 0;
-  font: 800 clamp(3.15rem, 6.2vw, 5.5rem) / 0.94 var(--font-display);
-  letter-spacing: -0.018em;
+  font: 700 clamp(2.25rem, 4.4vw, 4.25rem) / 1.14 var(--font-display);
+  letter-spacing: -.04em;
   text-wrap: balance;
-  text-transform: uppercase;
+
 }
 
 .section-intro {
@@ -143,7 +146,7 @@ img {
   min-height: 3rem;
   padding: 0.72rem 1.05rem;
   border: 1px solid transparent;
-  border-radius: 0.25rem;
+  border-radius: var(--radius-control);
   font-weight: 700;
   font-size: 0.88rem;
   line-height: 1.25;
@@ -206,7 +209,7 @@ img {
   top: 0.75rem;
   left: var(--page-gutter);
   padding: 0.75rem 1rem;
-  border-radius: 0.25rem;
+  border-radius: var(--radius-control);
   color: white;
   background: var(--ink);
   opacity: 0;
@@ -241,9 +244,9 @@ img {
   gap: 0.5rem;
   min-height: var(--announcement-height);
   padding: 0.5rem var(--page-gutter);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 0.875rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.05em;
   color: #fff;
   background: #E60012;
@@ -261,7 +264,7 @@ img {
 .lp-announcement-label {
   font-family: var(--font-display);
   font-weight: 800;
-  text-transform: uppercase;
+
   letter-spacing: 0.05em;
   color: #fff;
 }
@@ -277,7 +280,7 @@ img {
   color: #D4AF37;
   background: #0A0A0A;
   border: 1px solid #D4AF3740;
-  border-radius: 2px;
+  border-radius: var(--radius-control);
 }
 
 .lp-announcement-arrow {
@@ -328,13 +331,13 @@ img {
   margin-left: 0.4rem;
   padding: 0.05rem 0.45rem;
   border: 1px solid #D4AF3780;
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   color: var(--brand-gold);
   font-size: 0.68rem;
   font-weight: 700;
   font-family: var(--font-mono);
   line-height: 1;
-  text-transform: uppercase;
+
   vertical-align: middle;
 }
 
@@ -371,7 +374,7 @@ img {
   align-items: center;
   gap: 0.125rem;
   padding: 0.25rem;
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   background: #ffffff09;
   flex: 0 1 auto; /* flexible center pill */
   min-width: 0;
@@ -419,7 +422,7 @@ img {
 
 .header-quote {
   display: none;
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   white-space: nowrap;
 }
 
@@ -430,7 +433,7 @@ img {
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid #ffffff24;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   color: #f8f3ec;
   background: #ffffff0f;
   touch-action: manipulation;
@@ -461,10 +464,6 @@ img {
 @media (max-width: 60rem) {
   :root {
     --page-gutter: max(clamp(1rem, 5.2vw, 2rem), env(safe-area-inset-left), env(safe-area-inset-right));
-    --radius-control: 3px;
-    --radius-panel: 4px;
-    --radius-pill: 3px;
-    --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
@@ -500,7 +499,7 @@ img {
     justify-content: center;
     padding: 0;
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--radius-control);
     color: #f8f3ec;
     background: #ffffff0f;
     font-size: 0.8125rem;
@@ -569,7 +568,7 @@ img {
     min-height: 3.125rem;
     padding: 0.45rem 0.75rem;
     border-bottom: 1px solid #ffffff16;
-    border-radius: 0;
+    border-radius: var(--radius-control);
     font-size: clamp(1.0625rem, 3vw, 1.25rem);
     letter-spacing: -0.02em;
     white-space: normal;
@@ -582,7 +581,7 @@ img {
   .header-nav-indicator {
     inset: 0.8rem auto 0.8rem 0;
     width: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-control);
     background: var(--brand-gold);
   }
 }
@@ -628,7 +627,7 @@ img {
     gap: .5rem;
     margin-top: .25rem;
     border-bottom: 0;
-    border-radius: 2px;
+    border-radius: var(--radius-control);
     color: #fff;
     background: #E60012;
     font-weight: 700;
@@ -658,8 +657,8 @@ img {
   }
 
   .section-title {
-    font: 700 clamp(2rem, 8.5vw, 3.5rem) / 1.05 var(--font-sans);
-    letter-spacing: -0.055em;
+    font: 700 clamp(1.9rem, 7vw, 3rem) / 1.13 var(--font-sans);
+    letter-spacing: -.04em;
     text-transform: none;
   }
 
@@ -669,7 +668,7 @@ img {
   }
 
   .button {
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     touch-action: manipulation;
     transition: transform 180ms var(--ease-enter), opacity 150ms ease;
   }

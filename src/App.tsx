@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { EquipmentItem } from './data/equipment';
-import { EQUIPMENT_CATALOG } from './data/equipment';
+import { EQUIPMENT_CATALOG, SHORE_POWER_STARTER_RIG } from './data/equipment';
 import { getComparison } from './data/comparisons';
 import { CARTRIDGE_ARTICLE_PATH, INSIGHTS_PATH } from './data/gunCost';
 import { ByotIntro } from './components/ByotIntro';
@@ -34,6 +34,7 @@ function comparisonFromLocation(): string | null {
 export default function App() {
   const [quoteSelection, setQuoteSelection] = useState<{ option: string } | null>(() => {
     const equipmentId = new URLSearchParams(window.location.search).get('equipment');
+    if (equipmentId === SHORE_POWER_STARTER_RIG.id) return { option: SHORE_POWER_STARTER_RIG.name };
     const item = EQUIPMENT_CATALOG.find(({ id }) => id === equipmentId);
     return item ? { option: item.quoteOption } : null;
   });
@@ -184,7 +185,7 @@ export default function App() {
           <LaunchPartnerPage />
         ) : (
           <>
-            <HeroSection slideshowSuspended={inspectedItem !== null || lightbox !== null} />
+            <HeroSection />
             <EquipmentShowcase
               onSelectForQuote={quoteEquipment}
               onRequestBundleQuote={selectQuoteOption}
@@ -195,7 +196,7 @@ export default function App() {
             <LaunchPartnerCallout />
             <CompareSection onOpenComparison={openComparison} />
             <ServiceRequestSection selection={serviceSelection} />
-            <OurStorySection slideshowSuspended={inspectedItem !== null || lightbox !== null} />
+            <OurStorySection />
             <DurabilitySection />
             <InsightsTeaser homepage />
             <QuoteRequestSection selection={quoteSelection} />

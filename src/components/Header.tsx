@@ -26,10 +26,11 @@ const navigation: NavItem[] = [
 
 const partnerNavigation: NavItem[] = [
   { href: '#launch-partner', label: 'Overview' },
+  { href: '#shore-power-rig', label: 'Starter rig' },
   { href: '#how-it-works', label: 'How it works' },
   { href: '#packages', label: 'Packages' },
   { href: '#partner-faq', label: 'FAQ' },
-  { href: '#partner-application', label: 'Request a call' },
+  { href: '#partner-application', label: 'Apply' },
   { href: '/equipment', label: 'Equipment', external: true },
 ];
 
@@ -122,8 +123,8 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
         }
       }}
     >
-      {!onPartner && <a className="lp-announcement" href="/" aria-label="Business starter rig $24,950 upfront">
-        <span className="lp-announcement-label">BUSINESS STARTER RIG</span>
+      {!onPartner && <a className="lp-announcement" href="/" aria-label="Turnkey rig partnership $24,950 upfront">
+        <span className="lp-announcement-label">Turnkey rig partnership</span>
         <span className="lp-announcement-pill">$24,950 upfront</span>
         <span className="lp-announcement-arrow">→</span>
       </a>}

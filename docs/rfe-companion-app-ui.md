@@ -4,7 +4,7 @@
 
 **Audience** — Designers and developers building the app alongside the RFE website.
 
-The app should feel like the same shop a contractor just visited online. Give the first screen the character of a black equipment nameplate. Give the rest of the screen the clarity of a printed work order. A buyer should be able to read a model, understand a price and reach the shop with one hand.
+The app should feel like the same shop a contractor just visited online. Use the site’s warm paper surfaces, rounded controls and sentence-case type. Blend equipment imagery into the screen beside the related text. A buyer should be able to read a model, understand a price and reach the shop with one hand.
 
 This is a mobile-first design proposal for a customer-facing app. The visual rules apply across the app. The navigation and screens below illustrate a contractor buying equipment or exploring the partnership. They do not imply that accounts, financing approvals, payment collection or service tracking exist.
 
@@ -13,12 +13,12 @@ This is a mobile-first design proposal for a customer-facing app. The visual rul
 | Keep | Change for the app |
 |---|---|
 | The transparent RFE logo and the red badge’s 12° lean | Carry that angle into one short red slash beside the active screen title. Leave text, inputs and hit areas upright. |
-| Black workshop photography and gold lettering | Use one tightly cropped image on offer and equipment screens. Use a warm paper background for comparison, reading and data entry. |
+| Equipment photography and gold lettering | Use a daylight image integrated into the layout on offer and equipment screens. Use warm paper for comparison, reading and data entry. |
 | Strong red actions | Reserve solid red for the next action in the current task. Use a text link or an outline for calls, edits and secondary choices. |
-| Industrial typography | Give product names the strongest type. Align figures on a common baseline and label every figure with its meaning. |
+| Technical labels | Give product names the strongest type. Align figures on a common baseline and label every figure with its meaning. |
 | Direct contact with the family-owned shop | Make “Call the shop” available without opening a marketing page or completing a form. |
 
-**Signature detail.** Use a 3 px gold line above the selected bottom navigation item and a short 12° red cut at the leading edge of a feature heading. Use each once per screen. Keep the rest of the layout square and quiet. Skip decorative gauges, metallic textures, glowing buttons, pill-shaped menus and floating promotional banners.
+**Signature detail.** Use a 3 px gold line above the selected bottom navigation item and a short 12° red cut at the leading edge of a feature heading. Use each once per screen. Use the shared rounded control and panel shapes. Skip decorative gauges, metallic textures, glowing buttons, pill-shaped menus and floating promotional banners.
 
 **Logo.** Use [the original transparent lockup](../public/assets/landing/rfe-logo.png) at its natural 316∶101 ratio. Start at 132 px wide on phones and 156 px on tablets. Allow 12 px clear space. On a detail screen use Back and a readable screen title instead of squeezing the full logo beside controls. For an app icon, use the original red badge artwork if an approved standalone asset is available. Keep the full tagline out of a small icon.
 
@@ -43,8 +43,8 @@ Use `#DFD9D0` for decorative dividers only. Gold on paper measures 1.85∶1 and 
 
 | Role | Family | Weight | Size / line height |
 |---|---|---:|---:|
-| Offer or model title | Barlow Condensed | 800 | 36 / 38 |
-| Screen heading | Barlow Condensed | 700 | 28 / 32 |
+| Offer or model title | Public Sans | 700 | 36 / 38 |
+| Screen heading | Public Sans | 700 | 28 / 32 |
 | Section heading | Public Sans | 700 | 20 / 26 |
 | Body, form entry | Public Sans | 400 | 16 / 24 |
 | Button, selected row | Public Sans | 700 | 16 / 20 |
@@ -56,7 +56,7 @@ Values are CSS-pixel equivalents at default text size. Use relative units on web
 
 ## 3. Layout and navigation
 
-Use a 4 px base scale with steps of 4, 8, 12, 16, 24, 32 and 48. Use 2 px corners on controls, up to 4 px on panels and 1 px rules. Separate rows with lines and spacing. Reserve a bounded panel for a selection, a summary or a distinct offer.
+Use a 4 px base scale with steps of 4, 8, 12, 16, 24, 32 and 48. Use 10 px corners on controls, 16 px on panels and 1 px rules. Separate rows with lines and spacing. Reserve a bounded panel for a selection, a summary or a distinct offer.
 
 | Available width | Layout |
 |---|---|
@@ -71,7 +71,7 @@ Use a 4 px base scale with steps of 4, 8, 12, 16, 24, 32 and 48. Use 2 px corner
 |---|---|---|
 | Home | One relevant next step, followed by direct links to frequent tasks | Continue the current task, if recoverable |
 | Equipment | Search, category filters and product rows | View equipment |
-| Partnership | Upfront entry, term, inclusions and what the partner supplies | Request a partnership call |
+| Partnership | Upfront entry, term, inclusions and what the partner supplies | Apply for the partnership |
 | Service | Calibration, repair, rebuild and maintenance choices | Request service |
 
 - Use a 60 px top bar and 64 px bottom bar plus the device safe areas. Allow both to grow for text scaling. Use 22–24 px Lucide-style outline icons with visible tab labels.
@@ -106,7 +106,7 @@ The sketch gives reading order. Text wraps and panels grow with the content.
 │ What you supply                    + │
 │ Compare package options            › │
 ├──────────────────────────────────────┤
-│     [ Request a partnership call ]   │
+│     [ Apply for the partnership ]   │
 └──────────────────────────────────────┘
 ```
 
@@ -124,10 +124,12 @@ Use a 16∶7 photo crop on a typical phone, shortening or removing it on short d
 
 ### Application flow
 
+The business financing partnership is for individuals or groups within 80 miles of Fort Wayne, Indiana who are willing to learn the spray foam business. Collect applicant type, operating location and eligibility confirmation. RFE confirms eligibility during review.
+
 1. **Choose an option.** Show three radio rows with full labels and visible selection marks. Preserve any selection made before entering the form.
 2. **Tell us about your setup.** Collect name, email, phone, city and state, capital readiness, and optional trade experience. Use the existing readiness choices. Offer a visible “Still putting capital together” choice. Avoid asking for financial documents or bank details in this flow.
-3. **Review and send.** Group contact and package details under separate Edit links. Show the chosen package in plain English. Use “Send call request” only when delivery is connected. Otherwise use “Create draft” and explain how to contact the shop.
-4. **Show the outcome.** Display the reference, selected package and next action. “Request received” means the shop confirmed receipt. It makes no statement about approval. Leave an easy way to call **260-414-9691**.
+3. **Review and submit.** Group contact and package details under separate Edit links. Show the chosen package in plain English. Use “Submit application” only when delivery is connected. Otherwise use “Create draft” and explain how to contact the shop.
+4. **Show the outcome.** Display the reference, selected package and next action. “Application received” means the shop confirmed receipt. It makes no statement about approval. Leave an easy way to call **260-414-9691**.
 
 Keep the current website’s [application fields](../src/components/LaunchPartnerPage.tsx) and [request mapping](../src/utils/appsScriptClient.ts) compatible. Preserve the selected option, readiness and source through review, submission and retry. Track app origin separately if the backend supports it. Never assign the website’s source label to an app submission by default.
 
