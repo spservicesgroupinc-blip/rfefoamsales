@@ -105,14 +105,16 @@ export function OurStorySection() {
         <div className="story-layout">
           <div className="story-copy">
             <p className="section-kicker">Our story</p>
-            <h2 id="story-title" className="section-title">Nearly 20 years in spray foam.</h2>
+            <h2 id="story-title" className="section-title">Built by contractors, for independent owners.</h2>
             <p className="section-intro">
-              I’ve run and worked on most major brands of spray foam equipment. When a rig went down,
-              I wanted to talk to someone who knew the machine and could help me find the right part.
+              I’ve spent nearly 20 years in spray foam, running my own insulation company and working on
+              most major brands of equipment. When a rig went down, I had a crew on the clock and a
+              customer waiting. I needed someone who knew the machine and could help me find the right part.
             </p>
             <p className="section-intro">
-              That’s why we built RFE. Our family-owned shop helps you choose a setup, gives you a written
-              quote and handles parts and repairs directly.
+              That’s the kind of shop we built at RFE. Our team of veteran spray foam business owners
+              will talk through the jobs you take on, explain what equipment you need and put the price
+              in writing. When you need parts or repairs, you call the same family-owned shop.
             </p>
             <p className="story-signature">— Ryan Russell <span>(Owner)</span></p>
           </div>

@@ -53,9 +53,13 @@ Never invent prices, specs, warranties, APRs, SLAs or testimonials. Use [REQUEST
 | **Equipment action** | Get a written quote |
 | **Partnership action** | Apply for the partnership |
 | **Service action** | Request service or Call the shop |
-| **Positioning** | Family-owned spray foam equipment shop. Direct help choosing a rig, getting parts and planning repairs. |
+| **Positioning** | A family-owned shop where veteran spray foam business owners help independent contractors choose equipment, learn to bid jobs and build businesses under their own names. |
 
 **Founder Story (LIVE):** Nearly 20 years in the spray foam business, personally running and wrench-testing all major equipment brands — founded RFE as a direct family-owned shop so independent business owners get straightforward pricing, honest setup guidance, and direct parts & repair support without corporate markups. Signed on-page: **— Ryan Russell (Owner)**.
+
+**Partnership voice (owner-approved December 13, 2026).** Lead with “Learn from our team of veteran spray foam business owners.” Describe the partnership as the opportunity the team wishes it had when starting out. Show what the team teaches with concrete examples such as estimating foam, accounting for crew time and reviewing a bid. RFE is looking for one local partner, an individual or a group. Keep Ryan’s personal experience attributed to him.
+
+**Why RFE exists.** “The industry got expensive. We decided to do something about it.” Explain the team’s concern about equipment prices over the past five years and its view that large corporations have too much influence over startup costs. Keep this in the team’s voice. Avoid unsourced market statistics, accusations about specific competitors and promises of savings or earnings.
 
 ### Visual identity
 

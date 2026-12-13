@@ -11,7 +11,7 @@ const SITE_URL = (import.meta as ImportMeta & { env?: Record<string, string | un
 
 const SEO_TITLE = 'Spray Foam Business Launch Partnership | RFE Foam Equipment';
 const SEO_DESCRIPTION =
-  'Start a spray foam business under your own name. Explore the RFE turnkey rig, shop training and sales coaching. Core is $24,950 upfront with a remaining balance over 12–48 months.';
+  'Learn from veteran spray foam business owners. Apply for a turnkey rig, hands-on training and bidding support within 80 miles of Fort Wayne, Indiana.';
 
 function Overview() {
   return (
@@ -32,7 +32,7 @@ function Overview() {
           <div className="lp-intro">
             <p className="lp-kicker">Turnkey rig partnership</p>
             <h1 id="lp-hero-title">Build your own spray foam business.</h1>
-            <p className="lp-lead">Get a turnkey rig and hands-on training. Learn to bid your first jobs with help from a former spray foam business owner.</p>
+            <p className="lp-lead">Learn from our team of veteran spray foam business owners. Get a turnkey rig, train in our shop and work through your first bids with us.</p>
             <p className="lp-eligibility">Open to individuals and groups {PARTNERSHIP_AREA} who are ready to learn.</p>
             <div className="lp-actions">
               <a className="button button--primary" href="#partner-application">Apply for the partnership <ArrowUpRight size={19} /></a>
@@ -61,6 +61,22 @@ function PartnershipTerms() {
         <dd><strong>Your own brand</strong> Run under your own LLC, keep your customers and pay no permanent royalties.</dd>
       </div>
     </dl>
+  );
+}
+
+function WhyRFE() {
+  return (
+    <section className="page-shell lp-mission lp-block" aria-labelledby="lp-mission-title">
+      <div>
+        <p className="lp-kicker">Why we started RFE</p>
+        <h2 id="lp-mission-title">The industry got expensive. We decided to do something about it.</h2>
+      </div>
+      <div className="lp-mission-copy">
+        <p>Over the past five years, we’ve watched spray foam equipment prices get out of hand. We believe big corporations have had too much say in what it costs to get started.</p>
+        <p>We’ve been on the buying side of that equipment quote. Every dollar tied up in a rig is a dollar you can’t put toward foam, insurance or payroll.</p>
+        <p>That’s why we built the partnership we wish we’d had. We’re looking for one local partner, whether you’re starting solo or as a group. We’ll help you set up your rig, price your first jobs and build a business under your own name.</p>
+      </div>
+    </section>
   );
 }
 
@@ -140,7 +156,7 @@ function PartnershipSteps() {
         </figure>
         <div>
           <p className="lp-kicker">From the owner</p>
-          <p>I’ve spent nearly 20 years in spray foam, including running my own insulation company. I’m looking for one operator to work with. My goal is to help you walk a job, price it and run it on your own.</p>
+          <p>When I ran my insulation company, every bid came down to three questions. How much foam will it take? How long will my crew be there? What do I need to charge to make money on the job? Bring us your first estimate and we’ll walk through it together.</p>
           <p className="lp-signoff">Ryan Russell <span>Owner, RFE Foam Equipment</span></p>
         </div>
       </aside>
@@ -239,9 +255,10 @@ export function LaunchPartnerPage() {
     <div className="launch-partner">
       <Overview />
       <PartnershipTerms />
-      <ShorePowerOffer />
+      <WhyRFE />
       <PartnershipSteps />
       <PackageGuide choose={setChoice} />
+      <ShorePowerOffer />
       <section className="page-shell lp-faq lp-block" id="partner-faq" aria-labelledby="lp-faq-title">
         <div>
           <p className="lp-kicker">FAQ</p>

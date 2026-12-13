@@ -183,11 +183,14 @@
 }
 
 /* Jobsite and founder note */
-.lp-steps, .lp-call, .lp-faq, .lp-build {
+.lp-mission, .lp-steps, .lp-call, .lp-faq, .lp-build {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(2.5rem, 7vw, 8rem);
 }
+.lp-mission { border-bottom: 1px solid #c7bfb4; }
+.lp-mission-copy { font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+.lp-mission-copy p + p { margin-top: 1rem; }
 .lp-steps .lp-list { margin-top: 2.5rem; }
 .lp-list details { border-top: 1px solid #c7bfb4; }
 .lp-list details:last-child { border-bottom: 1px solid #c7bfb4; }
@@ -340,7 +343,8 @@
   .lp-hero h1 { font-size: clamp(2.25rem, 7.8vw, 3.75rem); }
   .lp-facts dd { font-size: .9rem; }
   .lp-facts strong { font-size: clamp(1.35rem, 3.7vw, 1.9rem); }
-  .lp-steps, .lp-faq, .lp-call, .lp-build { grid-template-columns: minmax(0,1fr); gap: 2.25rem; }
+  .lp-mission, .lp-steps, .lp-faq, .lp-call, .lp-build { grid-template-columns: minmax(0,1fr); gap: 2.25rem; }
+  .lp-mission { gap: 1.25rem; }
   .lp-build img { max-height: 24rem; }
   .lp-build-head { margin-bottom: 2rem; }
   .lp-call { max-width: 42rem; }
