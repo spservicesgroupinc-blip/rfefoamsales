@@ -289,6 +289,12 @@ img {
   color: #fff;
 }
 
+@media (max-width: 24rem) {
+  .lp-announcement { gap: .35rem; padding-inline: .5rem; }
+  .lp-announcement-label { letter-spacing: 0; white-space: normal; text-align: center; }
+  .lp-announcement-arrow { display: none; }
+}
+
 .lp-announcement:focus-visible {
   outline: 2px solid #D4AF37;
   outline-offset: 2px;

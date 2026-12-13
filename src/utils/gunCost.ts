@@ -1,20 +1,27 @@
 import { RFE_SPRAY_GUN_PRICE } from '../data/equipment';
-import { CARTRIDGE_GUNS, type CartridgeGun } from '../data/gunCost';
 
-const wholeDollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-const dollarsAndCents = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+export const formatCents = (cents: number) => dollars.format(cents / 100);
 
-export const formatDollars = (amount: number) => wholeDollars.format(amount);
-export const formatCents = (amount: number) => dollarsAndCents.format(amount);
-
-export function bulkCartridgePrice(gun: CartridgeGun) {
-  const pack = CARTRIDGE_GUNS[gun].packs[2];
-  return pack.price / pack.quantity;
+export interface GunBudget {
+  mode: 'keep' | 'new';
+  otherPrice: string;
+  otherParts: string;
+  rfeParts: string;
+  otherTime: string;
+  rfeTime: string;
 }
 
-export function calculateGunCosts(gun: CartridgeGun, replacements: number, rigs: number, annualWearParts: number) {
-  const gracoAnnual = replacements * bulkCartridgePrice(gun);
-  const graco = { yearOne: rigs * (CARTRIDGE_GUNS[gun].price + gracoAnnual), threeYears: rigs * (CARTRIDGE_GUNS[gun].price + 3 * gracoAnnual) };
-  const rfe = { yearOne: rigs * (RFE_SPRAY_GUN_PRICE + annualWearParts), threeYears: rigs * (RFE_SPRAY_GUN_PRICE + 3 * annualWearParts) };
-  return { graco, rfe, savings: graco.threeYears - rfe.threeYears };
+// Use integer cents so equivalent budgets always give an exact tie.
+function cents(value: string) {
+  if (!/^\d+(\.\d{1,2})?$/.test(value)) return NaN;
+  return Math.round(Number(value) * 100);
+}
+
+export function calculateGunCosts(input: GunBudget) {
+  const purchase = input.mode === 'keep' ? 0 : cents(input.otherPrice);
+  const other = purchase + 3 * (cents(input.otherParts) + cents(input.otherTime || '0'));
+  const rfe = RFE_SPRAY_GUN_PRICE * 100 + 3 * (cents(input.rfeParts) + cents(input.rfeTime || '0'));
+  if (!Number.isSafeInteger(other) || !Number.isSafeInteger(rfe)) return null;
+  return { other, rfe, difference: other - rfe };
 }

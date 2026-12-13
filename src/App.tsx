@@ -198,7 +198,7 @@ export default function App() {
             <ServiceRequestSection selection={serviceSelection} />
             <OurStorySection />
             <DurabilitySection />
-            <InsightsTeaser homepage />
+            <InsightsTeaser />
             <QuoteRequestSection selection={quoteSelection} />
             <MobileStickyCta />
           </>

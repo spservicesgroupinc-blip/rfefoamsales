@@ -1,26 +1,19 @@
-import { useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { useInView } from 'motion/react';
-import { CARTRIDGE_ARTICLE_PATH, CARTRIDGE_ARTICLE_TITLE, DEFAULT_CARTRIDGES, DEFAULT_WEAR_PARTS } from '../data/gunCost';
+import { CARTRIDGE_ARTICLE_PATH, CARTRIDGE_ARTICLE_TITLE } from '../data/gunCost';
+import { formatPrice } from '../data/comparisons';
 import { RFE_SPRAY_GUN_PRICE } from '../data/equipment';
-import { calculateGunCosts, formatDollars } from '../utils/gunCost';
 import './Insights.css';
 
-const defaultCosts = calculateGunCosts('pc', DEFAULT_CARTRIDGES, 1, DEFAULT_WEAR_PARTS);
-const rfePrice = formatDollars(RFE_SPRAY_GUN_PRICE);
-
-export function InsightsTeaser({ homepage = false }: { homepage?: boolean }) {
-  const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.15 });
+export function InsightsTeaser() {
   return (
-    <section ref={ref} className="insights-teaser" data-revealed={inView} aria-labelledby="insights-teaser-title">
-      <div className="page-shell insights-teaser-inner">
-        <p className="section-kicker">{homepage ? 'From RFE Insights' : 'Equipment costs'}</p>
+    <section className="insights-teaser" aria-labelledby="insights-teaser-title">
+      <div className="page-shell insights-contact">
         <div>
-          <h2 id="insights-teaser-title">{homepage ? `What it costs to run a ${rfePrice} spray gun` : CARTRIDGE_ARTICLE_TITLE}</h2>
-          <p>An RFE gun starts at {rfePrice} and comes to {formatDollars(defaultCosts.rfe.threeYears)} over three years in our model. Change the wear costs and replacement frequency to match your own rigs.</p>
+          <span className="insights-label">From RFE Insights</span>
+          <h2 id="insights-teaser-title">{CARTRIDGE_ARTICLE_TITLE}</h2>
+          <p>Compare cartridge prices with the {formatPrice(RFE_SPRAY_GUN_PRICE)} RFE air-purge gun. Use your own parts and labor costs to see where the numbers land.</p>
         </div>
-        <a className="insights-link" href={CARTRIDGE_ARTICLE_PATH}>Read the breakdown <ArrowRight size={18} aria-hidden="true" /></a>
+        <a className="insights-link" href={CARTRIDGE_ARTICLE_PATH}>Read the comparison <ArrowRight size={18} aria-hidden="true" /></a>
       </div>
     </section>
   );
