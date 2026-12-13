@@ -197,6 +197,15 @@
   grid-column: 1 / -1;
 }
 
+.starter-quote-details {
+  padding-block: 1rem;
+  border-block: 1px solid #c7bfb4;
+  color: var(--ink);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+.starter-quote-details p { margin: .45rem 0 0; color: var(--request-text-muted); }
+
 .request-field label {
   display: block;
   margin-bottom: 0.4rem;

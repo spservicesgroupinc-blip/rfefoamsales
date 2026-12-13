@@ -44,6 +44,7 @@ export function ByotQuote({ selection, onSelect }: Props) {
       fields.has('install') && 'Install: ' + value('install'),
       fields.has('prep') && 'Trailer prep / insulation requested',
       value('dimensions') && 'Vehicle details: ' + value('dimensions'),
+      value('customization') && 'Build requests: ' + value('customization'),
     ]
       .filter(Boolean)
       .join('\n');
@@ -161,6 +162,10 @@ export function ByotQuote({ selection, onSelect }: Props) {
               {configuration === 'byot' && <label>
                 Trailer size / axle rating (optional)
                 <input name="dimensions" maxLength={500} />
+              </label>}
+              {configuration !== 'hardware' && <label>
+                Power setup and custom requests (optional)
+                <input name="customization" maxLength={500} />
               </label>}
             </div>
             <div className="request-honeypot" aria-hidden="true">

@@ -7,7 +7,7 @@ export type Machine = typeof models[number];
 export const machineNames = { air: 'RFE Air', rh500: 'RFE RH500' };
 export const configurations = {
   byot: 'Bring your own truck or trailer',
-  turnkey: 'Turnkey with RFE trailer',
+  turnkey: 'Custom rig with RFE trailer',
   hardware: 'Hardware only',
 };
 export type Configuration = keyof typeof configurations;

@@ -5,14 +5,6 @@ import { byotStartingPrice, configurations, machineNames, models, modes, salesPh
 import { useSectionVisible } from './useSectionVisible';
 import './Byot.css';
 
-const sharedEquipment = [
-  'Generac GP18000EFI generator',
-  '30 CFM gas air compressor and air dryer',
-  'Dual 2:1 transfer pumps',
-  'RFE Air-Purge Gun',
-  '200 ft of RFE heated hose plus whip',
-];
-
 export default function ByotPage() {
   const [selection, setSelection] = useState<RigSelection>({ configuration: 'byot' });
   const { configuration } = selection;
@@ -65,9 +57,9 @@ export default function ByotPage() {
           ))}
         </div>
         <p className="byot-mode-note" aria-live="polite">
-          {configuration === 'hardware' ? 'Keep your generator and compressor. Installation is quoted separately.'
+          {configuration === 'hardware' ? 'Use your existing rig. Installation is quoted separately.'
             : configuration === 'byot' ? 'Use your vehicle. Choose shop installation or a shipped skid.'
-            : 'The trailer is included. Request a written quote for the complete rig.'}
+            : 'RFE supplies the trailer. We’ll quote your custom build based on the equipment and power setup you choose.'}
         </p>
         <div className="byot-rigs">
           {models.map(machine => (
@@ -76,15 +68,16 @@ export default function ByotPage() {
               <h3>{machineNames[machine]}</h3>
               <p>{machine === 'rh500' ? 'Hydraulic · up to 45 lb/min' : 'Air-driven · up to 25 lb/min'}</p>
               <details>
-                <summary>Included equipment</summary>
+                <summary>{configuration === 'hardware' ? 'Included equipment' : 'Plan your build'}</summary>
                 <ul>
                   <li>{machineNames[machine]} proportioner</li>
                   {configuration === 'hardware' ? (
                     <><li>RFE Air-Purge Gun</li><li>200 ft of RFE heated hose</li></>
                   ) : (
                     <>
-                      <li>{configuration === 'turnkey' ? 'RFE 7x16 trailer' : 'Shop installation or drop-in skid'}</li>
-                      {sharedEquipment.map(item => <li key={item}>{item}</li>)}
+                      <li>{configuration === 'turnkey' ? 'RFE trailer' : 'Shop installation or drop-in skid for your vehicle'}</li>
+                      <li>Discuss site power, air supply, transfer pumps, gun and hose length with the shop.</li>
+                      <li>Your written quote confirms the equipment list and price.</li>
                     </>
                   )}
                 </ul>
@@ -95,7 +88,9 @@ export default function ByotPage() {
             </article>
           ))}
         </div>
-        <p className="byot-fine">Request a written quote for your configuration. Starting price excludes tax, freight and optional trailer prep.</p>
+        <p className="byot-fine">{configuration === 'byot'
+          ? 'The bring-your-own starting price excludes tax, freight and optional trailer prep.'
+          : 'Request a written quote for this configuration. The bring-your-own starting price applies only when we equip your vehicle.'}</p>
       </section>
       {configuration === 'byot' && <section className="byot-install page-shell">
         <h2>Two ways to install.</h2>

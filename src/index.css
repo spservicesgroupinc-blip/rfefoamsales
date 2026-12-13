@@ -326,21 +326,6 @@ img {
   }
 }
 
-.header-nav-badge {
-  display: inline-block;
-  margin-left: 0.4rem;
-  padding: 0.05rem 0.45rem;
-  border: 1px solid #D4AF3780;
-  border-radius: var(--radius-control);
-  color: var(--brand-gold);
-  font-size: 0.68rem;
-  font-weight: 700;
-  font-family: var(--font-mono);
-  line-height: 1;
-
-  vertical-align: middle;
-}
-
 /* Desktop header container: own tighter gutter so nothing clips on laptop
    widths (1024-1366px); keeps the site-wide 82.5rem cap so the logo still
    aligns with page content on wide screens. */
@@ -586,13 +571,10 @@ img {
   }
 }
 
-/* Full wording stays in the mobile drawer and footer. The
-   desktop bar shows the compact "Turnkey" label + $24,950 badge, and the
-   quote CTA switches to its compact "Quote" label on laptop widths. */
+/* Compact navigation on laptops. */
 @media (width > 72rem) {
   .header-nav { gap: 0.5rem; }
-  .header-nav a { padding-inline: 0.3125rem; font-size: 0.75rem; } /* text-xs */
-  .header-nav-badge { margin-left: 0.3rem; padding: 0.05rem 0.3rem; font-size: 0.625rem; }
+  .header-nav a { padding-inline: 0.3125rem; font-size: 0.75rem; }
   .brand-logo { width: clamp(7.5rem, 9.5vw, 10rem); }
   .header-nav-label--full { display: none; }
   .header-nav-label--compact { display: inline; }
@@ -600,11 +582,9 @@ img {
   .header-quote-compact-label { display: inline; }
 }
 
-/* ≥1280px: room returns — restore the legible text-sm bar and full price badge */
 @media (min-width: 80rem) {
   .header-nav { gap: 0.875rem; }
-  .header-nav a { padding-inline: 0.625rem; font-size: 0.875rem; } /* text-sm */
-  .header-nav-badge { margin-left: 0.4rem; padding: 0.05rem 0.45rem; font-size: 0.68rem; }
+  .header-nav a { padding-inline: 0.625rem; font-size: 0.875rem; }
   .brand-logo { width: clamp(8.5rem, 10.5vw, 10rem); }
 }
 

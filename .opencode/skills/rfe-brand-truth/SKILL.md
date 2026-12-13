@@ -97,7 +97,7 @@ Use the [site design reference](../../../design) for the shared visual system an
 
 **RFE BYOT (Bring Your Own Truck/Trailer) Drop-In — Starting from $25,995:** Pre-plumbed, wet-tested drop-in skid (Air or RH500), installed in a spec-ready rig or shipped nationwide as a forkliftable skid. Min. vehicle spec: **10,000 lb GVWR (dual 5,200 lb axles), clean box, 3/4" subfloor**.
 
-**Homepage offer order (December 13, 2026).** Market the standalone shore power starter rig first to people starting a spray foam business. Keep “delivered” beside its price and direct buyers to a written quote. The rig price covers the equipment package. Keep training, financing and the local eligibility rules with the separate partnership.
+**Homepage and custom builds (owner clarification, December 13, 2026).** Lead with the standalone shore power starter rig and its delivered price. Explain that rigs are fully customizable. Quote changes separately from the advertised starter configuration. Keep generator references, component lists, dimensions and fixed build specifications out of homepage copy and metadata. Show starter equipment, power requirements to confirm and the generator exclusion in the starter quote flow. Keep training, financing and local eligibility with the separate partnership. Do not imply the partnership finances the advertised starter price.
 
 ### Turnkey Rig Partnership · homepage at `/#launch-partner`
 
@@ -109,7 +109,7 @@ Owner-confirmed December 9, 2026. This specific offer is separate from a general
 | Top-Tier | RH500 with custom brand, website and marketing support. Discuss pricing on the fit call. Do not attach the Core price. |
 | Undecided | Offer a discussion of both options without preselecting a priced package. |
 
-Core includes the wet-tested 7×16 V-nose dual-axle trailer rig, Air Machine, R2 gun, 200 ft heated hose, 18 kW EFI generator, multi-day shop training and 12–48 months of bidding, estimating and launch coaching. The partner operates under their own LLC and company name with zero permanent royalties. The partner supplies their tow vehicle, foam sets, PPE, insurance and local advertising budget.
+Core pairs a customizable turnkey rig with hands-on shop training and 12–48 months of bidding, estimating and launch coaching. Confirm the equipment, power setup and cost in the individual written agreement. Earlier fixed Core equipment lists are superseded. The partner operates under their own LLC and company name with zero permanent royalties. The partner supplies their tow vehicle, foam sets, PPE, insurance and local advertising budget.
 
 On December 13, 2026, the owner confirmed that this special business financing partnership is application-only. It is open to individuals and groups within 80 miles of Fort Wayne, Indiana, who are willing to learn the spray foam business. Ask for the operating location and eligibility confirmation. RFE reviews the application before agreeing on any terms. An application receipt records delivery only. The retired fixed payoff, derived monthly payment math and a fixed 12-month promise remain prohibited. Do not subtract an entry payment from a competitor’s full purchase price to claim savings.
 

@@ -16,9 +16,8 @@ export function LaunchPartnerCallout() {
         <a
           href="/#launch-partner"
           className="lp-callout-button button button--primary"
-          aria-label="See the Turnkey Rig Partnership"
         >
-          Turnkey Rig Partnership <ArrowUpRight size={16} aria-hidden="true" />
+          Explore the partnership <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
     </section>

@@ -1,7 +1,8 @@
 import { useLayoutEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ArrowUpRight, FileText } from 'lucide-react';
-import { QUOTE_EQUIPMENT_OPTIONS } from '../data/equipment';
+import { QUOTE_EQUIPMENT_OPTIONS, SHORE_POWER_STARTER_RIG } from '../data/equipment';
+import { formatPrice } from '../data/comparisons';
 import { MagneticButton } from '../motion/PointerEffects';
 import { buildQuoteRequestPayload, getAppsScriptUrl, submitInfoRequest } from '../utils/appsScriptClient';
 import { generateReferenceCode, hasValidationErrors, validateQuoteForm } from '../utils/rfeLogic';
@@ -29,6 +30,7 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
   const { form, reference, isPrepared, deliveryStatus, emailSent, deliveryError } = draft;
   const hasEndpoint = Boolean(getAppsScriptUrl());
   const comparisonOption = selection?.option;
+  const starter = form.equipment === SHORE_POWER_STARTER_RIG.name;
 
   useLayoutEffect(() => {
     if (!selection) return;
@@ -186,10 +188,17 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
                   </select>
                 )}
               </RequestField>
-              <RequestField id="quote-notes" label="Project details" optional wide>
+              {starter && (
+                <div className="request-field--wide starter-quote-details" aria-live="polite">
+                  <strong>Shore power starter rig · {formatPrice(SHORE_POWER_STARTER_RIG.deliveredPrice)} delivered</strong>
+                  <p>The trailer comes with a {new Intl.ListFormat('en-US').format(SHORE_POWER_STARTER_RIG.includes).toLowerCase()}. It runs on jobsite power. No generator is included.</p>
+                  <p>Tell us what you’d like to change. We’ll confirm site power requirements, delivery to your location and any price changes in writing.</p>
+                </div>
+              )}
+              <RequestField id="quote-notes" label={starter ? 'Delivery location and custom requests' : 'Project details'} optional wide>
                 {(attributes) => (
                   <textarea {...attributes} name="notes" rows={3} value={form.notes}
-                    placeholder="Hose length, voltage, or rig details"
+                    placeholder={starter ? 'City and state, available power and any changes you want' : 'Hose length, voltage, or rig details'}
                     onChange={(event) => updateField('notes', event.target.value)} />
                 )}
               </RequestField>

@@ -23,7 +23,7 @@ const navigation: NavItem[] = [
   { href: '#service', label: 'Service & repair' },
   { href: '#our-story', label: 'Our story' },
   { href: '#durability', label: 'Durability' },
-  { href: '/#launch-partner', label: 'Turnkey Partnership', shortLabel: 'Partnership', external: true },
+  { href: '/#launch-partner', label: 'Business financing partnership', shortLabel: 'Partnership', external: true },
 ];
 
 const partnerNavigation: NavItem[] = [
@@ -149,9 +149,6 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
                   </>
                 ) : (
                   label
-                )}
-                {href === '/#launch-partner' && (
-                  <span className="header-nav-badge" aria-hidden="true">$24,950 upfront</span>
                 )}
                 {current && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
               </a>

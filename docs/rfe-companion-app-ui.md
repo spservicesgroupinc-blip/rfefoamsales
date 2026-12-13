@@ -82,7 +82,9 @@ Use a 4 px base scale with steps of 4, 8, 12, 16, 24, 32 and 48. Use 10 px corne
 - On keyboard open, keep the focused field and its error visible. Let the form scroll. Put the submit action in the form if a fixed footer would obscure content.
 - Back restores the previous item, filters, focus and scroll position. A direct link from the site should open the intended screen without an onboarding detour.
 
-## 4. Flagship screen · Turnkey Rig Partnership
+## 4. Starter rig and partnership
+
+Lead with the standalone shore power starter rig at $19,985 delivered. Show its equipment and generator exclusion when the customer requests a quote. Let them describe customizations for a separate price. Keep the following application screen specific to the local business financing partnership.
 
 The first question is how much a partner needs upfront. The second is what remains to be discussed. Answer both before requesting contact details.
 
@@ -96,7 +98,7 @@ The sketch gives reading order. Text wraps and panels grow with the content.
 ├──────────────────────────────────────┤
 │       RFE wrapped trailer photo      │
 ├──────────────────────────────────────┤
-│ Turnkey Rig Partnership              │
+│ Core financing partnership           │
 │                                      │
 │ $24,950 upfront                      │
 │ Flexible 12–48 month partnership term │
@@ -116,7 +118,7 @@ Use a 16∶7 photo crop on a typical phone, shortening or removing it on short d
 
 | Option | What to show |
 |---|---|
-| Core partnership | $24,950 upfront and a flexible 12–48 month partnership term. Includes the 7×16 trailer rig, Air Machine, R2 gun, 200 ft of heated hose, hands-on training and coaching. |
+| Core partnership | $24,950 upfront and a flexible 12–48 month partnership term. Includes a customizable rig, hands-on training and coaching. Confirm the build and total in writing. |
 | Top-Tier RH500 | Show the hydraulic option and branding support. Use “Discuss pricing with the shop.” Keep the Core amount off this selection and its receipt. |
 | Help me choose | Show “Discuss both options on a call.” Leave amounts blank. |
 
@@ -133,7 +135,7 @@ The business financing partnership is for individuals or groups within 80 miles 
 3. **Review and submit.** Group contact and package details under separate Edit links. Show the chosen package in plain English. Use “Submit application” only when delivery is connected. Otherwise use “Create draft” and explain how to contact the shop.
 4. **Show the outcome.** Display the reference, selected package and next action. “Application received” means the shop confirmed receipt. It makes no statement about approval. Leave an easy way to call **260-414-9691**.
 
-Keep the current website’s [application fields](../src/components/LaunchPartnerPage.tsx) and [request mapping](../src/utils/appsScriptClient.ts) compatible. Preserve the selected option, readiness and source through review, submission and retry. Track app origin separately if the backend supports it. Never assign the website’s source label to an app submission by default.
+Keep the current website’s [application fields](../src/components/PartnerApplicationForm.tsx) and [request mapping](../src/utils/appsScriptClient.ts) compatible. Preserve the selected option, readiness and source through review, submission and retry. Track app origin separately if the backend supports it. Never assign the website’s source label to an app submission by default.
 
 ## 5. Reusable controls and screens
 
