@@ -17,12 +17,12 @@ export function Footer({ awayFromHome = false, byot = false }: { awayFromHome?: 
             <a href={`${home}#equipment`}>Equipment</a>
             <a href={`${home}#compare`}>Compare</a>
             <a href="/byot">Rig packages</a>
-            <a href="/#shore-power-rig">Shore power starter rig</a>
-            <a href="/#launch-partner">Business financing partnership</a>
+            <a href="/#shore-power-rig">Starter rig</a>
+            <a href="/launch-partner">Apply</a>
             <a href={INSIGHTS_PATH}>Insights</a>
             <a href={`${home}#our-story`}>Our story</a>
             <a href={`${home}#service`}>Service &amp; repair</a>
-            <a href={byot ? '#byot-quote' : home + '#quote-form'}>Request a quote</a>
+            <a href={byot ? '#byot-quote' : home + '#quote-form'}>{byot ? 'Rig quote' : 'Equipment quote'}</a>
           </nav>
           <a href="#top" className="footer-top">
             Back to top

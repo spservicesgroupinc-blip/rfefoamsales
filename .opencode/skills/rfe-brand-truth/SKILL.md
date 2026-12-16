@@ -5,7 +5,7 @@ description: Authoritative single source of truth for RFE Foam Equipment — str
 
 # RFE Brand Truth
 
-**Brand and publication rules updated December 13, 2026.** Applies to the website, companion app and customer communications.
+**Brand and publication rules updated December 16, 2026.** Applies to the website, companion app and customer communications.
 
 **Purpose:** One authoritative ledger for every RFE public claim, internal quote calculation, and compliance guardrail. If any asset contradicts this file, the asset is wrong until this file is updated with evidence.
 
@@ -39,7 +39,7 @@ Never invent prices, specs, warranties, APRs, SLAs or testimonials. Use [REQUEST
 
 **Resolve conflicts.** Apply the latest explicit owner decision to the specific offer it covers. Use the latest verified source for remaining facts. Surface contradictions and hold the affected public figure until resolved. A value in code, a mockup or historical internal math does not establish approval.
 
-**Machine price review · December 12, 2026.** The owner requested continued review. The December 9 offer sheet and earlier catalog disagreed on the RH500 and Air Machine. The current local catalog requests written quotes for both. Keep their figures, related hardware bundle totals, discounts and derived savings out of public material until reconfirmed. This hold does not change the separate Core partnership entry, approved BYOT starting price or individually confirmed gun and hose prices.
+**Machine price review · December 12, 2026.** The owner requested continued review. The December 9 offer sheet and earlier catalog disagreed on the RH500 and Air Machine. The current local catalog requests written quotes for both. Keep their figures, related hardware bundle totals, discounts and derived savings out of public material until reconfirmed. This hold does not change the starter rig partnership entry, approved BYOT starting price or individually confirmed gun and hose prices.
 
 ---
 
@@ -57,13 +57,13 @@ Never invent prices, specs, warranties, APRs, SLAs or testimonials. Use [REQUEST
 
 **Founder Story (LIVE):** Nearly 20 years in the spray foam business, personally running and wrench-testing all major equipment brands — founded RFE as a direct family-owned shop so independent business owners get straightforward pricing, honest setup guidance, and direct parts & repair support without corporate markups. Signed on-page: **— Ryan Russell (Owner)**.
 
-**Partnership voice (owner-approved December 13, 2026).** Lead with “Learn from our team of veteran spray foam business owners.” Describe the partnership as the opportunity the team wishes it had when starting out. Show what the team teaches with concrete examples such as estimating foam, accounting for crew time and reviewing a bid. RFE is looking for one local partner, an individual or a group. Keep Ryan’s personal experience attributed to him.
+**Partnership voice (owner-approved December 16, 2026).** “Your first customer might be you.” Speak to farmers and property owners, existing contractors and aspiring business owners. Lead with a building or job they already have or expect to take on. RFE trains every starter rig partner. Explain what operators learn and how the team works through equipment problems. Keep Ryan’s personal experience attributed to him.
 
 **Brand direction (owner-approved December 13, 2026).** “We believe owning a spray foam business should be within reach again.” RFE works toward that goal one independent contractor at a time. Preserve the logo tagline. Use the mission in the homepage story and show how it works throughout the site, app and customer communications.
 
 **Why RFE exists.** Explain the team’s concern about equipment prices over the past five years and its view that large corporations have too much influence over startup costs. Keep this in the team’s voice. Avoid unsourced market statistics, accusations about specific competitors and promises of savings or earnings.
 
-**Writing for owners.** Connect each decision to the work a contractor does. Show which jobs fit shore power, where existing equipment can be reused, how to compare running costs and how to get parts from the shop. Describe mentoring through actual tasks like estimating materials and pricing a bid. Keep mentoring with the local partnership. Keep forms and receipts factual.
+**Writing for owners.** Connect each decision to the work a contractor does. Show which jobs fit shore power, where existing equipment can be reused, how to compare running costs and how to get parts from the shop. Describe mentoring through actual tasks like estimating materials and pricing a bid. Keep mentoring with the starter rig partnership. Keep forms and receipts factual.
 
 ### Visual identity
 
@@ -91,27 +91,21 @@ Use the [site design reference](../../../design) for the shared visual system an
 
 **Hardware-only upgrades · written quote.** Air Machine or RH500, RFE gun and 200 ft of heated hose. Quote installation separately. Keep the Starter Hydraulic Bundle and other machine-dependent totals under review.
 
-**Turnkey Shore Power Starter Rig · $19,985 delivered (LIVE as of December 13, 2026).** Standalone turnkey rig purchase with machine, hose, transfer pumps, air dryer and air compressor. The rig uses shore power and excludes a generator. Get a written quote to confirm equipment details, site power requirements and delivery for the buyer’s location. Machine model, hose length, electrical requirements, delivery area, timing and tax treatment are unconfirmed. The price is specific to this package.
+**Shore power starter rig partnership (owner decision, December 16, 2026).** **$19,985 upfront** covers base shore power equipment and rig assembly only. Partnership costs are additional and reviewed with the applicant before commitment. Keep both qualifications next to the price. This supersedes the standalone delivered starter offer and the former tiered partnership. Do not present this figure as a delivered price, total price or ordinary purchase.
+
+Base equipment includes a machine, hose, transfer pumps, air dryer and air compressor. Jobsite power is required. No generator is included. Show components and the exclusion in the application. Confirm the machine model, hose length, electrical requirements, custom changes, delivery and taxes in writing.
 
 **Other standard turnkey sales · written quote.** Trailer-included purchases have their own quote path. Do not transfer the partnership entry amount to an ordinary sale. Never require the buyer to supply a vehicle for a trailer-included build.
 
 **RFE BYOT (Bring Your Own Truck/Trailer) Drop-In — Starting from $25,995:** Pre-plumbed, wet-tested drop-in skid (Air or RH500), installed in a spec-ready rig or shipped nationwide as a forkliftable skid. Min. vehicle spec: **10,000 lb GVWR (dual 5,200 lb axles), clean box, 3/4" subfloor**.
 
-**Homepage and custom builds (owner clarification, December 13, 2026).** Lead with the standalone shore power starter rig and its delivered price. Explain that rigs are fully customizable. Quote changes separately from the advertised starter configuration. Keep generator references, component lists, dimensions and fixed build specifications out of homepage copy and metadata. Show starter equipment, power requirements to confirm and the generator exclusion in the starter quote flow. Keep training, financing and local eligibility with the separate partnership. Do not imply the partnership finances the advertised starter price.
+### Starter rig application at `/launch-partner`
 
-### Turnkey Rig Partnership · homepage at `/#launch-partner`
+**Owner decision, December 16, 2026.** “Tell us about your projects” leads to an application and interview. Individuals and groups may apply from any location. RFE reviews projects and location case by case before agreeing on terms. A receipt confirms delivery only. No geographic cutoff, blanket availability or approval promises.
 
-Owner-confirmed December 9, 2026. This specific offer is separate from a general financing program.
+Ask for property, existing business or new business use, actual or anticipated projects, location, contact details and willingness to train. Invite details about estimates, sold work, power, experience and goals. Every starter rig partner receives hands-on training in operation, maintenance and troubleshooting. Discuss material estimating, crew time, bidding and business setup as appropriate.
 
-| Choice | Public presentation |
-|---|---|
-| Core | **$24,950 upfront** and a **flexible 12–48 month partnership term**. Keep “upfront” beside the amount. Explain that remaining terms are reviewed with the shop. |
-| Top-Tier | RH500 with custom brand, website and marketing support. Discuss pricing on the fit call. Do not attach the Core price. |
-| Undecided | Offer a discussion of both options without preselecting a priced package. |
-
-Core pairs a customizable turnkey rig with hands-on shop training and 12–48 months of bidding, estimating and launch coaching. Confirm the equipment, power setup and cost in the individual written agreement. Earlier fixed Core equipment lists are superseded. The partner operates under their own LLC and company name with zero permanent royalties. The partner supplies their tow vehicle, foam sets, PPE, insurance and local advertising budget.
-
-On December 13, 2026, the owner confirmed that this special business financing partnership is application-only. It is open to individuals and groups within 80 miles of Fort Wayne, Indiana, who are willing to learn the spray foam business. Ask for the operating location and eligibility confirmation. RFE reviews the application before agreeing on any terms. An application receipt records delivery only. The retired fixed payoff, derived monthly payment math and a fixed 12-month promise remain prohibited. Do not subtract an entry payment from a competitor’s full purchase price to claim savings.
+Keep all former package tiers, payment amounts beyond the approved entry, schedules, duration, revenue sharing, training fees and on-site training commitments unpublished. Do not guarantee savings, jobs or business success. Keep general financing claims out of public copy. Continue separate written quotes for other turnkey rigs, BYOT and hardware.
 
 ### Service and repair
 

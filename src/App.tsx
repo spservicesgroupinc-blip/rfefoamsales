@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { EquipmentItem } from './data/equipment';
-import { EQUIPMENT_CATALOG, SHORE_POWER_STARTER_RIG } from './data/equipment';
+import { EQUIPMENT_CATALOG } from './data/equipment';
 import { getComparison } from './data/comparisons';
 import { CARTRIDGE_ARTICLE_PATH, INSIGHTS_PATH } from './data/gunCost';
 import { ByotIntro } from './components/ByotIntro';
@@ -20,7 +20,7 @@ import type { LightboxImage } from './components/ImageLightbox';
 import { MobileStickyCta } from './components/MobileStickyCta';
 import { Footer } from './components/Footer';
 import { InsightsTeaser } from './components/InsightsTeaser';
-import { LaunchPartnerPage } from './components/LaunchPartnerPage';
+import { LaunchPartnerPage, StarterRigPage } from './components/LaunchPartnerPage';
 import { LaunchPartnerCallout } from './components/LaunchPartnerCallout';
 
 const ByotPage = lazy(() => import('./components/Byot'));
@@ -34,7 +34,6 @@ function comparisonFromLocation(): string | null {
 export default function App() {
   const [quoteSelection, setQuoteSelection] = useState<{ option: string } | null>(() => {
     const equipmentId = new URLSearchParams(window.location.search).get('equipment');
-    if (equipmentId === SHORE_POWER_STARTER_RIG.id) return { option: SHORE_POWER_STARTER_RIG.name };
     const item = EQUIPMENT_CATALOG.find(({ id }) => id === equipmentId);
     return item ? { option: item.quoteOption } : null;
   });
@@ -168,12 +167,13 @@ export default function App() {
   const isByot = path === '/byot';
   const isArticle = path === CARTRIDGE_ARTICLE_PATH;
   const inInsights = isArticle || path === INSIGHTS_PATH;
-  const isLaunchPartner = path === '' || path === '/launch-partner';
+  const isStarter = path === '';
+  const isLaunchPartner = path === '/launch-partner';
 
   return (
     <div id="top" className={isByot ? 'byot-route' : undefined}>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header page={isByot ? 'byot' : inInsights ? 'insights' : isLaunchPartner ? 'launch-partner' : 'home'} />
+      <Header page={isByot ? 'byot' : inInsights ? 'insights' : isStarter ? 'starter' : isLaunchPartner ? 'launch-partner' : 'home'} />
       <main id="main-content" tabIndex={-1}>
         {isByot ? (
           <Suspense fallback={<p className="page-shell section-space" role="status">Loading RFE BYOT packages…</p>}><ByotPage /></Suspense>
@@ -181,6 +181,8 @@ export default function App() {
           <Suspense fallback={<div className="insights"><p className="page-shell section-space" role="status">Loading insights…</p></div>}>
             <InsightsPage article={isArticle} />
           </Suspense>
+        ) : isStarter ? (
+          <StarterRigPage />
         ) : isLaunchPartner ? (
           <LaunchPartnerPage />
         ) : (
@@ -204,7 +206,7 @@ export default function App() {
           </>
         )}
       </main>
-      <Footer byot={isByot} awayFromHome={inInsights || isByot || isLaunchPartner} />
+      <Footer byot={isByot} awayFromHome={inInsights || isByot || isLaunchPartner || isStarter} />
       {inspectedItem && (
         <EquipmentSpecModal
           item={inspectedItem}

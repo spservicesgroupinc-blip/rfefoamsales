@@ -49,23 +49,22 @@ export const DIRECT_RETAIL = {
 
 const starterHoseCount = 2;
 export const STARTER_HYDRAULIC_BUNDLE = {
-  name: 'Starter Hydraulic Bundle',
+  name: 'RH500 equipment bundle (hardware only)',
   hoseLength: starterHoseCount * 100,
 };
 
 export const SHORE_POWER_STARTER_RIG = {
   id: 'shore-power-starter-rig',
   name: 'Turnkey Shore Power Starter Rig',
-  deliveredPrice: 19985,
+  upfrontPrice: 19985,
   includes: ['Spray foam machine', 'Hose', 'Transfer pumps', 'Air dryer', 'Air compressor'],
 };
 
 export const QUOTE_EQUIPMENT_OPTIONS = [
-  SHORE_POWER_STARTER_RIG.name,
   'RH500 Hydraulic Proportioner',
   'RFE Air-Purge Spray Gun',
   'RFE 2:1 Pneumatic Transfer Pump',
-  'Complete Commercial Spray Rig Package',
+  'Custom rig with RFE trailer',
   'Heated Hose & OEM Replacement Parts',
   'RFE Air Machine',
   'RFE 100 ft Heated Hose',

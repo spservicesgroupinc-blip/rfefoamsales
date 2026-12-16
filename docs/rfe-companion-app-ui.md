@@ -8,7 +8,7 @@ The app should feel like the same shop a contractor just visited online. Use the
 
 This is a mobile-first design proposal for a customer-facing app. The visual rules apply across the app. The navigation and screens below illustrate a contractor buying equipment or exploring the partnership. They do not imply that accounts, financing approvals, payment collection or service tracking exist.
 
-**Brand voice.** RFE believes owning a spray foam business should be within reach again. Speak directly to independent contractors. Help them use equipment they own, understand the costs of a job and reach the shop. Keep the starter rig quote separate from the local partnership application. Use plain action labels and factual status messages.
+**Brand voice.** RFE believes owning a spray foam business should be within reach again. Speak directly to independent contractors. Help them use equipment they own, understand the costs of a job and reach the shop. Direct starter rig applicants to the project interview. Use plain action labels and factual status messages.
 
 ## 1. Refresh the identity
 
@@ -62,7 +62,7 @@ Use a 4 px base scale with steps of 4, 8, 12, 16, 24, 32 and 48. Use 10 px corne
 
 | Available width | Layout |
 |---|---|
-| 320–374 px | 16 px gutters, one column, stacked price and term, full-width primary action |
+| 320–374 px | 16 px gutters, one column, stacked price and explanation, full-width primary action |
 | 375–599 px | 20 px gutters, one column, two adjacent facts only when both labels fit |
 | 600–899 px | 24 px gutters, centered forms up to 560 px, optional two-column product list |
 | 900 px and above | 32 px gutters, up to 1200 px of content, list and detail side by side when useful |
@@ -73,7 +73,7 @@ Use a 4 px base scale with steps of 4, 8, 12, 16, 24, 32 and 48. Use 10 px corne
 |---|---|---|
 | Home | One relevant next step, followed by direct links to frequent tasks | Continue the current task, if recoverable |
 | Equipment | Search, category filters and product rows | View equipment |
-| Partnership | Upfront entry, term, inclusions and what the partner supplies | Apply for the partnership |
+| Partnership | Upfront amount, scope, additional costs and training | Apply for the partnership |
 | Service | Calibration, repair, rebuild and maintenance choices | Request service |
 
 - Use a 60 px top bar and 64 px bottom bar plus the device safe areas. Allow both to grow for text scaling. Use 22–24 px Lucide-style outline icons with visible tab labels.
@@ -84,58 +84,16 @@ Use a 4 px base scale with steps of 4, 8, 12, 16, 24, 32 and 48. Use 10 px corne
 
 ## 4. Starter rig and partnership
 
-Lead with the standalone shore power starter rig at $19,985 delivered. Show its equipment and generator exclusion when the customer requests a quote. Let them describe customizations for a separate price. Keep the following application screen specific to the local business financing partnership.
-
-The first question is how much a partner needs upfront. The second is what remains to be discussed. Answer both before requesting contact details.
-
-**Phone layout at 390 px**
-
-The sketch gives reading order. Text wraps and panels grow with the content.
-
-```text
-┌──────────────────────────────────────┐
-│ ‹ Back                 Call the shop │
-├──────────────────────────────────────┤
-│       RFE wrapped trailer photo      │
-├──────────────────────────────────────┤
-│ Core financing partnership           │
-│                                      │
-│ $24,950 upfront                      │
-│ Flexible 12–48 month partnership term │
-│ The upfront amount is part of the    │
-│ purchase. Review the remaining terms │
-│ with the shop.                       │
-├──────────────────────────────────────┤
-│ What’s included                    + │
-│ What you supply                    + │
-│ Compare package options            › │
-├──────────────────────────────────────┤
-│     [ Apply for the partnership ]   │
-└──────────────────────────────────────┘
-```
-
-Use a 16∶7 photo crop on a typical phone, shortening or removing it on short displays. The amount and “upfront” must stay together. Keep the term and the explanation expanded. The button opens a request form. Submission happens only after review.
-
-| Option | What to show |
-|---|---|
-| Core partnership | $24,950 upfront and a flexible 12–48 month partnership term. Includes a customizable rig, hands-on training and coaching. Confirm the build and total in writing. |
-| Top-Tier RH500 | Show the hydraulic option and branding support. Use “Discuss pricing with the shop.” Keep the Core amount off this selection and its receipt. |
-| Help me choose | Show “Discuss both options on a call.” Leave amounts blank. |
-
-**What you supply.** Explain that the partner supplies a tow vehicle, initial foam sets, PPE, commercial insurance and local advertising spend. Keep this list beside the inclusions. Make it easy to review both at once.
-
-**Protect the distinction between offers.** Buying hardware, bringing a truck or trailer, purchasing a turnkey rig and applying for the partnership are separate requests. Label the offer type first. Avoid a common “starting at” price across these paths. Do not calculate a monthly payment, approval likelihood, fixed payoff or savings from an upfront amount.
+The starter rig is a partnership with hands-on training. Show the approved amount with “upfront” and both qualifications in view. It covers base shore power equipment and rig assembly only. Additional partnership costs are reviewed before commitment. Keep payment schedules and training fees unpublished. Use the [brand truth skill](../.opencode/skills/rfe-brand-truth/SKILL.md) for claim status.
 
 ### Application flow
 
-The business financing partnership is for individuals or groups within 80 miles of Fort Wayne, Indiana who are willing to learn the spray foam business. Collect applicant type, operating location and eligibility confirmation. RFE confirms eligibility during review.
+1. **Start with the project.** Ask whether the rig is for personal property, an existing business or a new spray foam business. Collect actual or anticipated jobs and project location. Invite estimates, site power, experience and goals.
+2. **Explain the rig.** Let applicants expand equipment details and the generator exclusion. Confirm site power in writing. Keep other turnkey, BYOT and hardware requests separate.
+3. **Review and submit.** Collect contact information and willingness to train. RFE reviews each location individually before agreeing on terms. Preserve answers through review, edits and retries.
+4. **Show the outcome.** Distinguish a draft, uncertain delivery and confirmed receipt. Show the reference and shop number. Receipt does not imply approval.
 
-1. **Choose an option.** Show three radio rows with full labels and visible selection marks. Preserve any selection made before entering the form.
-2. **Tell us about your setup.** Collect name, email, phone, city and state, capital readiness, and optional trade experience. Use the existing readiness choices. Offer a visible “Still putting capital together” choice. Avoid asking for financial documents or bank details in this flow.
-3. **Review and submit.** Group contact and package details under separate Edit links. Show the chosen package in plain English. Use “Submit application” only when delivery is connected. Otherwise use “Create draft” and explain how to contact the shop.
-4. **Show the outcome.** Display the reference, selected package and next action. “Application received” means the shop confirmed receipt. It makes no statement about approval. Leave an easy way to call **260-414-9691**.
-
-Keep the current website’s [application fields](../src/components/PartnerApplicationForm.tsx) and [request mapping](../src/utils/appsScriptClient.ts) compatible. Preserve the selected option, readiness and source through review, submission and retry. Track app origin separately if the backend supports it. Never assign the website’s source label to an app submission by default.
+Keep the [website application](../src/components/PartnerApplicationForm.tsx) and [request mapping](../src/utils/appsScriptClient.ts) compatible. Track app origin separately when supported.
 
 ## 5. Reusable controls and screens
 
@@ -175,9 +133,9 @@ Keep motion short. Allow 120 ms for press feedback and 180–220 ms for a panel 
 ## 7. Acceptance checks
 
 - [ ] At 320, 390, 768 and 1280 px, all task names, amounts and qualifiers remain legible. No page-wide horizontal scrolling.
-- [ ] At 200% text size, the term, upfront label and primary action remain reachable. The keyboard never covers the active field or error.
+- [ ] At 200% text size, the cost explanation, upfront label and primary action remain reachable. The keyboard never covers the active field or error.
 - [ ] A user can distinguish the partnership upfront amount from a full purchase price before opening the form.
-- [ ] Core, RH500 and undecided requests keep the right package through every entry point, edit and retry.
+- [ ] All three project types keep the right answers through every entry point, edit and retry.
 - [ ] A failed request preserves the form. Draft, failure and confirmed receipt look and read differently. No application state implies approval.
 - [ ] Routine service contains no emergency or dispatch workflow. The phone number remains accessible.
 - [ ] Keyboard, screen reader, touch and reduced-motion users can complete each flow. Test real devices before release.

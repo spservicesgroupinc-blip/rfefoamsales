@@ -5,11 +5,11 @@ description: Visual and interaction design for the RFE Foam Equipment site.
 
 # RFE Foam Equipment design reference
 
-Updated December 13, 2026. The [brand truth skill](.opencode/skills/rfe-brand-truth/SKILL.md) governs offer terms, pricing, and claims.
+Updated December 16, 2026. The [brand truth skill](.opencode/skills/rfe-brand-truth/SKILL.md) governs offer terms, pricing, and claims.
 
 ## Brand direction
 
-“We believe owning a spray foam business should be within reach again.” Keep this belief visible in the homepage story. Help independent contractors decide what to buy, what they can reuse and how to budget for the work they bid. Show the practical role of the shop and keep training tied to the local partnership. Preserve the original logo and tagline.
+“We believe owning a spray foam business should be within reach again.” Keep this belief visible in the homepage story. Help independent contractors decide what to buy, what they can reuse and how to budget for the work they bid. Show the practical role of the shop and keep training tied to the starter rig partnership. Preserve the original logo and tagline.
 
 ## Design direction
 
@@ -26,11 +26,12 @@ Use warm paper, daylight photography, natural sentence case, and softened edges 
 
 ## Layout and behavior
 
-- **Homepage `/`.** Lead with the standalone shore power starter rig, its delivered price and the handoff illustration. Explain that buyers can request a custom build. Keep component lists and power options in the quote flow. Preselect the starter rig and show what the standard package includes and excludes there. Link to the separate financing partnership at `#launch-partner`. Keep eligibility beside the application action and focus the package comparison on training, business support and terms.
+- **Homepage `/`.** Lead with the starter rig partnership, its approved upfront figure and the handoff illustration. Keep the base equipment and assembly limitation and additional partnership costs visible beside the price. Invite property owners, builders and new contractors to describe their projects.
+- **Application `/launch-partner`.** Retain old starter and application links. Explain hands-on training and individual location review. Keep the equipment details, shore power requirements and generator exclusion here.
 - **Equipment and service `/equipment`.** Lead with a static equipment image that blends into the page. Keep catalog filtering, zoom and specs available. Let equipment, comparison and service choices carry into the appropriate request form.
 - **Rig packages `/byot`.** Describe the configuration and the equipment quote process. Use an integrated equipment image by the introduction and keep setup options readable on phones.
 - **Comparisons and Insights.** Keep equipment names and price qualifiers beside the figures. Preserve usable tables, image zoom and calculator controls. Use light backgrounds behind product imagery and keep captions legible.
 - **Small screens.** Let text and image columns stack. Use at least 44 px for interactive targets, visible focus states, and reachable form controls. Keep essential prices and eligibility in text. Let tables scroll in their own container when necessary.
-- **Application states.** Collect individual or group, the operating city and state, willingness to learn and confirmation that the applicant is within 80 miles of Fort Wayne, Indiana. Let applicants review before submitting. Show a receipt only after confirmed delivery. Use `Draft only` when the form lacks a receiving endpoint. RFE confirms eligibility in review.
+- **Application states.** Collect intended rig use, actual or anticipated work, project location, contact details and willingness to complete hands-on training. Let applicants review before submitting. Show a receipt only after confirmed delivery. Use `Draft only` when the form lacks a receiving endpoint. RFE confirms eligibility in review.
 
 Use the [companion app UI specification](docs/rfe-companion-app-ui.md) for app-specific screens and touch patterns.

@@ -1,7 +1,7 @@
 /* --- Homepage Launch Partner callout card (adjacent to BYOT) --- */
 .lp-callout {
-  background: #1A1A1A;
-  border: 1px solid #2A2A2A;
+  background: var(--paper-shade);
+  border: 1px solid var(--line);
   border-radius: var(--radius-control);
   margin-bottom: clamp(3rem, 6vw, 4rem);
   min-width: 0;
@@ -21,7 +21,7 @@
   font-weight: 700;
   font-size: 1.25rem;
   line-height: 1.4;
-  color: #FFFFFF;
+  color: var(--ink);
 }
 
 .lp-callout-text {
@@ -29,7 +29,7 @@
   max-width: 70ch;
   font-size: 0.95rem;
   line-height: 1.5;
-  color: #D4D4D4;
+  color: var(--muted);
 }
 
 .lp-callout-button {

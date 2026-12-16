@@ -1,209 +1,124 @@
-import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Phone, Plus } from 'lucide-react';
-import { PartnerApplicationForm, type PackageId } from './PartnerApplicationForm';
-import { PARTNERSHIP_AREA } from '../utils/rfeLogic';
+import { useEffect } from 'react';
+import { ArrowUpRight, Phone } from 'lucide-react';
+import { PartnerApplicationForm } from './PartnerApplicationForm';
 import { formatPrice } from '../data/comparisons';
-import { SHORE_POWER_STARTER_RIG } from '../data/equipment';
+import { SHORE_POWER_STARTER_RIG as rig } from '../data/equipment';
 import './LaunchPartnerPage.css';
 
 const SITE_URL = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env
   ?.VITE_SITE_URL ?? 'https://rfefoamsales.vercel.app';
 
-const rig = SHORE_POWER_STARTER_RIG;
-const rigPrice = formatPrice(rig.deliveredPrice);
-const SEO_TITLE = `Shore Power Spray Foam Starter Rig | ${rigPrice} Delivered | RFE`;
-const SEO_DESCRIPTION =
-  `Start your spray foam business with a shore power rig for ${rigPrice} delivered. Request a custom build or explore our local business financing partnership.`;
-
-function ShorePowerOffer() {
-  return (
-    <section id="shore-power-rig" aria-labelledby="lp-hero-title" tabIndex={-1}>
-      <div className="lp-hero">
-        <figure className="lp-hero-photo">
-          <img
-            className="lp-hero-image"
-            src="/assets/partnership-handoff.jpg"
-            alt="Two people shake hands beside a spray foam trailer"
-            width={2336}
-            height={1752}
-            fetchPriority="high"
-          />
-          <figcaption>Illustration of a rig handoff</figcaption>
-        </figure>
-        <div className="page-shell lp-hero-inner">
-          <div className="lp-intro">
-            <p className="lp-kicker">Turnkey shore power starter rig</p>
-            <h1 id="lp-hero-title">Bid your next spray foam job under your own name.</h1>
-            <p className="lp-starter-price">{rigPrice} <span>delivered</span></p>
-            <p className="lp-lead">The starter rig runs on jobsite power. Every rig is fully customizable. Tell us what you need and we’ll quote your build in writing.</p>
-            <div className="lp-actions">
-              <a className="button button--primary" href={'/equipment?equipment=' + rig.id + '#quote-form'}>
-                Get a written quote <ArrowUpRight size={19} aria-hidden="true" />
-              </a>
-              <a className="lp-more" href="#launch-partner">Explore the partnership <ArrowDown size={17} aria-hidden="true" /></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function PartnershipTerms() {
-  return (
-    <dl className="page-shell lp-facts">
-      <div>
-        <dt>Core partnership</dt>
-        <dd><strong>$24,950 upfront</strong> Covers equipment and assembly. Plan for $8,000–$12,000 in separate working capital.</dd>
-      </div>
-      <div>
-        <dt>Partnership term</dt>
-        <dd><strong>12–48 months</strong> Payments on the remaining balance depend on sales and time. Your term and training level set the total.</dd>
-      </div>
-      <div>
-        <dt>Business ownership</dt>
-        <dd><strong>Your own brand</strong> Run under your own LLC, keep your customers and pay no permanent royalties.</dd>
-      </div>
-    </dl>
-  );
-}
-
-function WhyRFE() {
-  return (
-    <section className="page-shell lp-mission lp-block" aria-labelledby="lp-mission-title">
-      <div>
-        <p className="lp-kicker">Why we started RFE</p>
-        <h2 id="lp-mission-title">We believe owning a spray foam business should be within reach again.</h2>
-      </div>
-      <div className="lp-mission-copy">
-        <p>Over the past five years, we’ve watched spray foam equipment prices get out of hand. We believe big corporations have had too much say in what it costs to get started.</p>
-        <p>We’ve owned spray foam businesses. We know what it’s like to price a rig and wonder what’ll be left for materials, insurance and that first payroll.</p>
-        <p>That’s why we offer a starter rig that uses power at the jobsite. It’s also why we created a local partnership where you can sit down with experienced owners and work through a bid before you send it to a customer.</p>
-      </div>
-    </section>
-  );
-}
-
-const steps = [
-  ['Apply and talk through the numbers', 'Tell us what you’ve built or sprayed and where you plan to work. We review your application before discussing terms. Your term and training level determine your total. We’ll review the full price, payment schedule and support in writing before you commit.'],
-  ['Customize your rig and train in the shop', 'We’ll plan the build around the jobs you want to take on. Once the rig is ready, you’ll practice setting up, spraying and shutting down with our team.'],
-  ['Put your name on the business', 'We help you set up your local brand, business profile and quote format. If you want a custom identity, website and marketing setup, ask about the RH500 package.'],
-  ['Price jobs and win your own work', 'Bring a job to the table. We’ll work through measurements, material costs, a minimum job price and how to explain the bid to your customer. You find the leads and make the sale.'],
+const audiences = [
+  {
+    title: 'Farmers and property owners',
+    photo: 'landing/barn-project.jpg',
+    alt: 'A truck and spray foam trailer parked outside a pole barn',
+    text: 'Bring your barn dimensions and any insulation estimates. We’ll look at the work you have planned and whether owning a rig makes sense.',
+  },
+  {
+    title: 'Builders and contractors',
+    photo: 'landing/framed-jobsite.webp',
+    alt: 'A framed building ready for insulation',
+    text: 'Already hiring out insulation? Bring a job you’ve sold. Let’s work through the equipment, crew time and training you’d need to do it yourself.',
+  },
+  {
+    title: 'New business owners',
+    photo: 'turnkey-trailer-daylight.jpg',
+    alt: 'A spray foam trailer in the RFE workshop',
+    text: 'Starting a spray foam business? Bring a project you expect to bid. We’ll work through material costs, labor and what to charge your customer.',
+  },
 ];
 
-const questions = [
-  ['Can I buy a rig without applying?', 'Yes. The shore power starter rig is a standalone purchase. Request a written quote for the starter rig or a custom build. Only the business financing partnership requires an application.'],
-  ['How much do I need beyond the Core upfront payment?', 'Plan for roughly $8,000–$12,000 in separate working capital for initial foam sets, protective equipment and commercial insurance. You’ll also need a suitable tow vehicle and a budget for local advertising and operating costs. The partnership balance is separate.'],
-  ['How are the remaining payments set?', 'The length of the partnership and the level of training determine the total price. Sales and elapsed time shape the payment schedule. Review the full amount, how sales are measured, payment dates and what happens in a slow month with RFE before you sign.'],
-  ['Who owns the business and the rig?', 'You run the business under your own LLC and name, with no permanent royalties. Before signing, review who holds the rig title, how the balance is secured and when the title is released in your written agreement.'],
-  ['Who can apply?', 'Individuals and groups ' + PARTNERSHIP_AREA + ' who are willing to learn the business can apply. RFE reviews your application and confirms eligibility.'],
-  ['Do I need spray foam experience?', 'Tell us about your background, whether you already spray or work in a trade like framing, roofing or remodeling. We’ll talk through the training you’d need and the work you plan to take on.'],
-  ['Does RFE provide jobs or leads?', 'You’re responsible for finding customers. We help with local positioning, sales conversations, estimates and bids. We don’t guarantee jobs or income.'],
-];
-
-function DetailsList({ items, numbered = false }: { items: string[][]; numbered?: boolean }) {
-  return <div className="lp-list">
-    {items.map(([heading, body], i) => (
-      <details key={heading} open={numbered && i === 0}>
-        <summary>
-          {numbered && <span aria-hidden="true">0{i + 1}</span>}
-          {heading}<Plus aria-hidden="true" size={21} />
-        </summary>
-        <p>{body}</p>
-      </details>
-    ))}
-  </div>;
+function StarterPrice() {
+  return (
+    <div className="lp-price">
+      <p className="lp-starter-price">{formatPrice(rig.upfrontPrice)} <span>upfront</span></p>
+      <p><strong>Base shore-power equipment and rig assembly only.</strong> Partnership costs are additional. We’ll review them with you before you commit.</p>
+    </div>
+  );
 }
 
-function PartnershipOffer() {
+function ApplyLink() {
+  return <a className="button button--primary" href="/launch-partner">
+    Tell us about your projects <ArrowUpRight size={18} aria-hidden="true" />
+  </a>;
+}
+
+function ProjectIntro() {
   return (
-    <section id="launch-partner" className="lp-partnership" aria-labelledby="lp-partner-title" tabIndex={-1}>
-      <div className="page-shell lp-partner-intro">
-        <div>
-          <p className="lp-kicker">Business financing partnership · By application</p>
-          <h2 id="lp-partner-title">The partnership we wish we’d had.</h2>
-          <p className="lp-lead">Learn from our team of veteran spray foam business owners. Through our local partnership, we’ll help you set up your business, train on your rig and price your first jobs.</p>
-        </div>
-        <div>
-          <p className="lp-eligibility">We’re looking for one local partner. Apply on your own or as a group if you’re {PARTNERSHIP_AREA} and ready to learn the business.</p>
-          <a className="button button--primary" href="#partner-application">Apply for the partnership <ArrowUpRight size={19} aria-hidden="true" /></a>
+    <section className="lp-hero" id="shore-power-rig" aria-labelledby="lp-hero-title">
+      <figure className="lp-hero-photo">
+        <img className="lp-hero-image" src="/assets/partnership-handoff.jpg?v=bd57378c"
+          alt="Illustration of two people shaking hands beside a spray foam rig at the shop"
+          width={2336} height={1752} fetchPriority="high" />
+      </figure>
+      <div className="page-shell lp-hero-inner">
+        <div className="lp-intro">
+          <p className="lp-kicker">Spray foam starter rig partnership</p>
+          <h1 id="lp-hero-title">Your first customer might be you.</h1>
+          <p className="lp-lead">Insulating your own buildings or starting a spray foam business? We build your rig and teach you how to run it, maintain it and work through problems.</p>
+          <StarterPrice />
+          <ApplyLink />
         </div>
       </div>
-      <PartnershipTerms />
     </section>
   );
 }
 
-function PartnershipSteps() {
+function ProjectExamples() {
   return (
-    <section id="how-it-works" className="page-shell lp-steps lp-block" aria-labelledby="lp-how-title">
-      <div>
-        <p className="lp-kicker">How the partnership works</p>
-        <h2 id="lp-how-title">From the shop to your first bid.</h2>
-        <DetailsList items={steps} numbered />
-      </div>
-      <aside className="lp-founder">
-        <figure className="lp-steps-rig">
-          <img
-            loading="lazy"
-            src="/assets/turnkey-trailer-daylight.jpg"
-            alt="Black and red RFE trailer in a brightly lit shop"
-            width={2336}
-            height={1752}
-          />
-          <figcaption>RFE turnkey trailer</figcaption>
-        </figure>
-        <div>
-          <p className="lp-kicker">From the owner</p>
-          <p>When I ran my insulation company, every bid came down to three questions. How much foam will it take? How long will my crew be there? What do I need to charge to make money on the job? Bring us your first estimate and we’ll walk through it together.</p>
-          <p className="lp-signoff">Ryan Russell <span>Owner, RFE Foam Equipment</span></p>
-        </div>
-      </aside>
-    </section>
-  );
-}
-
-function PackageGuide({ choose }: { choose: (choice: PackageId) => void }) {
-  const [core, setCore] = useState(true);
-  const machine = core
-    ? { src: '/assets/compare/rfe-r10-air-machine.jpg', alt: 'Blue RFE Air Machine on its wheeled frame' }
-    : { src: '/assets/aistudio/rh500_9e7f2b98.jpg', alt: 'RFE RH500 hydraulic machine' };
-  return (
-    <section id="packages" className="lp-packages" aria-labelledby="lp-build-title">
+    <section className="lp-projects" aria-labelledby="projects-title">
       <div className="page-shell lp-block">
-        <div className="lp-build-head">
-          <div>
-            <p className="lp-kicker">Partnership packages</p>
-            <h2 id="lp-build-title">Compare partnership options.</h2>
-          </div>
-          <div className="lp-toggle" role="group" aria-label="View package details">
-            <button type="button" aria-pressed={core} onClick={() => setCore(true)}>Core</button>
-            <button type="button" aria-pressed={!core} onClick={() => setCore(false)}>Top-Tier RH500</button>
-          </div>
-        </div>
-        <div className="lp-build">
-          <img key={machine.src} src={machine.src} alt={machine.alt} loading="lazy" />
-          <div className="lp-specs" aria-live="polite" aria-atomic="true">
-            <h3>{core ? 'Core' : 'Top-Tier RH500'}</h3>
-            <dl>
-              <div><dt>Rig</dt><dd>We’ll customize your rig and confirm the build and price in writing before you commit.</dd></div>
-              <div><dt>Support</dt><dd>Hands-on training and sales coaching, plus {core ? 'local brand and quote setup.' : 'custom branding, a website and marketing setup.'}</dd></div>
-              <div><dt>You supply</dt><dd>Tow vehicle, foam sets, protective gear, insurance and local ad spend.</dd></div>
-              <div><dt>Terms</dt><dd>{core ? <><b>$24,950 upfront</b> plus a remaining balance over 12–48 months.</> : 'Discuss pricing and a written schedule with the shop.'}</dd></div>
-            </dl>
-            <a className="lp-more" href="#partner-application" onClick={() => choose(core ? 'core-turnkey' : 'top-tier-rh500')}>
-              Apply for {core ? 'Core' : 'the RH500 package'} <ArrowUpRight size={19} />
-            </a>
-          </div>
+        <h2 id="projects-title">Start with the work you have.</h2>
+        <div className="lp-audiences">
+          {audiences.map(({ title, photo, alt, text }) => (
+            <article key={title}>
+              <img src={'/assets/' + photo} alt={alt} loading="lazy" decoding="async" />
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function injectSeoMetadata() {
-  if (typeof document === 'undefined') return;
-  document.title = SEO_TITLE;
+function HowItWorks() {
+  return (
+    <section id="how-it-works" aria-labelledby="training-title">
+      <div className="page-shell lp-block lp-training">
+        <div>
+          <p className="lp-kicker">How it works</p>
+          <h2 id="training-title">Learn from experienced spray foam operators.</h2>
+          <p className="lp-lead">We’ve owned spray foam businesses. We know what it’s like to have a crew waiting while you figure out why the rig stopped spraying. That’s why we train every partner to troubleshoot their own equipment.</p>
+        </div>
+        <ol>
+          <li><h3>Talk through your first project</h3><p>Apply with a job or building in mind. We review each location individually and use the interview to discuss power, equipment, training and costs.</p></li>
+          <li><h3>Train on your equipment</h3><p>Practice setup, operation and shutdown with our team. Get hands-on experience with routine maintenance and troubleshooting.</p></li>
+          <li><h3>Estimate the job</h3><p>Learn to estimate foam and crew time. If you’re taking on customers, we’ll help you price a bid and plan how to get your business started.</p></li>
+        </ol>
+      </div>
+      <div className="lp-closing" id="why-rfe">
+        <div className="page-shell">
+          <div>
+            <h2>Let’s talk about your first job.</h2>
+            <p>I started RFE because I believe owning a spray foam business should be within reach again. Bring me your plans and let’s see what you need.</p>
+            <p className="lp-signoff">Ryan Russell, owner of RFE Foam Equipment</p>
+          </div>
+          <ApplyLink />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function injectSeoMetadata(partnership: boolean) {
+  const title = partnership ? 'Apply for the Starter Rig Partnership | RFE' : document.title;
+  const description = partnership
+    ? 'Tell RFE about your buildings or upcoming jobs. We review each project and location individually for our starter rig partnership.'
+    : document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
+  document.title = title;
 
   let meta = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
   if (!meta) {
@@ -211,9 +126,9 @@ function injectSeoMetadata() {
     meta.name = 'description';
     document.head.appendChild(meta);
   }
-  meta.setAttribute('content', SEO_DESCRIPTION);
-  document.querySelector('meta[property="og:title"]')?.setAttribute('content', SEO_TITLE);
-  document.querySelector('meta[property="og:description"]')?.setAttribute('content', SEO_DESCRIPTION);
+  meta.setAttribute('content', description);
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+  document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
 
   let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
   if (!canonical) {
@@ -221,7 +136,7 @@ function injectSeoMetadata() {
     canonical.rel = 'canonical';
     document.head.appendChild(canonical);
   }
-  canonical.setAttribute('href', `${SITE_URL}/`);
+  canonical.setAttribute('href', partnership ? `${SITE_URL}/launch-partner` : `${SITE_URL}/`);
 
   const existingJsonLd = document.getElementById('lp-json-ld');
   if (existingJsonLd) existingJsonLd.remove();
@@ -246,26 +161,28 @@ function injectSeoMetadata() {
   document.head.appendChild(script);
 }
 
-export function LaunchPartnerPage() {
-  const [choice, setChoice] = useState<PackageId | ''>('');
-  useEffect(injectSeoMetadata, []);
+export function StarterRigPage() {
+  useEffect(() => injectSeoMetadata(false), []);
+  return <div className="launch-partner"><ProjectIntro /><ProjectExamples /><HowItWorks /></div>;
+}
 
+export function LaunchPartnerPage() {
+  useEffect(() => injectSeoMetadata(true), []);
   return (
     <div className="launch-partner">
-      <ShorePowerOffer />
-      <PartnershipOffer />
-      <WhyRFE />
-      <PartnershipSteps />
-      <PackageGuide choose={setChoice} />
-      <section className="page-shell lp-faq lp-block" id="partner-faq" aria-labelledby="lp-faq-title">
-        <div>
-          <p className="lp-kicker">Partnership FAQ</p>
-          <h2 id="lp-faq-title">Before you apply.</h2>
-          <a className="lp-more" href="tel:2604149691"><Phone size={17} /> 260-414-9691</a>
+      <PartnerApplicationForm>
+        <div className="lp-invitation">
+          <p className="lp-kicker">Starter rig partnership application</p>
+          <h1 id="lp-apply-title">Tell us about your projects.</h1>
+          <p>We review each project and location individually. If it looks like a fit, we’ll invite you to an interview to discuss training and written terms.</p>
+          <StarterPrice />
+          <details>
+            <summary>What’s in the base rig?</summary>
+            <p>It includes a {new Intl.ListFormat('en-US').format(rig.includes).toLowerCase()}. It uses jobsite power and excludes a generator. We’ll confirm power requirements and any changes in writing.</p>
+          </details>
+          <a className="lp-more" href="tel:2604149691"><Phone size={18} aria-hidden="true" /> 260-414-9691</a>
         </div>
-        <DetailsList items={questions} />
-      </section>
-      <PartnerApplicationForm choice={choice} choose={setChoice} />
+      </PartnerApplicationForm>
     </div>
   );
 }

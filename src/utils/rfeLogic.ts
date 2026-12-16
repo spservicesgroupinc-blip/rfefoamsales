@@ -126,65 +126,44 @@ export function getEquipmentById(id: string): EquipmentItem | undefined {
 /*  Launch Partner application form                                   */
 /* ------------------------------------------------------------------ */
 
-export const PARTNERSHIP_AREA = 'within 80 miles of Fort Wayne, Indiana';
+export const PROJECT_TYPES = ['My own property', 'My existing business', 'A new spray foam business'] as const;
 
 export interface LaunchPartnerFormInput {
-  applicantType: string;
-  eligibilityConfirmed: boolean;
+  projectType: string;
+  projects: string;
+  cityState: string;
+  power: string;
+  experience: string;
+  goals: string;
+  training: boolean;
   name: string;
   email: string;
   phone: string;
-  cityState: string;
-  capitalReadiness: string;
-  turnkeyPackageInterest: string;
-  experience: string;
 }
 
-export interface LaunchPartnerFormErrors {
-  applicantType?: string;
-  eligibilityConfirmed?: string;
-  name?: string;
-  email?: string;
-  phone?: string;
-  cityState?: string;
-  capitalReadiness?: string;
-  turnkeyPackageInterest?: string;
-}
+type LaunchPartnerFormErrors = Partial<Record<keyof LaunchPartnerFormInput, string>>;
 
 export function validateLaunchPartnerForm(input: LaunchPartnerFormInput): LaunchPartnerFormErrors {
   const errors: LaunchPartnerFormErrors = {};
-
-  if (input.applicantType !== 'Individual' && input.applicantType !== 'Group') {
-    errors.applicantType = 'Choose individual or group.';
-  }
-
-  if (!input.eligibilityConfirmed) {
-    errors.eligibilityConfirmed = 'Confirm your location and willingness to learn.';
-  }
-
-  if (input.name.trim().length < 2) {
-    errors.name = 'Enter your name or company contact.';
-  }
-
-  if (!isValidEmail(input.email.trim())) {
-    errors.email = 'Enter a valid email address for your application.';
-  }
-
-  if (!isValidPhone(input.phone.trim())) {
-    errors.phone = 'Enter a phone number with 10 to 15 digits.';
-  }
-
-  if (input.cityState.trim().length < 2) {
-    errors.cityState = 'Enter your city and state.';
-  }
-
-  if (!input.capitalReadiness) {
-    errors.capitalReadiness = 'Select your capital readiness.';
-  }
-
-  if (!input.turnkeyPackageInterest) {
-    errors.turnkeyPackageInterest = 'Select your turnkey package interest.';
-  }
-
+  if (!PROJECT_TYPES.some(type => type === input.projectType)) errors.projectType = 'Choose how you plan to use the rig.';
+  if (input.projects.trim().length < 10) errors.projects = 'Describe a building or job you have in mind in at least 10 characters.';
+  if (input.cityState.trim().length < 2) errors.cityState = 'Enter the project city and state.';
+  if (input.name.trim().length < 2) errors.name = 'Enter your name or company contact.';
+  if (!isValidPhone(input.phone)) errors.phone = 'Enter a phone number with 10 to 15 digits.';
+  if (!isValidEmail(input.email)) errors.email = 'Enter a valid email address for your application.';
+  if (!input.training) errors.training = 'Confirm you’re willing to complete hands-on training.';
   return errors;
+}
+
+// Use the same plain-language answers in the review, copied draft and shop log.
+export function projectDetails(input: LaunchPartnerFormInput) {
+  return [
+    ['Rig use', input.projectType],
+    ['Projects', input.projects.trim()],
+    ['Location', input.cityState.trim()],
+    ['Site power', input.power.trim() || 'To discuss'],
+    ['Experience', input.experience.trim() || 'To discuss'],
+    ['Goals', input.goals.trim() || 'To discuss'],
+    ['Training', input.training ? 'Willing to complete hands-on training' : 'Unconfirmed'],
+  ];
 }

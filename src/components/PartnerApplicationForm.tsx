@@ -1,51 +1,19 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, Check, Phone } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { ArrowRight, Check } from 'lucide-react';
 import {
   buildLaunchPartnerPayload, getAppsScriptUrl, submitInfoRequest, type SubmissionResult,
 } from '../utils/appsScriptClient';
 import {
-  PARTNERSHIP_AREA, generateReferenceCode, hasValidationErrors, validateLaunchPartnerForm, type LaunchPartnerFormInput,
+  PROJECT_TYPES, projectDetails, generateReferenceCode, hasValidationErrors, validateLaunchPartnerForm, type LaunchPartnerFormInput,
 } from '../utils/rfeLogic';
 
-const packages = {
-  'core-turnkey': 'Core · $24,950 upfront',
-  'top-tier-rh500': 'Top-Tier RH500',
-  discuss: 'Help me choose',
-};
-export type PackageId = keyof typeof packages;
-
-const readiness: Record<string, string> = {
-  'have-24950': 'Upfront funds and reserves ready',
-  'ready-30days': 'Ready within 30 days',
-  gathering: 'Still putting capital together',
-  discuss: 'Discuss costs on the call',
-};
-
-type Request = LaunchPartnerFormInput & { turnkeyPackageInterest: PackageId };
-type Props = { choice: PackageId | ''; choose: (choice: PackageId) => void };
-
-function describe(input: Request) {
-  return [
-    ['Applicant type', input.applicantType],
-    ['Package', packages[input.turnkeyPackageInterest]],
-    ['Eligibility', 'Applicant confirms location and willingness to learn'],
-    ['Readiness', readiness[input.capitalReadiness]],
-    ['Name', input.name],
-    ['Phone', input.phone],
-    ['Email', input.email],
-    ['Location', input.cityState],
-    ['Experience', input.experience || 'None provided'],
-  ];
-}
-
-export function PartnerApplicationForm({ choice, choose }: Props) {
-  const [review, setReview] = useState<Request | null>(null);
+export function PartnerApplicationForm({ children }: { children: ReactNode }) {
+  const [review, setReview] = useState<LaunchPartnerFormInput | null>(null);
   const [result, setResult] = useState<SubmissionResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const connected = Boolean(getAppsScriptUrl());
-  const core = choice === 'core-turnkey';
   const sent = result?.status === 'sent';
   const failed = result?.status === 'error';
 
@@ -57,10 +25,6 @@ export function PartnerApplicationForm({ choice, choose }: Props) {
   }
 
   useEffect(() => {
-    if (review && review.turnkeyPackageInterest !== choice && !sent && !busy) edit();
-  }, [choice, review, busy, sent]);
-
-  useEffect(() => {
     if (review) {
       const title = panel.current?.querySelector('h3');
       title?.focus({ preventScroll: true });
@@ -70,23 +34,19 @@ export function PartnerApplicationForm({ choice, choose }: Props) {
 
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!choice || review) return;
+    if (review) return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const field = (name: string) => String(data.get('lp-' + name) ?? '').trim();
-    const input: Request = {
-      applicantType: field('applicant-type'),
-      eligibilityConfirmed: data.has('lp-eligibility'),
-      name: field('name'), email: field('email'), phone: field('phone'),
-      cityState: field('citystate'), experience: field('experience'),
-      capitalReadiness: field('capital'), turnkeyPackageInterest: choice,
+    const input: LaunchPartnerFormInput = {
+      projectType: field('projectType'), projects: field('projects'), cityState: field('cityState'),
+      power: field('power'), experience: field('experience'), goals: field('goals'),
+      name: field('name'), email: field('email'), phone: field('phone'), training: data.has('lp-training'),
     };
     const errors = validateLaunchPartnerForm(input);
     if (hasValidationErrors(errors)) {
-      const ids = { name: 'name', email: 'email', phone: 'phone', cityState: 'citystate',
-        capitalReadiness: 'capital', turnkeyPackageInterest: 'package', applicantType: 'applicant-type', eligibilityConfirmed: 'eligibility' };
-      const key = Object.keys(errors)[0] as keyof typeof ids;
-      const control = form.querySelector<HTMLInputElement | HTMLSelectElement>('[name="lp-' + ids[key] + '"]');
+      const key = Object.keys(errors)[0] as keyof LaunchPartnerFormInput;
+      const control = form.querySelector<HTMLInputElement | HTMLTextAreaElement>('[name="lp-' + key + '"]');
       control?.setCustomValidity(errors[key] ?? '');
       control?.reportValidity();
       control?.setCustomValidity('');
@@ -106,9 +66,11 @@ export function PartnerApplicationForm({ choice, choose }: Props) {
     }
   }
 
-  const details = review ? describe(review) : [];
+  const details = review ? [
+    ...projectDetails(review), ['Name', review.name], ['Phone', review.phone], ['Email', review.email],
+  ] : [];
   const summary = [
-    'RFE business partnership application', 'Reference: ' + result?.reference,
+    'RFE starter rig partnership application', 'Reference: ' + result?.reference,
     ...details.map(([key, value]) => key + ': ' + value),
   ].join('\n');
 
@@ -124,55 +86,43 @@ export function PartnerApplicationForm({ choice, choose }: Props) {
   return (
     <section id="partner-application" className="lp-apply" tabIndex={-1} aria-labelledby="lp-apply-title">
       <div className="page-shell lp-block lp-call">
-        <div className="lp-invitation">
-          <p className="lp-kicker">Business financing partnership</p>
-          <h2 id="lp-apply-title">Apply for the partnership</h2>
-          <p>Tell us where you plan to work and what you’d like to learn. We review each application from individuals and groups {PARTNERSHIP_AREA} who want to run their own spray foam business.</p>
-          <a className="lp-more" href="tel:2604149691"><Phone size={18} /> 260-414-9691</a>
-        </div>
+        {children}
         <div className="lp-panel" ref={panel}>
           <form hidden={Boolean(review)} onSubmit={prepare} className="lp-form">
-            <label>Who is applying?
-              <select name="lp-applicant-type" defaultValue="" required>
-                <option value="" disabled>Select applicant type</option>
-                <option value="Individual">Individual</option>
-                <option value="Group">Group</option>
-              </select>
-            </label>
-            <label className="lp-option">
-              <input name="lp-eligibility" type="checkbox" required />
-              I’m applying from {PARTNERSHIP_AREA} and willing to learn the spray foam business.
-            </label>
             <fieldset>
-              <legend>Which package interests you?</legend>
-              {Object.entries(packages).map(([id, label]) => (
-                <label className="lp-option" key={id}>
-                  <input name="lp-package" type="radio" value={id} checked={choice === id}
-                    onChange={() => choose(id as PackageId)} required />
-                  {label}
+              <legend>How will you use the rig?</legend>
+              {PROJECT_TYPES.map(type => (
+                <label className="lp-option" key={type}>
+                  <input name="lp-projectType" type="radio" value={type} required />
+                  {type}
                 </label>
               ))}
             </fieldset>
-            {choice && <>
-              <p className="lp-budget">{core
-                ? 'Payments on the remaining balance depend on sales and time over 12–48 months. Plan for another $8,000–$12,000 in working capital for foam, protective gear and insurance, plus a tow vehicle and local ad budget.'
-                : 'We’ll discuss pricing, payment terms and the working capital you’ll need on the call.'}</p>
-              <label>Startup funds
-                <select name="lp-capital" key={choice} defaultValue="" required>
-                  <option disabled value="">Select your situation</option>
-                  {Object.entries(readiness).filter(([id]) => core ? id !== 'discuss' : id !== 'have-24950')
-                    .map(([id, label]) => <option value={id} key={id}>{label}</option>)}
-                </select>
-              </label>
-            </>}
+            <label>What work do you have lined up?
+              <textarea name="lp-projects" required minLength={10} maxLength={700} rows={4}
+                placeholder="Tell us about your buildings, estimates, jobs you’ve sold or work you expect to take on." />
+            </label>
             <div className="lp-contact">
-              <label>Contact name<input id="lp-name" name="lp-name" autoComplete="name" required minLength={2} maxLength={100} /></label>
-              <label>Phone<input id="lp-phone" name="lp-phone" type="tel" autoComplete="tel" required maxLength={40} /></label>
-              <label>Email<input id="lp-email" name="lp-email" type="email" autoComplete="email" required maxLength={200} /></label>
-              <label>Operating city and state<input id="lp-citystate" name="lp-citystate" required maxLength={100} /></label>
+              <label>Project city and state<input name="lp-cityState" required minLength={2} maxLength={100} /></label>
+              <label>Site power <span>(optional)</span><input name="lp-power" maxLength={100} placeholder="What’s available, if known" /></label>
             </div>
-            <label>Trade experience or questions <span>(optional)</span>
-              <textarea name="lp-experience" id="lp-experience" rows={3} maxLength={500} />
+            <label>Equipment or trade experience <span>(optional)</span>
+              <input name="lp-experience" maxLength={300} placeholder="New to spray foam? That’s fine." />
+            </label>
+            <label>What would you like to accomplish? <span>(optional)</span>
+              <textarea name="lp-goals" rows={2} maxLength={400} />
+            </label>
+            <fieldset>
+              <legend>How can we reach you?</legend>
+              <div className="lp-contact">
+                <label>Name<input name="lp-name" autoComplete="name" required minLength={2} maxLength={100} /></label>
+                <label>Phone<input name="lp-phone" type="tel" autoComplete="tel" required maxLength={40} /></label>
+                <label className="lp-email">Email<input name="lp-email" type="email" autoComplete="email" required maxLength={200} /></label>
+              </div>
+            </fieldset>
+            <label className="lp-option">
+              <input name="lp-training" type="checkbox" required />
+              I’m willing to complete hands-on equipment training with RFE.
             </label>
             {!connected && <p className="lp-note">Online submission is unavailable. You can prepare a draft, then call the shop for help submitting it.</p>}
             <button type="submit" className="button button--primary">Review application <ArrowRight size={18} /></button>
@@ -182,7 +132,7 @@ export function PartnerApplicationForm({ choice, choose }: Props) {
               <h3 tabIndex={-1}>{!result ? 'Review your application' : sent ? 'Application received' : failed ? 'Delivery unconfirmed' : 'Draft only · Not sent'}</h3>
               {result && <p className="lp-reference">Reference {result.reference}</p>}
               <p>{!result ? 'Review your details before submitting your application.'
-                : sent ? 'Your application is pending review. The shop will review your location and discuss next steps.'
+                : sent ? 'Your application is pending review. We’ll consider your projects and location before deciding whether to invite you to an interview.'
                 : failed ? result.message
                 : 'Copy your draft before leaving this page. Call the shop for help submitting your application.'}</p>
               <dl>{details.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>

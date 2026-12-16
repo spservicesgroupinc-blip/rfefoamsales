@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { PROJECT_TYPES, validateLaunchPartnerForm } from './rfeLogic';
 import {
   buildLaunchPartnerPayload,
   buildQuoteRequestPayload,
@@ -64,21 +65,31 @@ test('payload builders produce normalized quote and service payloads', () => {
   assert.equal('responseWindow' in servicePayload, false);
 });
 
-test('partnership submissions distinguish the core, RH500 and consultation options', () => {
-  const input = {
-    name: 'Test Crew', email: 'crew@example.invalid', phone: '5555550100',
-    cityState: 'Test, IN', applicantType: 'Group', eligibilityConfirmed: true,
-    capitalReadiness: 'gathering', experience: '',
-  };
-  const request = (turnkeyPackageInterest: string) =>
-    buildLaunchPartnerPayload({ ...input, turnkeyPackageInterest }, 'RFE-LP-TEST');
-  assert.match(request('core-turnkey').equipment, /upfront/);
-  assert.match(request('top-tier-rh500').equipment, /RH500/);
-  assert.doesNotMatch(request('top-tier-rh500').equipment, /\$/);
-  assert.match(request('discuss').equipment, /consultation/);
-  assert.equal(request('discuss').source, 'launch-partner-page');
-  assert.match(request('discuss').notes, /Applicant type: Group/);
-  assert.match(request('discuss').notes, /within 80 miles of Fort Wayne, Indiana/);
+const project = {
+  name: 'Test Crew', email: 'crew@example.invalid', phone: '5555550100',
+  cityState: 'Madison, WI', projectType: PROJECT_TYPES[0], training: true,
+  projects: 'Insulate two barns this summer', power: 'Unknown', goals: 'Learn maintenance', experience: 'Builder',
+};
+
+test('starter applications retain each project type outside Indiana without legacy terms', () => {
+  for (const projectType of PROJECT_TYPES) {
+    const input = { ...project, projectType };
+    assert.deepEqual(validateLaunchPartnerForm(input), {});
+    const request = buildLaunchPartnerPayload(input, 'RFE-LP-TEST');
+    assert.equal(request.source, 'launch-partner-page');
+    assert.equal(request.requestType, 'quote');
+    assert.match(request.equipment, /starter rig partnership/);
+    for (const text of [projectType, input.projects, input.cityState, input.power, input.experience, input.goals, 'hands-on training']) {
+      assert.ok(request.notes.includes(text));
+    }
+    assert.doesNotMatch(JSON.stringify(request), /24,950|24950|80 miles|12.48 months|core-turnkey|capital readiness/i);
+  }
+});
+
+test('a specific project, location, rig use and willingness to train are required', () => {
+  const errors = validateLaunchPartnerForm({ ...project, cityState: ' ', projectType: 'legacy', projects: '           ', training: false });
+  assert.deepEqual(Object.keys(errors).sort(), ['cityState', 'projectType', 'projects', 'training']);
+  assert.deepEqual(validateLaunchPartnerForm({ ...project, goals: '', power: '', experience: '' }), {});
 });
 
 test('submitInfoRequest returns local mode when endpoint is not configured', async () => {
@@ -373,18 +384,17 @@ test('Code.gs setup(), doGet(), and doPost() log contacts, sanitize formulas/HTM
 test('partnership applications receive an application receipt while using the existing quote log', () => {
   const env = createAppsScriptSandbox();
   env.context.setup();
-  const payload = buildLaunchPartnerPayload({
-    name: 'Sample Crew', email: 'sample@example.invalid', phone: '5555550100',
-    applicantType: 'Group', eligibilityConfirmed: true, cityState: 'Fort Wayne, IN',
-    turnkeyPackageInterest: 'discuss', capitalReadiness: 'gathering', experience: '',
-  }, 'RFE-LP-TEST');
+  const payload = buildLaunchPartnerPayload(project, 'RFE-LP-TEST');
   const response = env.context.doPost({ postData: { contents: JSON.stringify(payload) } }) as { getContent: () => string };
   assert.equal(JSON.parse(response.getContent()).ok, true);
   const rows = env.getSpreadsheet()?.getSheetByName('Quote Requests')?.rows;
-  assert.ok(rows?.some(row => row.some(cell => typeof cell === 'string' && cell.includes('Applicant type: Group'))));
+  assert.ok(rows?.some(row => row.some(cell => typeof cell === 'string' && cell.includes(project.projects))));
   const receipt = env.sentEmails.find(email => email.to === payload.email);
   assert.ok(receipt);
   assert.match(receipt.subject, /Partnership application received/);
   assert.match(receipt.body, /pending review/);
+  assert.match(receipt.body, /Madison, WI/);
+  assert.match(receipt.body, /additional partnership costs/);
+  assert.doesNotMatch(receipt.body, /package interest|80 miles|24,950/i);
   assert.doesNotMatch(receipt.subject, /quote request/i);
 });

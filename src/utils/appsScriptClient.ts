@@ -1,4 +1,4 @@
-import { PARTNERSHIP_AREA, type LaunchPartnerFormInput, type QuoteFormInput, type ServiceFormInput } from './rfeLogic';
+import { projectDetails, type LaunchPartnerFormInput, type QuoteFormInput, type ServiceFormInput } from './rfeLogic';
 
 export interface QuoteRequestPayload {
   requestType: 'quote';
@@ -108,22 +108,8 @@ export function buildLaunchPartnerPayload(
     name: form.name.trim(),
     email: form.email.trim(),
     phone: form.phone.trim(),
-    equipment: form.turnkeyPackageInterest === 'top-tier-rh500'
-      ? 'RFE RH500 Launch Partner'
-      : form.turnkeyPackageInterest === 'core-turnkey'
-        ? 'RFE Turnkey Launch Partner ($24,950 upfront)'
-        : 'RFE Launch Partner consultation',
-    notes: [
-      'Source: launch-partner-page',
-      'Applicant type: ' + form.applicantType,
-      'Operating location: ' + form.cityState.trim(),
-      form.eligibilityConfirmed && 'Applicant confirms they are ' + PARTNERSHIP_AREA + ' and willing to learn the business.',
-      'Capital Readiness: ' + form.capitalReadiness,
-      'Turnkey Package: ' + form.turnkeyPackageInterest,
-      form.experience.trim() && 'Experience: ' + form.experience.trim(),
-    ]
-      .filter(Boolean)
-      .join('\n'),
+    equipment: 'Shore power starter rig partnership',
+    notes: projectDetails(form).map(([field, value]) => field + ': ' + value).join('\n'),
     ...(honeypot && { website: honeypot }),
     source: 'launch-partner-page',
   };

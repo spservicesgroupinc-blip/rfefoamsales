@@ -669,15 +669,15 @@ function buildCustomerEmailContent_(record, timezone) {
 
   if (record.isPartnership) {
     return {
-      eyebrow: 'Business partnership application',
+      eyebrow: 'Starter rig partnership application',
       subject: 'Partnership application received — ' + CONFIG.COMPANY_NAME + ' [' + reference + ']',
       preheader: 'Your partnership application is ready for review. Reference ' + reference + '.',
       headline: 'We received your application.',
-      intro: 'Thank you for applying for the RFE Business Launch Partnership. Your application is pending review.',
+      intro: 'Thank you for applying for the RFE starter rig partnership. Your application is pending review.',
       submittedLabel: submittedLabel,
       nextSteps: [
-        'We review your operating location, experience and package interest.',
-        'If your application is a fit, we’ll contact you to discuss equipment, training and written payment terms.',
+        'We review your projects, location and training needs individually.',
+        'If your application is a fit, we’ll contact you to discuss the rig, hands-on training and additional partnership costs before you commit.',
       ],
       detailRows: [
         ['Reference ID', reference],
@@ -685,7 +685,7 @@ function buildCustomerEmailContent_(record, timezone) {
         ['Contact name', record.name],
         ['Email', record.email],
         ['Phone', record.phone || 'Not provided'],
-        ['Package interest', record.equipment],
+        ['Partnership', record.equipment],
         ['Application details', record.notes || 'None provided'],
       ],
       closing: 'Need to update your application? Reply with reference ' + reference + ' in the subject line.',

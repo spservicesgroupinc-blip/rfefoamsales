@@ -1,5 +1,4 @@
 import { ArrowUpRight } from 'lucide-react';
-import { PARTNERSHIP_AREA } from '../utils/rfeLogic';
 import './LaunchPartnerCallout.css';
 
 export function LaunchPartnerCallout() {
@@ -7,17 +6,16 @@ export function LaunchPartnerCallout() {
     <section className="lp-callout" aria-labelledby="lp-callout-title">
       <div className="lp-callout-inner">
         <div className="lp-callout-copy">
-          <h2 id="lp-callout-title" className="lp-callout-kicker">Learn to run the business behind the rig.</h2>
+          <h2 id="lp-callout-title" className="lp-callout-kicker">Considering your first rig?</h2>
           <p className="lp-callout-text">
-            Our team helps you train on the equipment and price jobs under your own name.
-            Individuals and groups {PARTNERSHIP_AREA} can apply for the partnership.
+            Bring us your building plans or an upcoming job. The starter rig partnership includes hands-on training in operation and maintenance.
           </p>
         </div>
         <a
-          href="/#launch-partner"
+          href="/launch-partner"
           className="lp-callout-button button button--primary"
         >
-          Explore the partnership <ArrowUpRight size={16} aria-hidden="true" />
+          Tell us about your projects <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
     </section>

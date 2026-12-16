@@ -1,49 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { ArrowUpRight, Menu, Phone, X } from 'lucide-react';
-import { INSIGHTS_PATH } from '../data/gunCost';
-import { SHORE_POWER_STARTER_RIG } from '../data/equipment';
-import { formatPrice } from '../data/comparisons';
 import { MagneticLink, SelectionIndicator } from '../motion/PointerEffects';
 import { useMediaQuery } from '../motion/SiteMotion';
 import { BrandLogo } from './BrandLogo';
 
-type NavItem = {
-  href: string;
-  label: string;
-  /* Compact wording shown only in the desktop bar so nothing clips;
-     the full label stays in the mobile drawer and the footer. */
-  shortLabel?: string;
-  external?: boolean;
-};
-
-const navigation: NavItem[] = [
-  { href: '#equipment', label: 'Equipment' },
-  { href: '#compare', label: 'Compare' },
-  { href: '#service', label: 'Service & repair' },
-  { href: '#our-story', label: 'Our story' },
-  { href: '#durability', label: 'Durability' },
-  { href: '/#launch-partner', label: 'Business financing partnership', shortLabel: 'Partnership', external: true },
+const navigation = [
+  { href: '/', label: 'Home' },
+  { href: '/#how-it-works', label: 'How it works' },
+  { href: '/equipment', label: 'Equipment' },
+  { href: '/equipment#service', label: 'Service' },
+  { href: '/launch-partner', label: 'Apply' },
 ];
 
-const partnerNavigation: NavItem[] = [
-  { href: '#shore-power-rig', label: 'Starter rig' },
-  { href: '#launch-partner', label: 'Partnership' },
-  { href: '#how-it-works', label: 'How it works' },
-  { href: '#packages', label: 'Packages' },
-  { href: '#partner-faq', label: 'FAQ' },
-  { href: '#partner-application', label: 'Apply' },
-  { href: '/equipment', label: 'Equipment', external: true },
-];
-
-function useActiveNavigation(headerRef: RefObject<HTMLElement | null>, links: NavItem[]) {
+function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
   const [active, setActive] = useState<string>();
 
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
-    const sections = links.flatMap(({ href }) => {
-      const section = document.getElementById(href.slice(1));
+    const sections = navigation.flatMap(({ href }) => {
+      const [path, hash] = href.split('#');
+      if (!hash || path !== window.location.pathname) return [];
+      const section = document.getElementById(hash);
       return section ? [{ href, section }] : [];
     });
     let observer: IntersectionObserver;
@@ -68,22 +47,22 @@ function useActiveNavigation(headerRef: RefObject<HTMLElement | null>, links: Na
       observer.disconnect();
       window.removeEventListener('resize', observe);
     };
-  }, [headerRef, links]);
+  }, [headerRef]);
 
   return active;
 }
 
-export function Header({ page = 'home', equipmentId }: { equipmentId?: string; page?: 'home' | 'insights' | 'comparison' | 'byot' | 'launch-partner' }) {
+export function Header({ page = 'home', equipmentId }: { equipmentId?: string; page?: 'home' | 'insights' | 'comparison' | 'byot' | 'launch-partner' | 'starter' }) {
   const onHome = page === 'home';
-  const onPartner = page === 'launch-partner';
-  const links = onPartner ? partnerNavigation : navigation;
+  const onLanding = page === 'launch-partner' || page === 'starter';
   const quoteHref = page === 'byot' ? '#byot-quote'
     : equipmentId ? '/equipment?equipment=' + equipmentId + '#quote-form'
     : onHome ? '#quote-form' : '/equipment#quote-form';
   const [menuOpen, setMenuOpen] = useState(false);
   const compact = useMediaQuery('(max-width: 72rem)');
   const header = useRef<HTMLElement>(null);
-  const active = useActiveNavigation(header, links);
+  const active = useActiveNavigation(header) ?? (page === 'starter' ? '/' : page === 'launch-partner' ? '/launch-partner'
+    : onHome || page === 'comparison' ? '/equipment' : undefined);
   const menuButton = useRef<HTMLButtonElement>(null);
   const firstMenuLink = useRef<HTMLAnchorElement>(null);
   const closeMenu = () => setMenuOpen(false);
@@ -117,7 +96,7 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
   return (
     <header
       ref={header}
-      className={onPartner ? 'site-header partner-header' : 'site-header'}
+      className={onLanding ? 'site-header partner-header' : 'site-header'}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && menuOpen) {
           closeMenu();
@@ -125,41 +104,24 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
         }
       }}
     >
-      {!onPartner && <a className="lp-announcement" href="/#shore-power-rig">
-        <span className="lp-announcement-label">Shore power starter rig</span>
-        <span className="lp-announcement-pill">{formatPrice(SHORE_POWER_STARTER_RIG.deliveredPrice)} delivered</span>
+      {!onLanding && <a className="lp-announcement" href="/#shore-power-rig">
+        <span className="lp-announcement-label">Explore the starter rig partnership</span>
         <span className="lp-announcement-arrow">→</span>
       </a>}
       <div className="page-shell header-inner">
-        <a className="header-brand" href={onPartner ? '#top' : '/'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>
+        <a className="header-brand" href={page === 'starter' ? '#top' : '/'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>
           <BrandLogo />
         </a>
 
         <nav id="primary-navigation" className="header-nav" aria-label="Primary" data-open={compact && menuOpen} inert={compact && !menuOpen}>
-          {links.map(({ href, label, shortLabel, external }, index) => {
-            const current = onHome || onPartner ? active === href : page === 'comparison' && href === '#compare';
-            const linkHref = external || onHome || onPartner ? href : `/equipment${href}`;
-            return (
-              <a key={href} href={linkHref} ref={index === 0 ? firstMenuLink : undefined} onClick={closeAfterNavigation}
-                aria-current={current ? 'location' : undefined}>
-                {shortLabel ? (
-                  <>
-                    <span className="header-nav-label--full">{label}</span>
-                    <span className="header-nav-label--compact">{shortLabel}</span>
-                  </>
-                ) : (
-                  label
-                )}
-                {current && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
-              </a>
-            );
-          })}
-          {!onPartner && <>
-            <a href="/byot" aria-current={page === 'byot' ? 'page' : undefined} onClick={closeAfterNavigation}>Rig packages</a>
-            <a href={INSIGHTS_PATH} onClick={closeAfterNavigation} aria-current={page === 'insights' ? 'location' : undefined}>
-              Insights
-              {page === 'insights' && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
+          {navigation.map(({ href, label }, index) => (
+            <a key={href} href={page === 'launch-partner' && href === '/launch-partner' ? '#partner-application' : href} ref={index === 0 ? firstMenuLink : undefined} onClick={closeAfterNavigation}
+              aria-current={active === href ? 'location' : undefined}>
+              {label}
+              {active === href && <SelectionIndicator id="active-navigation" className="header-nav-indicator" />}
             </a>
+          ))}
+          {!onLanding && <>
             <a
               className="header-nav-quote"
               href={quoteHref}
@@ -171,7 +133,7 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
         </nav>
 
         <div className="header-actions">
-          {onPartner ? (
+          {onLanding ? (
             <a className="partner-phone" href="tel:2604149691" aria-label="Call RFE at 260-414-9691" onClick={closeMenu}>
               <Phone size={17} aria-hidden="true" /> <span>260-414-9691</span>
             </a>
