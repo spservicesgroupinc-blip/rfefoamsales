@@ -72,24 +72,38 @@
 .launch-partner .button:disabled { cursor: wait; opacity: .65; }
 .lp-apply { background: var(--paper-shade); }
 
-/* Fade the edge of the photo into the page behind the introduction. */
-.lp-hero {
-  position: relative;
-  background: var(--paper);
-}
+/* Keep the offer next to the longer shop introduction on wide screens. */
 .lp-hero-inner {
-  display: flex;
-  align-items: center;
-  min-height: clamp(32rem, 45vw, 43rem);
-  padding-block: clamp(3rem, 5vw, 5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 3.6vw, 4rem);
 }
-.lp-intro { position: relative; width: min(44%, 36rem); }
+.lp-intro {
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: center;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.18vw, 1.1rem);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+.lp-intro p { margin-top: 1rem; }
+.lp-intro .lp-promise {
+  color: var(--oxide);
+  font-size: 1.13em;
+  line-height: 1.45;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.lp-hero-offer { grid-column: 2; }
 .lp-hero .lp-actions { gap: .6rem 1.25rem; }
 .lp-hero .lp-more { color: var(--oxide); }
 .lp-hero h1 {
-  max-width: 18ch;
-  font-size: clamp(2.5rem, 4.1vw, 4.25rem);
+  font-size: clamp(1.95rem, 3.38vw, 3.1rem);
+  color: var(--ink);
 }
+.lp-hero h1 span { display: block; }
 .lp-lead {
   max-width: 29rem;
   margin: 1.25rem 0 1.8rem;
@@ -100,17 +114,19 @@
 }
 .lp-invitation svg { color: var(--oxide); }
 .lp-hero-photo {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 55.5%;
+  position: relative;
+  min-height: 20rem;
 }
 .lp-hero-image {
+  position: absolute;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 55% 50%;
-  mask-image: linear-gradient(to right, transparent, #000 18%);
+  object-position: 50% 44%;
+  border-radius: var(--radius-panel);
+  mask-image: linear-gradient(to bottom, #000 87%, transparent);
 }
+.lp-hero .lp-price { max-width: none; margin: 1rem 0 1.35rem; }
 .lp-starter-price {
   margin-top: 1.25rem;
   font-size: clamp(2rem, 3vw, 3rem);
@@ -248,15 +264,15 @@
   .lp-hero .button { padding-inline: 1rem; gap: .75rem; }
 }
 @container (max-width: 56rem) {
-  .lp-hero-photo { position: static; width: 100%; }
+  .lp-hero-inner { display: block; padding-block: 0 2.5rem; }
+  .lp-hero-photo { min-height: 0; margin: 0 calc(-1 * var(--page-gutter)) 1rem; }
   .lp-hero-image {
+    position: static;
     height: clamp(12rem, 53vw, 23rem);
-    object-position: 50% 43%;
-    mask-image: linear-gradient(to bottom, #000 85%, transparent);
+    border-radius: 0;
   }
-  .lp-hero-inner { min-height: 0; padding-block: .8rem 2.5rem; }
-  .lp-intro, .lp-invitation { width: 100%; }
-  .lp-hero h1 { font-size: clamp(2.15rem, 8.3vw, 3.25rem); max-width: 20ch; }
+  .lp-hero h1 { font-size: clamp(1.42rem, 6.92vw, 2.85rem); }
+  .lp-hero .lp-price { margin-top: 1.5rem; }
   .lp-training, .lp-call { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .lp-call, .lp-hero-inner, .lp-training { max-width: 42rem; }
   .lp-projects .page-shell { max-width: 42rem; }

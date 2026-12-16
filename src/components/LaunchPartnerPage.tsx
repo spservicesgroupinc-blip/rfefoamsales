@@ -47,16 +47,24 @@ function ApplyLink() {
 function ProjectIntro() {
   return (
     <section className="lp-hero" id="shore-power-rig" aria-labelledby="lp-hero-title">
-      <figure className="lp-hero-photo">
-        <img className="lp-hero-image" src="/assets/partnership-handoff.jpg?v=bd57378c"
-          alt="Illustration of two people shaking hands beside a spray foam rig at the shop"
-          width={2336} height={1752} fetchPriority="high" />
-      </figure>
       <div className="page-shell lp-hero-inner">
+        <figure className="lp-hero-photo">
+          <img className="lp-hero-image" src="/assets/partnership-handoff.jpg?v=bd57378c"
+            alt="Illustration of two people shaking hands beside a spray foam rig at the shop"
+            width={2336} height={1752} fetchPriority="high" />
+        </figure>
         <div className="lp-intro">
-          <p className="lp-kicker">Spray foam equipment, training and support</p>
-          <h1 id="lp-hero-title">If we sell it to you, we teach you to run it.</h1>
-          <p className="lp-lead">A spray foam rig is a big investment. We’ll help you decide what you need and what can wait. When you’re out on a job and need help, call the same shop that got you started.</p>
+          <h1 id="lp-hero-title">
+            <span>Straightforward Equipment.</span>{' '}
+            <span>Hands-On Training.</span>{' '}
+            <span>Full Shop Backing.</span>
+          </h1>
+          <p className="lp-promise"><em>We build your rig. We teach you to run it. We stock the parts. We answer when you call.</em></p>
+          <p>Buying a spray foam rig shouldn’t feel like a gamble, and paying a fortune for a corporate logo won’t teach you how to spray. It’s easy to overspend in the wrong places, which is why we cut out the corporate markup and help you spec exactly what you need to profit right now—skipping the fluff that can wait.</p>
+          <p>We build straightforward, serviceable rigs you can actually understand. Most jobsite downtime happens because nobody showed the operator how the system really works—not because of the badge on the frame. That’s why we don’t just hand over the keys. Our shop is dedicated to making sure you know exactly how to operate and maintain what you buy.</p>
+          <p>And when you’re out in the field and something acts up, you aren’t calling a random 1-800 number. You call the exact same shop that built your rig and trained you on it. We keep replacement parts right on our shelves and run a full in-house repair facility ready to fix or rebuild whatever wears out.</p>
+        </div>
+        <div className="lp-hero-offer">
           <StarterPrice />
           <div className="lp-actions">
             <a className="button button--primary" href="tel:2604149691">
