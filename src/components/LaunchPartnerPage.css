@@ -84,8 +84,10 @@
   padding-block: clamp(3rem, 5vw, 5rem);
 }
 .lp-intro { position: relative; width: min(44%, 36rem); }
+.lp-hero .lp-actions { gap: .6rem 1.25rem; }
+.lp-hero .lp-more { color: var(--oxide); }
 .lp-hero h1 {
-  max-width: 16ch;
+  max-width: 18ch;
   font-size: clamp(2.5rem, 4.1vw, 4.25rem);
 }
 .lp-lead {
@@ -139,6 +141,8 @@
 .lp-audiences article:first-child img { object-position: center 65%; }
 .lp-audiences h3, .lp-training h3 { font-size: clamp(1.25rem, 1.65vw, 1.55rem); letter-spacing: -.025em; }
 .lp-audiences p, .lp-training li p { margin-top: .65rem; color: var(--muted); text-wrap: pretty; }
+.lp-training { border-top: 1px solid var(--line); }
+.lp-training h2 { font-size: clamp(1.9rem, 3.1vw, 3rem); }
 .lp-training, .lp-call {
   display: grid;
   align-items: start;
@@ -274,6 +278,8 @@
   .lp-panel { padding: 1.4rem 1rem; }
 }
 @container (max-width: 36rem) {
+  .lp-hero .lp-actions { gap: .25rem; }
+  .lp-hero .lp-more { width: 100%; justify-content: center; }
   .lp-summary dl > div, .lp-contact { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
   .lp-contact { gap: 1rem; }
   .lp-reference { font-size: .8rem; }

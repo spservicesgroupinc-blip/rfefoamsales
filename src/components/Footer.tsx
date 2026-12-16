@@ -11,14 +11,14 @@ export function Footer({ awayFromHome = false, byot = false }: { awayFromHome?: 
         <div className="footer-content">
           <div className="footer-identity">
             <div className="footer-logo"><BrandLogo /></div>
-            <p>Putting spray foam business ownership within reach, one independent contractor at a time.</p>
+            <p>Help choosing your equipment, training to run it and a shop to call when you need a hand.</p>
           </div>
           <nav className="footer-nav" aria-label="Footer">
             <a href={`${home}#equipment`}>Equipment</a>
             <a href={`${home}#compare`}>Compare</a>
             <a href="/byot">Rig packages</a>
             <a href="/#shore-power-rig">Starter rig</a>
-            <a href="/launch-partner">Apply</a>
+            <a href="/launch-partner">Rig application</a>
             <a href={INSIGHTS_PATH}>Insights</a>
             <a href={`${home}#our-story`}>Our story</a>
             <a href={`${home}#service`}>Service &amp; repair</a>

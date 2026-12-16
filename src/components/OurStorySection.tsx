@@ -112,9 +112,9 @@ export function OurStorySection() {
               customer waiting. I needed someone who knew the machine and could help me find the right part.
             </p>
             <p className="section-intro">
-              That’s the kind of shop we built at RFE. Our team of veteran spray foam business owners
-              will talk through the jobs you take on, explain what equipment you need and put the price
-              in writing. When you need parts or repairs, you call the same family-owned shop.
+              That’s the kind of shop we built at RFE. We’ll explain which equipment fits your work,
+              teach you how to operate and maintain it, and help you figure out what’s wrong when
+              something stops working. You call the same family-owned shop for parts and repairs.
             </p>
             <p className="story-signature">— Ryan Russell <span>(Owner)</span></p>
           </div>

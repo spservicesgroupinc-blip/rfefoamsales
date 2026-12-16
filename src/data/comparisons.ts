@@ -117,7 +117,6 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
     rfe: {
       name: 'RFE RH500 Hydraulic Machine',
       model: 'RH500-HYD',
-      image: '/assets/compare/rfe-rh500.jpg',
       imageAlt: 'RFE RH500 hydraulic proportioner with touchscreen control panel and dual pressure gauges',
     },
     competitor: {
@@ -290,7 +289,7 @@ export const COMPARISONS: Comparison[] = comparisonDetails.map(item => {
   return {
     ...item,
     equipmentId: equipment.id,
-    rfe: { ...item.rfe, price },
+    rfe: { ...item.rfe, image: item.rfe.image ?? equipment.image, price },
     savings: price == null ? undefined : item.competitor.price - price,
     savingsPercent: price == null ? undefined : percentBelow(price, item.competitor.price),
     specs: [

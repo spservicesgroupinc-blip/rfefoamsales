@@ -36,10 +36,10 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
         <section className="compare-hero">
           <div className="page-shell">
             <div className="compare-hero-actions">
-              <button className="button button--outline-light" type="button" onClick={onNavigateHome}>
+              <button className="button button--outline" type="button" onClick={onNavigateHome}>
                 <ArrowLeft size={16} aria-hidden="true" /> All comparisons
               </button>
-              <a className="button button--outline-light" href="#comparison-specs">
+              <a className="button button--outline" href="#comparison-specs">
                 Jump to specs <ArrowDown size={16} aria-hidden="true" />
               </a>
             </div>

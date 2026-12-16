@@ -33,7 +33,7 @@ function StarterPrice() {
   return (
     <div className="lp-price">
       <p className="lp-starter-price">{formatPrice(rig.upfrontPrice)} <span>upfront</span></p>
-      <p><strong>Base shore-power equipment and rig assembly only.</strong> Partnership costs are additional. We’ll review them with you before you commit.</p>
+      <p><strong>Equipment and assembly for the base shore-power rig only.</strong> Partnership costs are additional. We’ll review them with you before you commit.</p>
     </div>
   );
 }
@@ -54,11 +54,16 @@ function ProjectIntro() {
       </figure>
       <div className="page-shell lp-hero-inner">
         <div className="lp-intro">
-          <p className="lp-kicker">Spray foam starter rig partnership</p>
-          <h1 id="lp-hero-title">Your first customer might be you.</h1>
-          <p className="lp-lead">Insulating your own buildings or starting a spray foam business? We build your rig and teach you how to run it, maintain it and work through problems.</p>
+          <p className="lp-kicker">Spray foam equipment, training and support</p>
+          <h1 id="lp-hero-title">If we sell it to you, we teach you to run it.</h1>
+          <p className="lp-lead">A spray foam rig is a big investment. We’ll help you decide what you need and what can wait. When you’re out on a job and need help, call the same shop that got you started.</p>
           <StarterPrice />
-          <ApplyLink />
+          <div className="lp-actions">
+            <a className="button button--primary" href="tel:2604149691">
+              <Phone size={18} aria-hidden="true" /> Talk to the shop
+            </a>
+            <a className="lp-more" href="/launch-partner">Starter rig application <ArrowUpRight size={17} aria-hidden="true" /></a>
+          </div>
         </div>
       </div>
     </section>
@@ -69,7 +74,7 @@ function ProjectExamples() {
   return (
     <section className="lp-projects" aria-labelledby="projects-title">
       <div className="page-shell lp-block">
-        <h2 id="projects-title">Start with the work you have.</h2>
+        <h2 id="projects-title">What are you planning to spray?</h2>
         <div className="lp-audiences">
           {audiences.map(({ title, photo, alt, text }) => (
             <article key={title}>
@@ -89,34 +94,48 @@ function HowItWorks() {
     <section id="how-it-works" aria-labelledby="training-title">
       <div className="page-shell lp-block lp-training">
         <div>
-          <p className="lp-kicker">How it works</p>
-          <h2 id="training-title">Learn from experienced spray foam operators.</h2>
-          <p className="lp-lead">We’ve owned spray foam businesses. We know what it’s like to have a crew waiting while you figure out why the rig stopped spraying. That’s why we train every partner to troubleshoot their own equipment.</p>
+          <p className="lp-kicker">How we work with you</p>
+          <h2 id="training-title">We’ve stood beside a rig that won’t spray.</h2>
+          <p className="lp-lead">We’ve run spray foam businesses. We know what it costs to have a crew waiting and a customer counting on you. That’s why we spend time teaching you how your equipment works.</p>
         </div>
         <ol>
-          <li><h3>Talk through your first project</h3><p>Apply with a job or building in mind. We review each location individually and use the interview to discuss power, equipment, training and costs.</p></li>
-          <li><h3>Train on your equipment</h3><p>Practice setup, operation and shutdown with our team. Get hands-on experience with routine maintenance and troubleshooting.</p></li>
-          <li><h3>Estimate the job</h3><p>Learn to estimate foam and crew time. If you’re taking on customers, we’ll help you price a bid and plan how to get your business started.</p></li>
+          <li>
+            <h3>Before you spend a dollar</h3>
+            <p>Tell us what you’re spraying, what power you have and what you already own. We’ll explain your options and put the cost in writing.</p>
+          </li>
+          <li>
+            <h3>When you take the controls</h3>
+            <p>We teach you to operate and maintain the equipment you buy. With a starter rig, you practice setup, spraying, shutdown and troubleshooting alongside our team.</p>
+          </li>
+          <li>
+            <h3>When something goes wrong</h3>
+            <p>Call our shop and tell us what the machine is doing. We’ll help you narrow down the problem, find the right part or arrange a repair.</p>
+          </li>
         </ol>
       </div>
-      <div className="lp-closing" id="why-rfe">
-        <div className="page-shell">
-          <div>
-            <h2>Let’s talk about your first job.</h2>
-            <p>I started RFE because I believe owning a spray foam business should be within reach again. Bring me your plans and let’s see what you need.</p>
-            <p className="lp-signoff">Ryan Russell, owner of RFE Foam Equipment</p>
-          </div>
-          <ApplyLink />
-        </div>
-      </div>
     </section>
+  );
+}
+
+function OwnerMessage() {
+  return (
+    <div className="lp-closing" id="why-rfe">
+      <div className="page-shell">
+        <div>
+          <h2>What your money should buy.</h2>
+          <p>Writing a big check to a corporation won’t teach you how to run a spray foam rig. I started RFE because I believe the people who sell you the equipment owe you the time to teach you and the support to keep you working.</p>
+          <p className="lp-signoff">Ryan Russell, owner of RFE Foam Equipment</p>
+        </div>
+        <ApplyLink />
+      </div>
+    </div>
   );
 }
 
 function injectSeoMetadata(partnership: boolean) {
   const title = partnership ? 'Apply for the Starter Rig Partnership | RFE' : document.title;
   const description = partnership
-    ? 'Tell RFE about your buildings or upcoming jobs. We review each project and location individually for our starter rig partnership.'
+    ? 'Tell us about your first project. We’ll discuss the equipment, hands-on training and support that fit your work.'
     : document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
   document.title = title;
 
@@ -163,7 +182,14 @@ function injectSeoMetadata(partnership: boolean) {
 
 export function StarterRigPage() {
   useEffect(() => injectSeoMetadata(false), []);
-  return <div className="launch-partner"><ProjectIntro /><ProjectExamples /><HowItWorks /></div>;
+  return (
+    <div className="launch-partner">
+      <ProjectIntro />
+      <HowItWorks />
+      <ProjectExamples />
+      <OwnerMessage />
+    </div>
+  );
 }
 
 export function LaunchPartnerPage() {
@@ -174,7 +200,7 @@ export function LaunchPartnerPage() {
         <div className="lp-invitation">
           <p className="lp-kicker">Starter rig partnership application</p>
           <h1 id="lp-apply-title">Tell us about your projects.</h1>
-          <p>We review each project and location individually. If it looks like a fit, we’ll invite you to an interview to discuss training and written terms.</p>
+          <p>Tell us what you want to spray and where you’d like help. We review each application individually. The interview covers your equipment, hands-on training and costs before you commit.</p>
           <StarterPrice />
           <details>
             <summary>What’s in the base rig?</summary>

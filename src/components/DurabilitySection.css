@@ -1,9 +1,8 @@
 .durability-section {
-  --focus-color: var(--brand-gold);
-  --section-accent: var(--brand-gold);
-  --section-muted: #c9c0b5;
-  background: radial-gradient(ellipse at 12% 84%, #2b2119 0%, transparent 52%), var(--ink);
-  color: #f8f4ed;
+  --section-accent: var(--focus-color);
+  --section-muted: var(--muted);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .durability-layout {
@@ -17,7 +16,7 @@
 }
 
 .durability-heading .section-title span {
-  color: var(--brand-gold);
+  color: var(--focus-color);
 }
 
 .durability-visual {
@@ -48,11 +47,11 @@
 
 .durability-details {
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-  border-top: 1px solid #51463c;
+  border-top: 1px solid var(--line);
 }
 
 .durability-details details {
-  border-bottom: 1px solid #51463c;
+  border-bottom: 1px solid var(--line);
 }
 
 .durability-details summary {
@@ -71,11 +70,11 @@
 }
 
 .durability-details summary:hover .durability-disclosure {
-  border-color: var(--brand-gold);
+  border-color: var(--focus-color);
 }
 
 .durability-details summary:focus-visible {
-  outline: 2px solid var(--brand-gold);
+  outline: 2px solid var(--focus-color);
   outline-offset: 4px;
 }
 
@@ -90,7 +89,7 @@
 
 .durability-row-metric {
   margin-top: 0.3125rem;
-  color: #e4b861;
+  color: var(--focus-color);
   font: 500 0.6875rem / 1.3 var(--font-mono);
   letter-spacing: 0.055em;
 
@@ -102,9 +101,9 @@
   width: 2rem;
   height: 2rem;
   place-items: center;
-  border: 1px solid #675543;
+  border: 1px solid #c7bfb4;
   border-radius: 50%;
-  color: var(--brand-gold);
+  color: var(--focus-color);
 }
 
 .durability-disclosure .durability-minus,
@@ -181,7 +180,7 @@
 
   .durability-disclosure {
     border: 0;
-    background: #ffffff0d;
+    background: transparent;
   }
 
   .durability-detail-text {

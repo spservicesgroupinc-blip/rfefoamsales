@@ -38,7 +38,6 @@ export default function ByotPage() {
             truck or trailer.
           </h1>
           <p>
-            Turn your truck or trailer into a spray foam rig from <strong>{byotStartingPrice}</strong>.
             We’ll check the fit with you, then install the system at our shop or ship it on a skid.
           </p>
           <a className="button button--primary" href="#byot-packages">
@@ -58,7 +57,7 @@ export default function ByotPage() {
         </div>
         <p className="byot-mode-note" aria-live="polite">
           {configuration === 'hardware' ? 'Use your existing rig. Installation is quoted separately.'
-            : configuration === 'byot' ? 'Use your vehicle. Choose shop installation or a shipped skid.'
+            : configuration === 'byot' ? <>From <strong>{byotStartingPrice}</strong> with your vehicle. Choose shop installation or a shipped skid. Tax, freight and optional prep are extra.</>
             : 'RFE supplies the trailer. We’ll quote your custom build based on the equipment and power setup you choose.'}
         </p>
         <div className="byot-rigs">
@@ -88,9 +87,6 @@ export default function ByotPage() {
             </article>
           ))}
         </div>
-        <p className="byot-fine">{configuration === 'byot'
-          ? 'The bring-your-own starting price excludes tax, freight and optional trailer prep.'
-          : 'Request a written quote for this configuration. The bring-your-own starting price applies only when we equip your vehicle.'}</p>
       </section>
       {configuration === 'byot' && <section className="byot-install page-shell">
         <h2>Two ways to install.</h2>

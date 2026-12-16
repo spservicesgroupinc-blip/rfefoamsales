@@ -6,9 +6,9 @@ export function LaunchPartnerCallout() {
     <section className="lp-callout" aria-labelledby="lp-callout-title">
       <div className="lp-callout-inner">
         <div className="lp-callout-copy">
-          <h2 id="lp-callout-title" className="lp-callout-kicker">Considering your first rig?</h2>
+          <h2 id="lp-callout-title" className="lp-callout-kicker">Buying your first rig? Learn on it with us.</h2>
           <p className="lp-callout-text">
-            Bring us your building plans or an upcoming job. The starter rig partnership includes hands-on training in operation and maintenance.
+            You’ll practice setup, spraying and shutdown with our team. We’ll also show you how to spot common problems and keep your rig working.
           </p>
         </div>
         <a

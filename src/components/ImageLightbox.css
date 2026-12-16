@@ -3,7 +3,6 @@
 }
 
 .image-lightbox {
-  --focus-color: var(--brand-gold);
   position: fixed;
   inset: 0;
   width: min(64rem, calc(100% - 2rem));
@@ -13,16 +12,16 @@
   padding: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  border: 1px solid #48403a;
+  border: 1px solid var(--line);
   border-radius: var(--radius-panel);
-  color: #f9f5ee;
-  background: #181512;
-  color-scheme: dark;
-  box-shadow: 0 22px 80px #0009;
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+  box-shadow: 0 22px 80px #2c1b0e33;
 }
 
 .image-lightbox::backdrop {
-  background: #0b0808c9;
+  background: #231c1566;
   backdrop-filter: blur(4px);
 }
 
@@ -32,13 +31,13 @@
   justify-content: space-between;
   gap: .75rem;
   padding: clamp(1rem, 3vw, 1.5rem);
-  border-bottom: 1px solid #fff2;
-  background: #181512;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .image-lightbox__eyebrow {
   margin: 0 0 .375rem;
-  color: var(--brand-gold);
+  color: var(--focus-color);
   font: 500 .6875rem / 1.4 var(--font-mono);
   letter-spacing: .07em;
 
@@ -58,15 +57,15 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid #fff3;
+  border: 1px solid #c7bfb4;
   border-radius: var(--radius-control);
-  color: #fff;
+  color: var(--ink);
   background: transparent;
   cursor: pointer;
 }
 
 .image-lightbox__close:hover {
-  background: #fff2;
+  background: var(--line);
 }
 
 .image-lightbox__stage {
@@ -74,7 +73,7 @@
   place-items: center;
   min-height: min(52dvh, 26rem);
   padding: clamp(.75rem, 3vw, 1.75rem);
-  background: radial-gradient(ellipse at 50% 35%, #2b251f 0%, #181512 78%);
+  background: #fffdf9;
 }
 
 .image-lightbox__image {
@@ -90,18 +89,18 @@
   justify-content: flex-end;
   gap: .625rem;
   padding: 1rem clamp(1rem, 3vw, 1.5rem);
-  border-top: 1px solid #fff2;
-  background: #181512;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .image-lightbox .button--outline {
-  color: #f9f5ee;
-  border-color: #fff5;
+  color: var(--ink);
+  border-color: #968c80;
 }
 
 .image-lightbox .button--outline:hover {
-  color: #fff;
-  background: #fff2;
+  color: var(--ink);
+  background: var(--line);
 }
 
 @media (max-width: 36rem) {

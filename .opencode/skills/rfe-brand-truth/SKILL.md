@@ -57,7 +57,7 @@ Never invent prices, specs, warranties, APRs, SLAs or testimonials. Use [REQUEST
 
 **Founder Story (LIVE):** Nearly 20 years in the spray foam business, personally running and wrench-testing all major equipment brands — founded RFE as a direct family-owned shop so independent business owners get straightforward pricing, honest setup guidance, and direct parts & repair support without corporate markups. Signed on-page: **— Ryan Russell (Owner)**.
 
-**Partnership voice (owner-approved December 16, 2026).** “Your first customer might be you.” Speak to farmers and property owners, existing contractors and aspiring business owners. Lead with a building or job they already have or expect to take on. RFE trains every starter rig partner. Explain what operators learn and how the team works through equipment problems. Keep Ryan’s personal experience attributed to him.
+**Buyer support (owner direction, December 16, 2026).** “If we sell it to you, we teach you to run it.” Lead with helping every buyer choose equipment, understand how to operate and maintain it and reach the shop for troubleshooting, parts and repairs. Keep hands-on rig training and business mentoring specific to the starter rig partnership. Show dedication through concrete examples. Avoid exclusivity claims, recruitment pitches, limited slots, geographic cutoffs and guarantees of success. Keep Ryan’s personal experience attributed to him.
 
 **Brand direction (owner-approved December 13, 2026).** “We believe owning a spray foam business should be within reach again.” RFE works toward that goal one independent contractor at a time. Preserve the logo tagline. Use the mission in the homepage story and show how it works throughout the site, app and customer communications.
 

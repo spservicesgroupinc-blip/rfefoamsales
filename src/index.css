@@ -57,21 +57,27 @@ img {
   max-width: 100%;
 }
 
+/* Keep the mask aligned with the subject in every contain-sized product view. */
+img[src$="/rh500_9e7f2b98.jpg"] {
+  object-fit: contain;
+  mask: url('/assets/landing/rh500-mask.svg') center / contain no-repeat;
+}
+
 .image-fallback {
   display: grid;
   place-content: center;
   justify-items: center;
   gap: 0.6rem;
   padding: 1rem;
-  color: #f8f3ec;
-  background: #26211d;
+  color: var(--ink);
+  background: var(--paper);
   font: 700 1.15rem / 1.15 var(--font-display);
   text-align: center;
 
 }
 
 .image-fallback svg {
-  color: var(--brand-gold);
+  color: var(--focus-color);
 }
 
 :where(a, button, input, select, textarea, summary):focus-visible {

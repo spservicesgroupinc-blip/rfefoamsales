@@ -87,12 +87,8 @@
   min-height: 0;
   aspect-ratio: 4 / 2.6;
   overflow: hidden;
-  background: radial-gradient(ellipse at 52% 31%, #fbf9f4 10%, #e7e0d4 100%);
+  background: var(--paper-shade);
   perspective: 750px;
-}
-
-.equipment-visual[data-category="proportioners"] {
-  background: radial-gradient(ellipse at 52% 31%, #f4eee4, #e7e0d4);
 }
 
 .equipment-visual__image {
@@ -157,6 +153,9 @@
   max-width: 88%;
   max-height: 92%;
   mix-blend-mode: multiply;
+}
+
+.equipment-visual img[src$="rfe-r10-air-machine.jpg"] {
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 
@@ -315,7 +314,6 @@
 }
 
 .equipment-dialog {
-  --focus-color: var(--brand-gold);
   position: fixed;
   inset: 0;
   width: min(60rem, calc(100% - 2rem));
@@ -325,16 +323,16 @@
   padding: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  border: 1px solid #48403a;
-  border-radius: 8px;
-  color: #f9f5ee;
-  background: #181512;
-  color-scheme: dark;
-  box-shadow: 0 22px 80px #0009;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+  box-shadow: 0 22px 80px #2c1b0e33;
 }
 
 .equipment-dialog::backdrop {
-  background: #0b0808c9;
+  background: #231c1566;
   backdrop-filter: blur(4px);
 }
 
@@ -347,13 +345,13 @@
   justify-content: space-between;
   gap: .75rem;
   padding: clamp(1rem, 3vw, 1.75rem);
-  border-bottom: 1px solid #fff2;
-  background: #181512;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .equipment-dialog__model {
   margin: 0 0 .375rem;
-  color: var(--brand-gold);
+  color: var(--focus-color);
   font: 500 .6875rem / 1.4 var(--font-mono);
   letter-spacing: .07em;
 
@@ -373,15 +371,15 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid #fff3;
+  border: 1px solid #c7bfb4;
   border-radius: var(--radius-control);
-  color: #fff;
+  color: var(--ink);
   background: transparent;
   cursor: pointer;
 }
 
 .equipment-dialog__close:hover {
-  background: #fff2;
+  background: var(--line);
 }
 
 .equipment-dialog__body {
@@ -404,27 +402,27 @@
 .equipment-dialog__summary,
 .equipment-dialog__features p {
   margin: 0;
-  color: #d8d0c7;
+  color: var(--muted);
   font-size: .875rem;
   line-height: 1.55;
 }
 
 .equipment-dialog__specs {
   margin: 0;
-  border-color: #fff2;
+  border-color: var(--line);
 }
 
 .equipment-dialog__specs dt {
-  color: #c6bcb2;
+  color: var(--muted);
 }
 
 .equipment-dialog__specs dd {
-  color: #f9f5ee;
+  color: var(--ink);
 }
 
 .equipment-dialog__features h3 {
   margin: 0 0 .5rem;
-  color: var(--brand-gold);
+  color: var(--focus-color);
   font: 500 .75rem / 1.4 var(--font-mono);
   letter-spacing: .08em;
 
@@ -436,7 +434,7 @@
   margin: .75rem 0 0;
   padding: 0;
   list-style: none;
-  color: #eee6dc;
+  color: var(--ink);
   font-size: .8125rem;
 }
 
@@ -448,7 +446,7 @@
 
 .equipment-dialog__features svg {
   flex: none;
-  color: var(--brand-gold);
+  color: var(--focus-color);
 }
 
 .equipment-dialog__actions {
@@ -460,18 +458,18 @@
   justify-content: flex-end;
   gap: .625rem;
   padding: 1rem clamp(1rem, 3vw, 1.75rem);
-  border-top: 1px solid #fff2;
-  background: #181512;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .equipment-dialog .equipment-dialog__service {
-  color: #f9f5ee;
-  border-color: #fff5;
+  color: var(--ink);
+  border-color: #968c80;
 }
 
 .equipment-dialog .equipment-dialog__service:hover {
-  color: #fff;
-  background: #fff2;
+  color: var(--ink);
+  background: var(--line);
 }
 
 @media (min-width: 46rem) {

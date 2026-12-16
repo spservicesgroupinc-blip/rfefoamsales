@@ -10,7 +10,7 @@ const navigation = [
   { href: '/#how-it-works', label: 'How it works' },
   { href: '/equipment', label: 'Equipment' },
   { href: '/equipment#service', label: 'Service' },
-  { href: '/launch-partner', label: 'Apply' },
+  { href: '/launch-partner', label: 'Starter rig' },
 ];
 
 function useActiveNavigation(headerRef: RefObject<HTMLElement | null>) {
@@ -104,8 +104,8 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
         }
       }}
     >
-      {!onLanding && <a className="lp-announcement" href="/#shore-power-rig">
-        <span className="lp-announcement-label">Explore the starter rig partnership</span>
+      {!onLanding && <a className="lp-announcement" href="/#how-it-works">
+        <span className="lp-announcement-label">Training and support from RFE</span>
         <span className="lp-announcement-arrow">→</span>
       </a>}
       <div className="page-shell header-inner">

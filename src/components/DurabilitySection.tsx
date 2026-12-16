@@ -53,7 +53,7 @@ export function DurabilitySection() {
             ))}
           </div>
 
-          <a className="button button--outline-light" href="#service-form">
+          <a className="button button--outline" href="#service-form">
             Request service <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </div>
