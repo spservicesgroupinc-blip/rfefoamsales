@@ -1,3 +1,44 @@
+/* Static Latin faces from @fontsource/public-sans 5.3.1, SIL OFL 1.1. */
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/public-sans/public-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/public-sans/public-sans-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/public-sans/public-sans-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+  src: url("/fonts/public-sans/public-sans-latin-600-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/public-sans/public-sans-latin-700-normal.woff2") format("woff2");
+}
+
 :root {
   --font-display: var(--font-sans);
   --font-sans: "Public Sans", system-ui, sans-serif;

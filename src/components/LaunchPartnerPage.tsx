@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { ArrowUpRight, Phone } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Phone } from 'lucide-react';
+import { useMediaQuery } from '../motion/SiteMotion';
 import { PartnerApplicationForm } from './PartnerApplicationForm';
 import { formatPrice } from '../data/comparisons';
 import { SHORE_POWER_STARTER_RIG as rig } from '../data/equipment';
@@ -44,7 +45,18 @@ function ApplyLink() {
   </a>;
 }
 
+function ShopStory() {
+  return (
+    <>
+      <p>Buying a spray foam rig shouldn’t feel like a gamble, and paying a fortune for a corporate logo won’t teach you how to spray. It’s easy to overspend in the wrong places, which is why we cut out the corporate markup and help you spec exactly what you need to profit right now—skipping the fluff that can wait.</p>
+      <p>We build straightforward, serviceable rigs you can actually understand. Most jobsite downtime happens because nobody showed the operator how the system really works—not because of the badge on the frame. That’s why we don’t just hand over the keys. Our shop is dedicated to making sure you know exactly how to operate and maintain what you buy.</p>
+      <p>And when you’re out in the field and something acts up, you aren’t calling a random 1-800 number. You call the exact same shop that built your rig and trained you on it. We keep replacement parts right on our shelves and run a full in-house repair facility ready to fix or rebuild whatever wears out.</p>
+    </>
+  );
+}
+
 function ProjectIntro() {
+  const compact = useMediaQuery('(max-width: 56rem)');
   return (
     <section className="lp-hero" id="shore-power-rig" aria-labelledby="lp-hero-title">
       <div className="page-shell lp-hero-inner">
@@ -59,10 +71,8 @@ function ProjectIntro() {
             <span>Hands-On Training.</span>{' '}
             <span>Full Shop Backing.</span>
           </h1>
-          <p className="lp-promise"><em>We build your rig. We teach you to run it. We stock the parts. We answer when you call.</em></p>
-          <p>Buying a spray foam rig shouldn’t feel like a gamble, and paying a fortune for a corporate logo won’t teach you how to spray. It’s easy to overspend in the wrong places, which is why we cut out the corporate markup and help you spec exactly what you need to profit right now—skipping the fluff that can wait.</p>
-          <p>We build straightforward, serviceable rigs you can actually understand. Most jobsite downtime happens because nobody showed the operator how the system really works—not because of the badge on the frame. That’s why we don’t just hand over the keys. Our shop is dedicated to making sure you know exactly how to operate and maintain what you buy.</p>
-          <p>And when you’re out in the field and something acts up, you aren’t calling a random 1-800 number. You call the exact same shop that built your rig and trained you on it. We keep replacement parts right on our shelves and run a full in-house repair facility ready to fix or rebuild whatever wears out.</p>
+          <p className="lp-promise"><em><span>We build your rig. We teach you to run it.</span>{' '}<span>We stock the parts. We answer when you call.</span></em></p>
+          {!compact && <ShopStory />}
         </div>
         <div className="lp-hero-offer">
           <StarterPrice />
@@ -73,6 +83,12 @@ function ProjectIntro() {
             <a className="lp-more" href="/launch-partner">Starter rig application <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
+        {compact && (
+          <details className="lp-shop-story">
+            <summary>Why buy from RFE? <ChevronDown size={20} aria-hidden="true" /></summary>
+            <ShopStory />
+          </details>
+        )}
       </div>
     </section>
   );

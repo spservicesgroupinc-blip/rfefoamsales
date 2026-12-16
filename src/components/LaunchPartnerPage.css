@@ -263,37 +263,119 @@
   .lp-panel { padding: 1.45rem; }
   .lp-hero .button { padding-inline: 1rem; gap: .75rem; }
 }
+/* Make the shop number available even when the navigation is closed. */
+@media (max-width: 56rem) {
+  :root:has(.partner-header) { --header-height: 3.875rem; }
+  .partner-header .menu-toggle { width: 3rem; height: 3rem; }
+  .partner-header .menu-toggle svg { width: 1.375rem; height: 1.375rem; }
+  .partner-phone {
+    min-height: 3rem;
+    min-width: 3rem;
+    gap: .45rem;
+    white-space: nowrap;
+    font-size: .9rem;
+  }
+  .partner-header .header-nav { gap: 0; }
+  .partner-header .header-nav a { min-height: 3.5rem; font-size: 1rem; }
+  .partner-header .header-nav a[aria-current] { color: var(--brand-gold); }
+}
+@media (max-width: 22.5rem) {
+  .partner-phone span { display: none; }
+  .partner-phone svg { width: 1.35rem; height: 1.35rem; }
+}
+
 @container (max-width: 56rem) {
-  .lp-hero-inner { display: block; padding-block: 0 2.5rem; }
-  .lp-hero-photo { min-height: 0; margin: 0 calc(-1 * var(--page-gutter)) 1rem; }
+  .lp-hero-inner, .lp-call, .lp-training, .lp-projects .page-shell, .lp-closing .page-shell {
+    max-width: 39rem;
+  }
+  .lp-hero-inner { display: block; padding-block: 0; }
+  .lp-hero-photo { min-height: 0; margin: 0 calc(-1 * var(--page-gutter)) .85rem; }
   .lp-hero-image {
     position: static;
-    height: clamp(12rem, 53vw, 23rem);
+    height: clamp(min(41vw, 17rem), min(47vw, 24svh), 19rem);
+    object-position: 50% 48%;
     border-radius: 0;
+    mask-image: linear-gradient(to bottom, #000 82%, transparent);
   }
-  .lp-hero h1 { font-size: clamp(1.42rem, 6.92vw, 2.85rem); }
-  .lp-hero .lp-price { margin-top: 1.5rem; }
-  .lp-training, .lp-call { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .lp-call, .lp-hero-inner, .lp-training { max-width: 42rem; }
-  .lp-projects .page-shell { max-width: 42rem; }
-  .lp-lead, .lp-price { max-width: 38rem; }
-  .lp-training .lp-lead { margin-bottom: 0; }
+  .lp-hero h1 { font-size: clamp(1.4rem, 6.95vw, 2.85rem); line-height: 1.14; }
+  .lp-intro .lp-promise {
+    margin-top: .65rem;
+    font-size: clamp(1rem, 4.05vw, 1.125rem);
+    line-height: 1.4;
+  }
+  .lp-promise span { display: block; }
+  .lp-hero .lp-price, .lp-invitation .lp-price {
+    max-width: none;
+    margin: 1rem 0;
+    padding-top: .85rem;
+    border-top: 1px solid #c7bfb4;
+  }
+  .lp-starter-price { margin: 0; font-size: 2rem; }
+  .lp-price p + p { margin-top: .35rem; font-size: .94rem; line-height: 1.45; }
+  .lp-price strong { margin-bottom: .15rem; text-wrap: balance; }
+  .lp-hero .lp-actions { margin-bottom: .6rem; }
+  .lp-shop-story { border-top: 1px solid #c7bfb4; }
+  .lp-shop-story summary {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 3.5rem;
+    font-weight: 700;
+    list-style: none;
+  }
+  .lp-shop-story summary::-webkit-details-marker { display: none; }
+  .lp-shop-story svg { color: var(--oxide); flex: none; }
+  .lp-shop-story[open] svg { transform: rotate(180deg); }
+  .lp-shop-story p { margin-bottom: 1rem; color: var(--muted); line-height: 1.6; }
+  .lp-shop-story p:last-child { margin-bottom: 1.75rem; }
+  .lp-training, .lp-call { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .lp-lead { max-width: none; margin-block: .8rem 0; font-size: 1rem; line-height: 1.5; }
+  .lp-kicker { margin-bottom: .5rem; }
+  .launch-partner h2 { font-size: clamp(1.65rem, 6.5vw, 2.25rem); }
+  .launch-partner .lp-block, .lp-closing .page-shell { padding-block: 2rem; }
+  .lp-training li { padding-left: 2rem; }
+  .lp-training li + li { margin-top: 1rem; padding-top: 1rem; }
+  .lp-training li p, .lp-audiences p { margin-top: .4rem; }
+  .lp-audiences { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
+  .lp-audiences article + article { padding-top: 1.25rem; border-top: 1px solid #c7bfb4; }
+  .lp-audiences article { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1rem; }
+  .lp-audiences p { grid-column: 1 / -1; margin-top: .75rem; }
+  .lp-audiences img {
+    width: clamp(5.5rem, 27vw, 8rem);
+    aspect-ratio: 1.5;
+    margin: 0;
+    border-radius: var(--radius-control);
+  }
+  .lp-audiences h3 { font-size: 1.22rem; }
+  .lp-closing .page-shell { gap: 1.4rem; }
+  .lp-invitation h1 { font-size: clamp(1.75rem, 7vw, 2.4rem); }
+  .lp-invitation > p:nth-child(3) { margin-block: .65rem; font-size: 1rem; line-height: 1.45; }
+  .lp-invitation details { margin: 0; }
+  .lp-invitation summary { min-height: 3.25rem; }
+  .lp-invitation .lp-more { display: none; }
+  .launch-partner .lp-call { padding-block: 1.25rem 2rem; gap: 1rem; }
+  .lp-panel { padding: 1.25rem; }
+  .lp-panel :is(input, textarea, button) { scroll-margin-block: 1.25rem; }
+  .lp-form label { display: block; font-size: .96rem; }
+  .lp-form label span { color: var(--muted); }
+  .lp-form .lp-option { min-height: 3.25rem; padding: .75rem; }
+  .lp-form .lp-option input { width: 1.25rem; height: 1.25rem; }
+  .lp-form fieldset + .lp-option, .lp-form fieldset:not(:first-child) { margin-top: .25rem; }
+  .lp-form:not([hidden]), .lp-summary { gap: 1rem; }
 }
-@media (max-width: 46rem) {
-  .partner-phone span { display: none; }
-  .partner-phone svg { width: 20px; height: 20px; }
+@container (max-width: 24rem) {
+  .lp-promise span { display: inline; }
+  .lp-intro .lp-promise { font-size: .98rem; text-wrap: pretty; }
 }
-@container (max-width: 56rem) {
-  .lp-audiences { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .lp-audiences img { margin-bottom: 1rem; }
-  .lp-kicker { margin-bottom: .65rem; }
-  .lp-lead, .lp-price { margin-block: .9rem 1.15rem; }
-  .lp-lead { line-height: 1.5; }
-  .launch-partner h2 { font-size: clamp(1.8rem, 7vw, 2.5rem); }
-  .launch-partner .lp-call { padding-block: 1.75rem; gap: 1rem; }
-  .lp-panel { padding: 1.4rem 1rem; }
+@media (max-height: 37rem) and (max-width: 36rem) {
+  .lp-hero-image { height: 37vw; object-position: 50% 42%; }
+  .lp-hero-photo { margin-bottom: .6rem; }
+  .lp-hero .lp-price { margin-block: .7rem; padding-top: .6rem; }
+  .lp-hero .button { min-height: 3.15rem; }
 }
 @container (max-width: 36rem) {
+  .lp-panel { padding: 1.25rem 1rem; }
   .lp-hero .lp-actions { gap: .25rem; }
   .lp-hero .lp-more { width: 100%; justify-content: center; }
   .lp-summary dl > div, .lp-contact { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
