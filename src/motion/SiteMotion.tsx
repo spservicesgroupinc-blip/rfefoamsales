@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 import { LazyMotion, useScroll } from 'motion/react';
 import * as m from 'motion/react-m';
 import { gsap, ScrollTrigger } from './scroll';
+import { mountSectionReveals } from './sectionReveals';
 import 'lenis/dist/lenis.css';
 import './motion.css';
 
@@ -40,6 +41,12 @@ export function SiteMotion({ children }: { children: ReactNode }) {
       document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   }, []);
+
+  useLayoutEffect(() => {
+    const root = document.getElementById('root');
+    if (reduced || !root) return;
+    return mountSectionReveals(root);
+  }, [reduced]);
 
   useLayoutEffect(() => {
     if (!desktop) return;

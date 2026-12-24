@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
-import { ArrowUpRight, ChevronDown, Phone } from 'lucide-react';
-import { useMediaQuery } from '../motion/SiteMotion';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, ChevronDown, Pause, Phone, Play, RotateCcw } from 'lucide-react';
+import { useMediaQuery, useMotionPreferences } from '../motion/SiteMotion';
 import { PartnerApplicationForm } from './PartnerApplicationForm';
 import { formatPrice } from '../data/comparisons';
 import { SHORE_POWER_STARTER_RIG as rig } from '../data/equipment';
@@ -55,17 +55,50 @@ function ShopStory() {
   );
 }
 
+const heroScenes = [
+  { name: 'trailer', src: '/assets/turnkey-trailer-daylight.jpg', alt: 'RFE spray foam trailer in the workshop' },
+  { name: 'handoff', src: '/assets/partnership-handoff.jpg?v=bd57378c', alt: 'Illustration of two people shaking hands beside a spray foam rig at the shop' },
+];
+
+function HeroPhotos() {
+  const { reduced } = useMotionPreferences();
+  const [loaded, setLoaded] = useState<Set<string>>(() => new Set());
+  const [failed, setFailed] = useState<Set<string>>(() => new Set());
+  const [playback, setPlayback] = useState<'playing' | 'paused' | 'finished'>('playing');
+  const scenes = heroScenes.filter(scene => !failed.has(scene.name));
+  const still = reduced || failed.size > 0;
+  const ready = !reduced && loaded.size === heroScenes.length;
+  const Control = playback === 'finished' ? RotateCcw : playback === 'paused' ? Play : Pause;
+  const action = playback === 'finished' ? 'Replay' : playback === 'paused' ? 'Resume' : 'Pause';
+
+  return (
+    <figure className="lp-hero-photo" aria-label="RFE equipment and shop">
+      <div className="lp-hero-film" data-playback={ready ? playback : undefined}>
+        {(still ? scenes.slice(-1) : scenes).map(({ name, src, alt }, index) => (
+          <img key={name} className={`lp-hero-image lp-scene-${name}`} src={src} alt={alt}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            onLoad={() => setLoaded(previous => new Set(previous).add(name))}
+            onError={() => setFailed(previous => new Set(previous).add(name))}
+            onAnimationEnd={name === 'handoff' ? () => setPlayback('finished') : undefined} />
+        ))}
+      </div>
+      {ready && (
+        <button type="button" className="lp-hero-control" aria-label={`${action} equipment introduction`}
+          onClick={() => setPlayback(playback === 'playing' ? 'paused' : 'playing')}>
+          <Control size={17} aria-hidden="true" />
+        </button>
+      )}
+    </figure>
+  );
+}
+
 function ProjectIntro() {
   const compact = useMediaQuery('(max-width: 56rem)');
   return (
     <section className="lp-hero" id="shore-power-rig" aria-labelledby="lp-hero-title">
       <div className="page-shell lp-hero-inner">
-        <figure className="lp-hero-photo">
-          <img className="lp-hero-image" src="/assets/partnership-handoff.jpg?v=bd57378c"
-            alt="Illustration of two people shaking hands beside a spray foam rig at the shop"
-            width={2336} height={1752} fetchPriority="high" />
-        </figure>
-        <div className="lp-intro">
+        <HeroPhotos />
+        <div className="lp-intro" data-scroll-item="right">
           <h1 id="lp-hero-title">
             <span>Premium spray foam equipment.</span>{' '}
             <span>Direct shop support.</span>
@@ -75,14 +108,14 @@ function ProjectIntro() {
           <ApplyLink />
           {!compact && <ShopStory />}
         </div>
-        <div className="lp-hero-offer">
+        <div className="lp-hero-offer" data-scroll-item="up">
           <StarterPrice />
           <div className="lp-actions">
             <a className="lp-more" href="/launch-partner">Starter partnership application <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
         {compact && (
-          <details className="lp-shop-story">
+          <details className="lp-shop-story" data-scroll-item="up">
             <summary>Why buy from RFE? <ChevronDown size={20} aria-hidden="true" /></summary>
             <ShopStory />
           </details>
@@ -96,10 +129,10 @@ function ProjectExamples() {
   return (
     <section className="lp-projects" aria-labelledby="projects-title">
       <div className="page-shell lp-block">
-        <h2 id="projects-title">What are you planning to spray?</h2>
+        <h2 id="projects-title" data-scroll-item="up">What are you planning to spray?</h2>
         <div className="lp-audiences">
-          {audiences.map(({ title, photo, alt, text }) => (
-            <article key={title}>
+          {audiences.map(({ title, photo, alt, text }, index) => (
+            <article key={title} data-scroll-item={index % 2 ? 'right' : 'left'}>
               <img src={'/assets/' + photo} alt={alt} loading="lazy" decoding="async" />
               <h3>{title}</h3>
               <p>{text}</p>
@@ -115,21 +148,21 @@ function HowItWorks() {
   return (
     <section id="how-it-works" aria-labelledby="training-title">
       <div className="page-shell lp-block lp-training">
-        <div>
+        <div data-scroll-item="left">
           <p className="lp-kicker">How we work with you</p>
           <h2 id="training-title">The right equipment. The knowledge to run it.</h2>
           <p className="lp-lead">Committed beginners and experienced operators are welcome to apply.</p>
         </div>
         <ol>
-          <li>
+          <li data-scroll-item="right">
             <h3>Tell us about your work.</h3>
             <p>Share your projects, experience and equipment needs.</p>
           </li>
-          <li>
+          <li data-scroll-item="right">
             <h3>We review your application personally.</h3>
             <p>We discuss your plans and determine whether an RFE setup is the right fit.</p>
           </li>
-          <li>
+          <li data-scroll-item="right">
             <h3>Learn your equipment.</h3>
             <p>Training covers operation, maintenance and troubleshooting, with arrangements discussed individually.</p>
           </li>

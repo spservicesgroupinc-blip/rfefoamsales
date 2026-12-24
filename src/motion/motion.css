@@ -8,6 +8,30 @@
   pointer-events: none;
 }
 
+/* Clip entrances without creating a new scroll container or moving backgrounds. */
+[data-section-motion] main { overflow-x: clip; }
+
+[data-section-reveal] {
+  --section-reveal-x: 0px;
+  --section-reveal-y: 20px;
+  animation: section-enter 1150ms cubic-bezier(.22, .65, .25, 1) both;
+  animation-delay: var(--section-reveal-delay, 0ms);
+}
+
+[data-section-reveal="left"] { --section-reveal-x: -44px; }
+[data-section-reveal="right"] { --section-reveal-x: 44px; }
+
+@keyframes section-enter {
+  from { opacity: 0; transform: translate3d(var(--section-reveal-x), var(--section-reveal-y), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (max-width: 54rem) {
+  [data-section-reveal] { --section-reveal-y: 14px; animation-duration: 1s; }
+  [data-section-reveal="left"] { --section-reveal-x: -24px; }
+  [data-section-reveal="right"] { --section-reveal-x: 24px; }
+}
+
 .tilt-surface {
   position: relative;
   isolation: isolate;
@@ -79,6 +103,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  [data-section-reveal] { animation: none !important; }
+
   .scroll-progress,
   .tilt-glare-frame,
   .border-beam {
