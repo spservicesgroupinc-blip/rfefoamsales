@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { buildQuoteRequestPayload, getAppsScriptUrl, submitInfoRequest } from '../utils/appsScriptClient';
+import { buildPurchaseApplicationPayload, getAppsScriptUrl, submitInfoRequest } from '../utils/appsScriptClient';
 import type { QuoteRequestPayload, SubmissionResult } from '../utils/appsScriptClient';
 import { generateReferenceCode, isValidPhone } from '../utils/rfeLogic';
 import { configurations, machineNames, models, modes, packageLabel, type RigSelection } from '../data/byot';
@@ -49,7 +49,7 @@ export function ByotQuote({ selection, onSelect }: Props) {
       .filter(Boolean)
       .join('\n');
     void deliver(
-      buildQuoteRequestPayload(
+      buildPurchaseApplicationPayload(
         {
           name: value('name'),
           phone: value('phone'),
@@ -67,8 +67,9 @@ export function ByotQuote({ selection, onSelect }: Props) {
   return (
     <section id="byot-quote" className="byot-quote" aria-labelledby="byot-quote-heading" tabIndex={-1}>
       <div className="page-shell">
-        <p className="section-kicker">Shop quote</p>
-        <h2 id="byot-quote-heading">Get a written rig quote.</h2>
+        <p className="section-kicker">Equipment application</p>
+        <h2 id="byot-quote-heading">Apply for your RFE setup.</h2>
+        <p>Rig and proportioner purchases require approval and training. We review each application individually and discuss training arrangements with you.</p>
         <form ref={formRef} hidden={Boolean(summary)} onSubmit={submit}>
           <fieldset disabled={busy} className="byot-fields">
             <legend className="sr-only">BYOT quote details</legend>
@@ -177,9 +178,9 @@ export function ByotQuote({ selection, onSelect }: Props) {
             {!getAppsScriptUrl() && <p>Copy your draft or call the shop to complete your request.</p>}
             <button type="submit" className="button button--primary">
               {busy
-                ? 'Preparing quote…'
+                ? 'Sending application…'
                 : getAppsScriptUrl()
-                  ? 'Send quote request'
+                  ? 'Submit application'
                   : 'Create draft only'}
             </button>
           </fieldset>
@@ -187,6 +188,7 @@ export function ByotQuote({ selection, onSelect }: Props) {
         {summary && (
           <RequestSummary
             kind="quote"
+            application
             reference={summary.result.reference}
             details={[
               ['Name', summary.payload.name],

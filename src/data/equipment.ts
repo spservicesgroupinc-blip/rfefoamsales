@@ -60,7 +60,10 @@ export const SHORE_POWER_STARTER_RIG = {
   includes: ['Spray foam machine', 'Hose', 'Transfer pumps', 'Air dryer', 'Air compressor'],
 };
 
+export const PURCHASE_APPLICATION_OPTION = 'Help me choose a rig or proportioner';
+
 export const QUOTE_EQUIPMENT_OPTIONS = [
+  PURCHASE_APPLICATION_OPTION,
   'RH500 Hydraulic Proportioner',
   'RFE Air-Purge Spray Gun',
   'RFE 2:1 Pneumatic Transfer Pump',

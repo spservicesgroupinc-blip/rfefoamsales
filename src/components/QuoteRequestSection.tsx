@@ -3,8 +3,8 @@ import type { FormEvent } from 'react';
 import { ArrowUpRight, FileText } from 'lucide-react';
 import { QUOTE_EQUIPMENT_OPTIONS } from '../data/equipment';
 import { MagneticButton } from '../motion/PointerEffects';
-import { buildQuoteRequestPayload, getAppsScriptUrl, submitInfoRequest } from '../utils/appsScriptClient';
-import { generateReferenceCode, hasValidationErrors, validateQuoteForm } from '../utils/rfeLogic';
+import { buildPurchaseApplicationPayload, buildQuoteRequestPayload, getAppsScriptUrl, submitInfoRequest } from '../utils/appsScriptClient';
+import { generateReferenceCode, hasValidationErrors, isPurchaseApplicationEquipment, validateQuoteForm } from '../utils/rfeLogic';
 import type { QuoteFormErrors, QuoteFormInput } from '../utils/rfeLogic';
 import { focusInvalidRequestField, focusRequestElement, RequestField, RequestPanel, RequestSummary } from './RequestFields';
 import type { RequestDraft } from './RequestFields';
@@ -29,6 +29,7 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
   const { form, reference, isPrepared, deliveryStatus, emailSent, deliveryError } = draft;
   const hasEndpoint = Boolean(getAppsScriptUrl());
   const comparisonOption = selection?.option;
+  const application = isPurchaseApplicationEquipment(form.equipment);
 
   useLayoutEffect(() => {
     if (!selection) return;
@@ -52,7 +53,8 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
   async function dispatchQuote(trimmedForm: QuoteFormInput, refCode: string) {
     setIsSubmitting(true);
     try {
-      const payload = buildQuoteRequestPayload(trimmedForm, refCode, honeypot);
+      const buildPayload = isPurchaseApplicationEquipment(trimmedForm.equipment) ? buildPurchaseApplicationPayload : buildQuoteRequestPayload;
+      const payload = buildPayload(trimmedForm, refCode, honeypot);
       const result = await submitInfoRequest(payload);
       setDraft({
         form: trimmedForm,
@@ -120,17 +122,20 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
     <section className="quote-request-section section-space" aria-labelledby="quote-section-title">
       <div className="page-shell request-layout">
         <div className="request-intro">
-          <p className="section-kicker">Direct shop pricing</p>
-          <h2 id="quote-section-title" className="section-title">Know the cost before you commit.</h2>
+          <p className="section-kicker">{application ? 'Equipment application' : 'Direct shop pricing'}</p>
+          <h2 id="quote-section-title" className="section-title">{application ? 'Tell us about your work.' : 'Know the cost before you commit.'}</h2>
           <p className="section-intro">
-            Tell us what you plan to spray. Include hose length and site voltage if you know them. We’ll put the equipment and price in writing.
+            {application
+              ? 'We review each application individually. Rig and proportioner purchases require approval and training; arrangements are discussed with you.'
+              : 'Tell us what you plan to spray. Include hose length and site voltage if you know them. We’ll put the equipment and price in writing.'}
           </p>
         </div>
 
-        <RequestPanel id="quote-form" title="Request a quote" icon={FileText}>
+        <RequestPanel id="quote-form" title={application ? 'Apply to purchase' : 'Request a quote'} icon={FileText}>
           {isPrepared && reference ? (
             <RequestSummary
               kind="quote"
+              application={application}
               reference={reference}
               details={quoteDetails}
               deliveryStatus={deliveryStatus}
@@ -190,19 +195,19 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
               <RequestField id="quote-notes" label="Project details" optional wide>
                 {(attributes) => (
                   <textarea {...attributes} name="notes" rows={3} value={form.notes}
-                    placeholder="Hose length, voltage, or rig details"
+                    placeholder={application ? 'Your projects, experience and equipment needs' : 'Hose length, voltage, or rig details'}
                     onChange={(event) => updateField('notes', event.target.value)} />
                 )}
               </RequestField>
               <div className="request-form-actions">
                   <MagneticButton className="button button--primary" type="submit" disabled={isSubmitting}>
-                  {isSubmitting ? 'Sending request…' : hasEndpoint ? 'Submit quote request' : 'Create quote draft'}
+                  {isSubmitting ? 'Sending request…' : application ? (hasEndpoint ? 'Submit application' : 'Create application draft') : hasEndpoint ? 'Submit quote request' : 'Create quote draft'}
                   <ArrowUpRight size={17} aria-hidden="true" />
                   </MagneticButton>
                 <p>
-                  {hasEndpoint
-                    ? 'Send your equipment details to the shop for a written quote.'
-                    : 'This form creates a draft only. Copy it or call the shop to request a quote.'}
+                  {application
+                    ? hasEndpoint ? 'Submitting an application does not confirm approval.' : 'This form creates a draft only. Copy it or call the shop to apply.'
+                    : hasEndpoint ? 'Send your equipment details to the shop for a written quote.' : 'This form creates a draft only. Copy it or call the shop to request a quote.'}
                 </p>
               </div>
             </form>

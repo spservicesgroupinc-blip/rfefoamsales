@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { EquipmentItem } from './data/equipment';
-import { EQUIPMENT_CATALOG } from './data/equipment';
+import { EQUIPMENT_CATALOG, PURCHASE_APPLICATION_OPTION } from './data/equipment';
 import { getComparison } from './data/comparisons';
 import { CARTRIDGE_ARTICLE_PATH, INSIGHTS_PATH } from './data/gunCost';
 import { ByotIntro } from './components/ByotIntro';
@@ -35,7 +35,8 @@ export default function App() {
   const [quoteSelection, setQuoteSelection] = useState<{ option: string } | null>(() => {
     const equipmentId = new URLSearchParams(window.location.search).get('equipment');
     const item = EQUIPMENT_CATALOG.find(({ id }) => id === equipmentId);
-    return item ? { option: item.quoteOption } : null;
+    return item ? { option: item.quoteOption }
+      : new URLSearchParams(window.location.search).get('application') === '1' ? { option: PURCHASE_APPLICATION_OPTION } : null;
   });
   const [serviceSelection, setServiceSelection] = useState<{ model: string } | null>(null);
   const [inspectedItem, setInspectedItem] = useState<EquipmentItem | null>(null);
@@ -155,7 +156,7 @@ export default function App() {
                 quoteEquipment(item);
               }}
             >
-              Get a quote <ArrowUpRight size={17} aria-hidden="true" />
+              {item.category === 'proportioners' ? 'Apply to purchase' : 'Get a quote'} <ArrowUpRight size={17} aria-hidden="true" />
             </button>
           </>
         )}

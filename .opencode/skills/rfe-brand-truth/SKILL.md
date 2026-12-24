@@ -5,7 +5,7 @@ description: Authoritative single source of truth for RFE Foam Equipment — str
 
 # RFE Brand Truth
 
-**Brand and publication rules updated December 16, 2026.** Applies to the website, companion app and customer communications.
+**Brand and publication rules updated December 24, 2026.** Applies to the website, companion app and customer communications.
 
 **Purpose:** One authoritative ledger for every RFE public claim, internal quote calculation, and compliance guardrail. If any asset contradicts this file, the asset is wrong until this file is updated with evidence.
 
@@ -50,14 +50,17 @@ Never invent prices, specs, warranties, APRs, SLAs or testimonials. Use [REQUEST
 | **Company** | RFE Foam Equipment |
 | **Tagline** | `INNOVATIVE EQUIPMENT SOLUTIONS` |
 | **Contact** | `260-414-9691` · `www.rfefoamequipment.com` |
-| **Equipment action** | Get a written quote |
+| **Rig and proportioner action** | Apply to purchase |
+| **Parts and accessory action** | Get a written quote |
 | **Partnership action** | Apply for the partnership |
 | **Service action** | Request service or Call the shop |
 | **Positioning** | A family-owned shop where veteran spray foam business owners help independent contractors choose equipment, learn to bid jobs and build businesses under their own names. |
 
 **Founder Story (LIVE):** Nearly 20 years in the spray foam business, personally running and wrench-testing all major equipment brands — founded RFE as a direct family-owned shop so independent business owners get straightforward pricing, honest setup guidance, and direct parts & repair support without corporate markups. Signed on-page: **— Ryan Russell (Owner)**.
 
-**Buyer support (owner direction, December 16, 2026).** “If we sell it to you, we teach you to run it.” Lead with helping every buyer choose equipment, understand how to operate and maintain it and reach the shop for troubleshooting, parts and repairs. Keep hands-on rig training and business mentoring specific to the starter rig partnership. Show dedication through concrete examples. Avoid exclusivity claims, recruitment pitches, limited slots, geographic cutoffs and guarantees of success. Keep Ryan’s personal experience attributed to him.
+**Premium ownership standard (owner decision, December 24, 2026).** Complete rigs and proportioners require an application, RFE approval and training. Committed beginners and experienced operators, including startups and property owners, may apply. Guns, hoses and replacement parts remain available separately. RFE reviews applications individually and handles training participants and arrangements case by case. Keep the public explanation short. Do not publish invented selection criteria, training exemptions, certifications, allocation limits, warranty conditions or promises about equipment uptime or reviews. A receipt confirms delivery only, not approval. Keep ordinary equipment purchase applications distinct from the starter rig partnership and its additional costs.
+
+**Buyer support.** “If we sell it to you, we teach you to run it.” Lead with helping buyers choose equipment, understand operation and maintenance and reach the shop for troubleshooting, parts and repairs. Training requirements for rigs and proportioners follow the December 24 ownership standard above; keep business mentoring specific to the starter rig partnership. Show dedication through concrete examples. Avoid recruitment pitches, invented limited slots, geographic cutoffs and guarantees of success. Keep Ryan’s personal experience attributed to him.
 
 **Brand direction (owner-approved December 13, 2026).** “We believe owning a spray foam business should be within reach again.” RFE works toward that goal one independent contractor at a time. Preserve the logo tagline. Use the mission in the homepage story and show how it works throughout the site, app and customer communications.
 

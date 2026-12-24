@@ -102,10 +102,10 @@ export function EquipmentShowcase({ onSelectForQuote, onRequestBundleQuote, onIn
                   <MagneticButton
                     type="button"
                     className="button button--primary equipment-card__quote"
-                    aria-label={`Get a quote for ${item.name}`}
+                    aria-label={item.category === 'proportioners' ? `Apply to purchase ${item.name}` : `Get a quote for ${item.name}`}
                     onClick={() => onSelectForQuote(item)}
                   >
-                    Get a quote <ArrowUpRight size={16} aria-hidden="true" />
+                    {item.category === 'proportioners' ? 'Apply to purchase' : 'Get a quote'} <ArrowUpRight size={16} aria-hidden="true" />
                   </MagneticButton>
                   <button
                     type="button"
@@ -128,7 +128,7 @@ export function EquipmentShowcase({ onSelectForQuote, onRequestBundleQuote, onIn
               <p>RH500, one air-purge gun and {bundle.hoseLength} ft of heated hose. Installation quoted separately.</p>
             </div>
             <button className="button button--primary" type="button" onClick={() => onRequestBundleQuote(bundle.name)}>
-              Get a bundle quote <ArrowUpRight size={16} aria-hidden="true" />
+              Apply for this setup <ArrowUpRight size={16} aria-hidden="true" />
             </button>
           </article>
         )}

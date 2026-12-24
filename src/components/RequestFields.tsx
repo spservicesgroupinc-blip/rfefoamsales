@@ -91,6 +91,7 @@ export function focusInvalidRequestField(form: HTMLFormElement) {
 
 interface RequestSummaryProps {
   kind: 'quote' | 'service';
+  application?: boolean;
   reference: string;
   details: ReadonlyArray<readonly [label: string, value: string]>;
   deliveryStatus?: DeliveryStatus;
@@ -105,6 +106,7 @@ interface RequestSummaryProps {
 
 export function RequestSummary({
   kind,
+  application = false,
   reference,
   details,
   deliveryStatus = 'local',
@@ -119,7 +121,7 @@ export function RequestSummary({
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
   const manualCopy = useRef<HTMLTextAreaElement>(null);
   const copyText = [
-    `RFE Foam Equipment — ${kind} request`,
+    `RFE Foam Equipment — ${application ? 'purchase application' : `${kind} request`}`,
     `Reference: ${reference}`,
     ...details.map(([label, value]) => `${label}: ${value}`),
   ].join('\n');
@@ -142,7 +144,7 @@ export function RequestSummary({
 
   const summaryHeading =
     deliveryStatus === 'sent'
-      ? 'Request received'
+      ? application ? 'Application received' : 'Request received'
       : deliveryStatus === 'error'
         ? 'Delivery unconfirmed'
         : 'Draft only · Not sent';
@@ -170,6 +172,7 @@ export function RequestSummary({
       <p className={deliveryStatus === 'error' ? 'request-summary-note request-summary-note--error' : 'request-summary-note'}>
         {summaryNote}
       </p>
+      {application && <p className="request-summary-note">{deliveryStatus === 'sent' ? 'Your application is pending RFE review. Receipt does not confirm approval.' : 'Rig and proportioner purchases require approval and training. Training arrangements are discussed individually.'}</p>}
       <dl className="request-summary-details">
         {details.map(([label, value]) => (
           <div key={label}>

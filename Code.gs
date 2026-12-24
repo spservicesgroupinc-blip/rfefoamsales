@@ -292,6 +292,7 @@ function validatePayload_(raw) {
 
   if (requestType === 'quote') {
     var isPartnership = raw.source === 'launch-partner-page';
+    var isPurchaseApplication = raw.source === 'equipment-application';
     var equipment = sanitizeSingleLine_(raw.equipment, CONFIG.LIMITS.SHORT_TEXT);
     var notes = sanitizeMultiLine_(raw.notes, CONFIG.LIMITS.LONG_TEXT);
 
@@ -304,13 +305,14 @@ function validatePayload_(raw) {
       data: {
         requestType: 'quote',
         isPartnership: isPartnership,
+        isPurchaseApplication: isPurchaseApplication,
         reference: reference,
         name: name,
         email: email,
         phone: phone,
         equipment: equipment,
         notes: notes,
-        responseWindow: isPartnership ? '' : 'Sales specialist response within 1 business day',
+        responseWindow: isPartnership || isPurchaseApplication ? '' : 'Sales specialist response within 1 business day',
         submittedAt: submittedAt,
       },
     };
@@ -667,6 +669,32 @@ function buildCustomerEmailContent_(record, timezone) {
   var reference = record.reference;
   var submittedLabel = formatSubmittedAt_(record.submittedAt, timezone);
 
+  if (record.isPurchaseApplication) {
+    return {
+      eyebrow: 'Equipment purchase application',
+      subject: 'Purchase application received — ' + CONFIG.COMPANY_NAME + ' [' + reference + ']',
+      preheader: 'Your equipment application is pending RFE review. Reference ' + reference + '.',
+      headline: 'We received your application.',
+      intro: 'Thank you for applying to purchase RFE equipment. Your application is pending review. This receipt does not confirm approval.',
+      submittedLabel: submittedLabel,
+      nextSteps: [
+        'We review your projects and equipment needs individually.',
+        'Rig and proportioner purchases require approval and training. We discuss training arrangements directly with you.',
+        'Equipment and pricing are confirmed in writing before you commit.',
+      ],
+      detailRows: [
+        ['Reference ID', reference],
+        ['Submitted', submittedLabel],
+        ['Name / company', record.name],
+        ['Email', record.email],
+        ['Phone', record.phone || 'Not provided'],
+        ['Equipment', record.equipment],
+        ['Application details', record.notes || 'None provided'],
+      ],
+      closing: 'Need to update your application? Reply with reference ' + reference + ' in the subject line.',
+    };
+  }
+
   if (record.isPartnership) {
     return {
       eyebrow: 'Starter rig partnership application',
@@ -982,7 +1010,8 @@ function sendTeamNotificationEmail_(record, sheetUrl, customerEmailSent) {
   var isService = record.requestType === 'service';
   var submissionLabel = record.isPartnership
     ? 'partnership application'
-    : isService ? 'service request' : 'quote request';
+    : record.isPurchaseApplication ? 'equipment purchase application'
+      : isService ? 'service request' : 'quote request';
   var subject =
     'New ' + submissionLabel + ' from ' +
     record.name +

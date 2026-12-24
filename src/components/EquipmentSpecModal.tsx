@@ -109,7 +109,7 @@ export function EquipmentSpecModal({ item, onClose, onQuoteItem, onServiceItem }
             onQuoteItem(item);
           }}
         >
-          Get a quote <ArrowUpRight size={17} aria-hidden="true" />
+          {item.category === 'proportioners' ? 'Apply to purchase' : 'Get a quote'} <ArrowUpRight size={17} aria-hidden="true" />
         </MagneticButton>
         <button
           type="button"

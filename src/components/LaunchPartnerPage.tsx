@@ -33,6 +33,7 @@ const audiences = [
 function StarterPrice() {
   return (
     <div className="lp-price">
+      <div className="lp-kicker">Starter rig partnership</div>
       <p className="lp-starter-price">{formatPrice(rig.upfrontPrice)} <span>upfront</span></p>
       <p><strong>Equipment and assembly for the base shore-power rig only.</strong> Partnership costs are additional. We’ll review them with you before you commit.</p>
     </div>
@@ -40,17 +41,16 @@ function StarterPrice() {
 }
 
 function ApplyLink() {
-  return <a className="button button--primary" href="/launch-partner">
-    Tell us about your projects <ArrowUpRight size={18} aria-hidden="true" />
+  return <a className="button button--primary" href="/equipment?application=1#quote-form">
+    Apply to purchase <ArrowUpRight size={18} aria-hidden="true" />
   </a>;
 }
 
 function ShopStory() {
   return (
     <>
-      <p>Buying a spray foam rig shouldn’t feel like a gamble, and paying a fortune for a corporate logo won’t teach you how to spray. It’s easy to overspend in the wrong places, which is why we cut out the corporate markup and help you spec exactly what you need to profit right now—skipping the fluff that can wait.</p>
-      <p>We build straightforward, serviceable rigs you can actually understand. Most jobsite downtime happens because nobody showed the operator how the system really works—not because of the badge on the frame. That’s why we don’t just hand over the keys. Our shop is dedicated to making sure you know exactly how to operate and maintain what you buy.</p>
-      <p>And when you’re out in the field and something acts up, you aren’t calling a random 1-800 number. You call the exact same shop that built your rig and trained you on it. We keep replacement parts right on our shelves and run a full in-house repair facility ready to fix or rebuild whatever wears out.</p>
+      <p>Start with the work you plan to do. We’ll help you choose a spray foam rig around your projects, available power and equipment you already own, with the configuration and costs explained in writing.</p>
+      <p>Our shop stays part of the picture as you put your equipment to work, with help on operation, maintenance and replacement parts.</p>
     </>
   );
 }
@@ -67,20 +67,18 @@ function ProjectIntro() {
         </figure>
         <div className="lp-intro">
           <h1 id="lp-hero-title">
-            <span>Straightforward Equipment.</span>{' '}
-            <span>Hands-On Training.</span>{' '}
-            <span>Full Shop Backing.</span>
+            <span>Premium spray foam equipment.</span>{' '}
+            <span>Direct shop support.</span>
           </h1>
-          <p className="lp-promise"><em><span>We build your rig. We teach you to run it.</span>{' '}<span>We stock the parts. We answer when you call.</span></em></p>
+          <p className="lp-promise">The right setup for your work, training to help you understand it, and a shop you can call as you put it to use.</p>
+          <p>Complete rig and proportioner purchases require application approval and training.</p>
+          <ApplyLink />
           {!compact && <ShopStory />}
         </div>
         <div className="lp-hero-offer">
           <StarterPrice />
           <div className="lp-actions">
-            <a className="button button--primary" href="tel:2604149691">
-              <Phone size={18} aria-hidden="true" /> Talk to the shop
-            </a>
-            <a className="lp-more" href="/launch-partner">Starter rig application <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a className="lp-more" href="/launch-partner">Starter partnership application <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
         {compact && (
@@ -119,21 +117,21 @@ function HowItWorks() {
       <div className="page-shell lp-block lp-training">
         <div>
           <p className="lp-kicker">How we work with you</p>
-          <h2 id="training-title">We’ve stood beside a rig that won’t spray.</h2>
-          <p className="lp-lead">We’ve run spray foam businesses. We know what it costs to have a crew waiting and a customer counting on you. That’s why we spend time teaching you how your equipment works.</p>
+          <h2 id="training-title">The right equipment. The knowledge to run it.</h2>
+          <p className="lp-lead">Committed beginners and experienced operators are welcome to apply.</p>
         </div>
         <ol>
           <li>
-            <h3>Before you spend a dollar</h3>
-            <p>Tell us what you’re spraying, what power you have and what you already own. We’ll explain your options and put the cost in writing.</p>
+            <h3>Tell us about your work.</h3>
+            <p>Share your projects, experience and equipment needs.</p>
           </li>
           <li>
-            <h3>When you take the controls</h3>
-            <p>We teach you to operate and maintain the equipment you buy. With a starter rig, you practice setup, spraying, shutdown and troubleshooting alongside our team.</p>
+            <h3>We review your application personally.</h3>
+            <p>We discuss your plans and determine whether an RFE setup is the right fit.</p>
           </li>
           <li>
-            <h3>When something goes wrong</h3>
-            <p>Call our shop and tell us what the machine is doing. We’ll help you narrow down the problem, find the right part or arrange a repair.</p>
+            <h3>Learn your equipment.</h3>
+            <p>Training covers operation, maintenance and troubleshooting, with arrangements discussed individually.</p>
           </li>
         </ol>
       </div>
@@ -147,7 +145,7 @@ function OwnerMessage() {
       <div className="page-shell">
         <div>
           <h2>What your money should buy.</h2>
-          <p>Writing a big check to a corporation won’t teach you how to run a spray foam rig. I started RFE because I believe the people who sell you the equipment owe you the time to teach you and the support to keep you working.</p>
+          <p>I started RFE because I believe the people who sell you equipment should take the time to understand your work, teach you how to use it and support you as you put it to work.</p>
           <p className="lp-signoff">Ryan Russell, owner of RFE Foam Equipment</p>
         </div>
         <ApplyLink />

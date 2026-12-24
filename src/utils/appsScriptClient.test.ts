@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import { PROJECT_TYPES, validateLaunchPartnerForm } from './rfeLogic';
 import {
   buildLaunchPartnerPayload,
+  buildPurchaseApplicationPayload,
   buildQuoteRequestPayload,
   buildServiceRequestPayload,
   isValidAppsScriptUrl,
@@ -397,4 +398,35 @@ test('partnership applications receive an application receipt while using the ex
   assert.match(receipt.body, /additional partnership costs/);
   assert.doesNotMatch(receipt.body, /package interest|80 miles|24,950/i);
   assert.doesNotMatch(receipt.subject, /quote request/i);
+});
+
+test('equipment applications preserve selections and receive pending-review receipts without partnership terms', () => {
+  const env = createAppsScriptSandbox();
+  env.context.setup();
+  for (const [index, equipment] of ['RH500 Hydraulic Proportioner', 'Bring your own truck or trailer · RFE Air', 'Hardware only · RFE RH500'].entries()) {
+    const payload = buildPurchaseApplicationPayload({
+      name: ' Test Owner ', email: ' owner@example.invalid ', phone: '5555550100',
+      equipment, notes: ' Two planned barn projects. ',
+    }, 'RFE-Q-APP-' + index);
+    assert.equal(payload.source, 'equipment-application');
+    assert.equal(payload.equipment, equipment);
+    assert.match(payload.notes, /Two planned barn projects/);
+    assert.match(payload.notes, /Required training/);
+    const response = env.context.doPost({ postData: { contents: JSON.stringify(payload) } }) as { getContent: () => string };
+    assert.equal(JSON.parse(response.getContent()).ok, true);
+    const receipt = env.sentEmails.filter(email => email.to === payload.email).at(-1);
+    assert.ok(receipt);
+    assert.match(receipt.subject, /Purchase application received/);
+    assert.match(receipt.body, /pending review/);
+    assert.match(receipt.body, /does not confirm approval/);
+    assert.ok(receipt.body.includes(equipment));
+    assert.doesNotMatch(receipt.body, /partnership costs|19,985|certification|warranty activation/i);
+  }
+  const rows = env.getSpreadsheet()?.getSheetByName('Quote Requests')?.rows;
+  assert.equal(rows?.length, 4);
+  const part = buildQuoteRequestPayload({ name: 'Parts Owner', email: 'parts@example.invalid', phone: '', equipment: 'RFE Air-Purge Spray Gun', notes: '' }, 'RFE-Q-PARTS');
+  assert.equal(part.source, undefined);
+  env.context.doPost({ postData: { contents: JSON.stringify(part) } });
+  const receipt = env.sentEmails.find(email => email.to === part.email);
+  assert.match(receipt?.subject ?? '', /quote request/i);
 });

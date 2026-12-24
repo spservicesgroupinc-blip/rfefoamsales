@@ -1,15 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { EQUIPMENT_CATALOG } from '../data/equipment';
+import { EQUIPMENT_CATALOG, PURCHASE_APPLICATION_OPTION, STARTER_HYDRAULIC_BUNDLE } from '../data/equipment';
 import {
   filterEquipment,
   generateReferenceCode,
   hasValidationErrors,
   isValidEmail,
   isValidPhone,
+  isPurchaseApplicationEquipment,
   validateQuoteForm,
   validateServiceForm,
 } from './rfeLogic';
+
+test('rigs and proportioners require applications while accessories retain quote requests', () => {
+  for (const item of EQUIPMENT_CATALOG) {
+    assert.equal(isPurchaseApplicationEquipment(item.quoteOption), item.category === 'proportioners', item.name);
+  }
+  for (const equipment of [PURCHASE_APPLICATION_OPTION, STARTER_HYDRAULIC_BUNDLE.name, 'Custom rig with RFE trailer']) {
+    assert.equal(isPurchaseApplicationEquipment(equipment), true);
+  }
+  for (const equipment of ['Heated Hose & OEM Replacement Parts', 'Help me choose', '']) {
+    assert.equal(isPurchaseApplicationEquipment(equipment), false);
+  }
+});
 
 test('email and phone validators accept valid formats and reject malformed input', () => {
   assert.equal(isValidEmail('contractor@foamspray.com'), true);

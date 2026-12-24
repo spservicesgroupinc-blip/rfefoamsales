@@ -8,6 +8,7 @@ export interface QuoteRequestPayload {
   phone: string;
   equipment: string;
   notes: string;
+  source?: 'equipment-application' | 'launch-partner-page';
   website?: string;
 }
 
@@ -94,6 +95,22 @@ export function buildServiceRequestPayload(
     serviceType: form.serviceType.trim(),
     issue: form.issue.trim(),
     ...(honeypot && { website: honeypot }),
+  };
+}
+
+export function buildPurchaseApplicationPayload(
+  form: QuoteFormInput,
+  reference: string,
+  honeypot = ''
+): QuoteRequestPayload {
+  return {
+    ...buildQuoteRequestPayload(form, reference, honeypot),
+    source: 'equipment-application',
+    notes: [
+      'Purchase application — pending RFE review and approval.',
+      'Required training: arrangements discussed individually.',
+      form.notes.trim(),
+    ].filter(Boolean).join('\n'),
   };
 }
 

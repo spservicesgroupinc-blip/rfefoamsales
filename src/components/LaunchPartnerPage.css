@@ -89,6 +89,7 @@
   text-wrap: pretty;
 }
 .lp-intro p { margin-top: 1rem; }
+.lp-intro > .button { margin-top: 1.25rem; }
 .lp-intro .lp-promise {
   color: var(--oxide);
   font-size: 1.13em;
@@ -138,6 +139,8 @@
 .lp-starter-price span { font-size: .55em; letter-spacing: 0; }
 
 .lp-price { max-width: 29rem; margin: 1.5rem 0; }
+.lp-price > .lp-kicker { margin-bottom: .35rem; }
+.lp-price > .lp-kicker + .lp-starter-price { margin-top: 0; }
 .lp-price p + p { margin-top: .5rem; color: var(--muted); font-size: .97rem; text-wrap: pretty; }
 .lp-price strong { display: block; color: var(--ink); }
 .lp-projects { background: var(--paper-shade); }

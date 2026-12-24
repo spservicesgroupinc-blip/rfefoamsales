@@ -1,4 +1,11 @@
-import { EQUIPMENT_CATALOG, EquipmentCategory, EquipmentItem } from '../data/equipment';
+import { EQUIPMENT_CATALOG, EquipmentCategory, EquipmentItem, PURCHASE_APPLICATION_OPTION, STARTER_HYDRAULIC_BUNDLE } from '../data/equipment';
+
+export function isPurchaseApplicationEquipment(equipment: string): boolean {
+  return equipment === PURCHASE_APPLICATION_OPTION
+    || equipment === STARTER_HYDRAULIC_BUNDLE.name
+    || equipment === 'Custom rig with RFE trailer'
+    || EQUIPMENT_CATALOG.some(item => item.category === 'proportioners' && item.quoteOption === equipment);
+}
 
 export interface QuoteFormInput {
   name: string;
@@ -55,7 +62,7 @@ export function validateQuoteForm(input: QuoteFormInput): QuoteFormErrors {
   }
 
   if (!isValidEmail(trimmedEmail)) {
-    errors.email = 'Enter a valid email address for your quote confirmation.';
+    errors.email = 'Enter a valid email address for your confirmation.';
   }
 
   if (trimmedPhone && !isValidPhone(trimmedPhone)) {
@@ -63,7 +70,7 @@ export function validateQuoteForm(input: QuoteFormInput): QuoteFormErrors {
   }
 
   if (!input.equipment.trim()) {
-    errors.equipment = 'Select the equipment you need quoted.';
+    errors.equipment = 'Select the equipment you need.';
   }
 
   return errors;
