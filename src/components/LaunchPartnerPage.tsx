@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Pause, Phone, Play } from 'lucide-react';
+import { ArrowUpRight, Calculator, ChevronDown, Pause, Phone, Play } from 'lucide-react';
 import { useMediaQuery, useMotionPreferences } from '../motion/SiteMotion';
 import { PartnerApplicationForm } from './PartnerApplicationForm';
 import { formatPrice } from '../data/comparisons';
@@ -8,6 +8,9 @@ import './LaunchPartnerPage.css';
 
 const SITE_URL = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env
   ?.VITE_SITE_URL ?? 'https://rfefoamsales.vercel.app';
+
+// Installed copies stay tied to this address, so update it here if the app moves.
+const CALCULATOR_URL = 'https://rfemobile-building-calculator.vercel.app/';
 
 const audiences = [
   {
@@ -112,7 +115,12 @@ function ProjectIntro() {
           <p className="lp-promise">We’re a small, family-owned shop. We sell equipment you can work on yourself, teach you to run it and help you find the right parts.</p>
           <p className="lp-signoff">Ryan Russell, owner</p>
           <p>Complete rigs and proportioners start with an application. We review each one personally before approving a purchase, and training is required. If we sell it to you, we teach you to run it.</p>
-          <ApplyLink />
+          <div className="lp-hero-buttons">
+            <ApplyLink />
+            <a className="button button--outline" href={CALCULATOR_URL} target="_blank" rel="noopener">
+              <Calculator size={18} aria-hidden="true" /> Free foam calculator
+            </a>
+          </div>
           {!compact && <ShopStory />}
         </div>
         <div className="lp-hero-offer" data-scroll-item="up">

@@ -88,7 +88,7 @@
   text-wrap: pretty;
 }
 .lp-intro p { margin-top: 1rem; }
-.lp-intro > .button { margin-top: 1.25rem; }
+.lp-hero-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
 .lp-intro .lp-promise {
   color: var(--oxide);
   font-size: 1.13em;
