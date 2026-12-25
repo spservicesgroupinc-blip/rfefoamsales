@@ -1,7 +1,7 @@
 import { formatPrice } from './comparisons';
 
 export const byotStartingPrice = formatPrice(25995);
-export const salesPhone = (import.meta.env.VITE_RFE_SALES_PHONE ?? '').trim() || '260-414-9691';
+export const salesPhone = (import.meta.env.VITE_RFE_SALES_PHONE ?? '').trim() || '317-426-6473';
 export const models = ['air', 'rh500'] as const;
 export type Machine = typeof models[number];
 export const machineNames = { air: 'RFE Air', rh500: 'RFE RH500' };

@@ -137,11 +137,11 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
 
         <div className="header-actions">
           {onLanding ? (
-            <a className="partner-phone" href="tel:2604149691" aria-label="Call RFE at 260-414-9691" onClick={closeMenu}>
-              <Phone size={17} aria-hidden="true" /> <span>260-414-9691</span>
+            <a className="partner-phone" href="tel:3174266473" aria-label="Call RFE at 317-426-6473" onClick={closeMenu}>
+              <Phone size={17} aria-hidden="true" /> <span>317-426-6473</span>
             </a>
           ) : <>
-            <a className="header-call" href="tel:2604149691" aria-label="Call RFE Foam Equipment" onClick={closeMenu}>
+            <a className="header-call" href="tel:3174266473" aria-label="Call RFE Foam Equipment" onClick={closeMenu}>
               <Phone size={19} aria-hidden="true" />
             </a>
             <MagneticLink className="button button--primary header-quote" aria-label={quoteLabel} href={quoteHref} onClick={closeMenu}>

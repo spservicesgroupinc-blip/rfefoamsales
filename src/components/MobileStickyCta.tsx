@@ -25,7 +25,7 @@ export function MobileStickyCta() {
 
   return (
     <div className="mobile-cta" data-visible={visible} aria-hidden={!visible}>
-      <a className="mobile-cta__call" href="tel:2604149691" tabIndex={visible ? 0 : -1}>
+      <a className="mobile-cta__call" href="tel:3174266473" tabIndex={visible ? 0 : -1}>
         <Phone size={16} aria-hidden="true" /> Call
       </a>
       <a className="mobile-cta__quote" href="#quote-form" tabIndex={visible ? 0 : -1}>

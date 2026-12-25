@@ -49,7 +49,7 @@ Never invent prices, specs, warranties, APRs, SLAs or testimonials. Use [REQUEST
 |---|---|
 | **Company** | RFE Foam Equipment |
 | **Tagline** | `INNOVATIVE EQUIPMENT SOLUTIONS` |
-| **Contact** | `260-414-9691` · `www.rfefoamequipment.com` |
+| **Contact** | `317-426-6473` · `www.rfefoamequipment.com` |
 | **Rig and proportioner action** | Apply to purchase |
 | **Parts and accessory action** | Get a written quote |
 | **Partnership action** | Apply for the partnership |

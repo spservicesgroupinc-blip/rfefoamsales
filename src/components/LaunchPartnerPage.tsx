@@ -233,10 +233,10 @@ function injectSeoMetadata(partnership: boolean) {
       '@id': `${SITE_URL}/#organization`,
       name: 'RFE Foam Equipment',
       url: SITE_URL,
-      telephone: '+12604149691',
+      telephone: '+13174266473',
       contactPoint: {
         '@type': 'ContactPoint',
-        telephone: '+12604149691',
+        telephone: '+13174266473',
         contactType: 'sales',
       },
     },
@@ -270,7 +270,7 @@ export function LaunchPartnerPage() {
             <summary>What’s in the base rig?</summary>
             <p>It includes a {new Intl.ListFormat('en-US').format(rig.includes).toLowerCase()}. It uses jobsite power and excludes a generator. We’ll confirm power requirements and any changes in writing.</p>
           </details>
-          <a className="lp-more" href="tel:2604149691"><Phone size={18} aria-hidden="true" /> 260-414-9691</a>
+          <a className="lp-more" href="tel:3174266473"><Phone size={18} aria-hidden="true" /> 317-426-6473</a>
         </div>
       </PartnerApplicationForm>
     </div>

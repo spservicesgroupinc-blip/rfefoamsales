@@ -25,8 +25,8 @@ export function ServiceRequestSection() {
             When something breaks, your crew shouldn’t be sitting around waiting on a part. Call us with
             your model and what it’s doing. We’ll help you find the problem and fix it.
           </p>
-          <a className="button button--primary service-call" href="tel:2604149691">
-            <Phone size={17} aria-hidden="true" /> Call the shop · 260-414-9691
+          <a className="button button--primary service-call" href="tel:3174266473">
+            <Phone size={17} aria-hidden="true" /> Call the shop · 317-426-6473
           </a>
         </div>
 

@@ -204,7 +204,7 @@ export function RequestSummary({
         </button>
         {deliveryStatus !== 'sent' && (
           <>
-            <a className="shop-call" href="tel:2604149691">Call 260-414-9691</a>
+            <a className="shop-call" href="tel:3174266473">Call 317-426-6473</a>
             <button type="button" className="button button--outline" onClick={onEdit}>Edit details</button>
           </>
         )}

@@ -31,7 +31,7 @@ export function Footer({ awayFromHome = false, byot = false }: { awayFromHome?: 
         <div className="footer-end">
           <p className="footer-identity-line">
             RFE FOAM EQUIPMENT | INNOVATIVE EQUIPMENT SOLUTIONS |{' '}
-            <a href="tel:2604149691" className="footer-phone">260-414-9691</a>
+            <a href="tel:3174266473" className="footer-phone">317-426-6473</a>
           </p>
           <small>© {new Date().getFullYear()} RFE Foam Equipment</small>
         </div>

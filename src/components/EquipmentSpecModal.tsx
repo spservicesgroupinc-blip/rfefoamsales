@@ -110,7 +110,7 @@ export function EquipmentSpecModal({ item, onClose, onQuoteItem }: EquipmentSpec
         >
           {item.category === 'proportioners' ? 'Apply to purchase' : 'Get a quote'} <ArrowUpRight size={17} aria-hidden="true" />
         </MagneticButton>
-        <a className="button button--outline equipment-dialog__service" href="tel:2604149691">
+        <a className="button button--outline equipment-dialog__service" href="tel:3174266473">
           Call about parts <Phone size={16} aria-hidden="true" />
         </a>
       </footer>

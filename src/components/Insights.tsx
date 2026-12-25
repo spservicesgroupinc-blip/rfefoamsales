@@ -42,7 +42,7 @@ function CartridgeComparison() {
       <details className="gun-explainer">
         <summary>Which guns use cartridges? What else can be serviced?</summary>
         <p>The <a href="https://www.graco.com/us/en/contractor/product/19y300-fusion-pc.html">Fusion PC</a> combines several fluid-section parts in one cartridge. The <a href="https://www.graco.com/content/dam/graco/tech_documents/manuals/3A9/3A9329/3A9329EN.pdf#page=32">Fusion FX manual</a> describes inspection, cleaning and testing before replacement. Both models have separately serviceable parts. The original <a href="https://www.graco.com/content/dam/graco/tech_documents/manuals/309/309550/309550EN.pdf#page=25">Fusion AP</a> uses individual side seals. Check your model and any retrofits before comparing receipts.</p>
-        <p>RFE’s split side blocks, rear-access screens and replaceable orifice inserts let you stock individual components. For a parts list or help matching wear items, <a href="tel:2604149691">call the shop</a>.</p>
+        <p>RFE’s split side blocks, rear-access screens and replaceable orifice inserts let you stock individual components. For a parts list or help matching wear items, <a href="tel:3174266473">call the shop</a>.</p>
       </details>
     </>
   );
@@ -86,7 +86,7 @@ export default function InsightsPage({ article }: { article: boolean }) {
               <h2>Questions about the RFE gun?</h2>
               <div className="insights-actions">
                 <a className="button button--primary" href={quote}>Get a gun quote <ArrowUpRight size={17} aria-hidden="true" /></a>
-                <a className="insights-link" href="tel:2604149691">Call the shop · 260-414-9691</a>
+                <a className="insights-link" href="tel:3174266473">Call the shop · 317-426-6473</a>
               </div>
             </div>
           </>

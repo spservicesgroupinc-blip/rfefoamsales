@@ -21,7 +21,7 @@ export function HeroSection() {
           <nav className="hero-proof" aria-label="Equipment shortcuts">
             <a href="/byot">Rig packages</a>
             <a href="#service">Parts &amp; repair</a>
-            <a href="tel:2604149691">260-414-9691</a>
+            <a href="tel:3174266473">317-426-6473</a>
           </nav>
         </div>
         <ResilientImage

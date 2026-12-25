@@ -145,7 +145,7 @@ export function PartnerApplicationForm({ children }: { children: ReactNode }) {
                 {(!result || failed) && <button className="button button--primary" disabled={busy} onClick={deliver}>
                   {busy ? 'Sending…' : failed ? 'Retry sending' : connected ? 'Submit application' : 'Create draft'}
                 </button>}
-                {result && <a href="tel:2604149691" className="lp-more">Call 260-414-9691</a>}
+                {result && <a href="tel:3174266473" className="lp-more">Call 317-426-6473</a>}
               </div>
             </div>
           )}

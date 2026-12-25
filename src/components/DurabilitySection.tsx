@@ -53,7 +53,7 @@ export function DurabilitySection() {
             ))}
           </div>
 
-          <a className="button button--outline" href="tel:2604149691">
+          <a className="button button--outline" href="tel:3174266473">
             Call for service <Phone size={18} aria-hidden="true" />
           </a>
         </div>

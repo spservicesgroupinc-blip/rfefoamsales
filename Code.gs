@@ -51,8 +51,8 @@ var CONFIG = {
   // rfefoamequipment.com was unregistered on Dec 25, 2026. Point this at the owned domain once it is live.
   COMPANY_WEBSITE: 'https://rfefoamsales.vercel.app',
   COMPANY_LOGO_URL: 'https://rfefoamsales.vercel.app/assets/landing/rfe-logo.png',
-  COMPANY_PHONE: '260-414-9691',
-  COMPANY_PHONE_HREF: '+12604149691',
+  COMPANY_PHONE: '317-426-6473',
+  COMPANY_PHONE_HREF: '+13174266473',
 
   // Leave blank to use the bound Google Sheet, or let setup() create one automatically.
   // Accepts either a Spreadsheet ID or a full Google Sheets URL.
