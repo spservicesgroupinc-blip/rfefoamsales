@@ -88,6 +88,7 @@
   text-wrap: pretty;
 }
 .lp-intro p { margin-top: 1rem; }
+.lp-intro .lp-hero-note { margin-top: .75rem; font-size: .9rem; }
 .lp-hero-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
 .lp-intro .lp-promise {
   color: var(--oxide);
@@ -100,7 +101,8 @@
 .lp-hero .lp-actions { gap: .6rem 1.25rem; }
 .lp-hero .lp-more { color: var(--oxide); }
 .lp-hero h1 {
-  font-size: clamp(1.95rem, 3.38vw, 3.1rem);
+  font-size: clamp(2.2rem, 4.1vw, 3.9rem);
+  text-wrap: balance;
   color: var(--ink);
 }
 .lp-hero h1 span { display: block; }
@@ -329,7 +331,7 @@
     margin: 0 calc(-1 * var(--page-gutter)) .85rem;
   }
   .lp-hero-film { border-radius: 0; }
-  .lp-hero h1 { font-size: clamp(1.4rem, 6.95vw, 2.85rem); line-height: 1.14; }
+  .lp-hero h1 { font-size: clamp(1.55rem, 8.1vw, 3.2rem); line-height: 1.14; }
   .lp-intro .lp-promise {
     margin-top: .65rem;
     font-size: clamp(1rem, 4.05vw, 1.125rem);
@@ -346,21 +348,6 @@
   .lp-price p + p { margin-top: .35rem; font-size: .94rem; line-height: 1.45; }
   .lp-price strong { margin-bottom: .15rem; text-wrap: balance; }
   .lp-hero .lp-actions { margin-bottom: .6rem; }
-  .lp-shop-story { border-top: 1px solid #c7bfb4; }
-  .lp-shop-story summary {
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 3.5rem;
-    font-weight: 700;
-    list-style: none;
-  }
-  .lp-shop-story summary::-webkit-details-marker { display: none; }
-  .lp-shop-story svg { color: var(--oxide); flex: none; }
-  .lp-shop-story[open] svg { transform: rotate(180deg); }
-  .lp-shop-story p { margin-bottom: 1rem; color: var(--muted); line-height: 1.6; }
-  .lp-shop-story p:last-child { margin-bottom: 1.75rem; }
   .lp-training, .lp-call { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .lp-lead { max-width: none; margin-block: .8rem 0; font-size: 1rem; line-height: 1.5; }
   .lp-kicker { margin-bottom: .5rem; }

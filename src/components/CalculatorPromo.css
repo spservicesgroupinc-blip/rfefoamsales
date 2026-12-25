@@ -1,0 +1,76 @@
+.calc-promo {
+  --focus-color: var(--brand-gold);
+  position: fixed;
+  z-index: 9;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  width: min(24rem, 100vw - 2rem);
+  padding: .5rem .25rem 0 0;
+  border: 1px solid #ffffff24;
+  border-radius: var(--radius-panel);
+  background: #111113;
+  color: white;
+  box-shadow: 0 .75rem 2rem #14121140;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform 260ms ease-out, opacity 260ms ease-out;
+}
+.calc-promo[data-dragging="true"] { cursor: grabbing; transition: none; }
+.calc-promo-grip {
+  position: absolute;
+  top: .45rem;
+  left: 50%;
+  width: 2.25rem;
+  height: 4px;
+  margin-left: -1.125rem;
+  border-radius: 4px;
+  background: #ffffff4d;
+}
+.calc-promo a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: .9rem;
+  min-width: 0;
+  padding: .85rem .25rem .95rem 1rem;
+  border-radius: var(--radius-panel);
+}
+.calc-promo-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-control);
+  background: var(--brand-red);
+}
+.calc-promo-copy { display: grid; gap: .2rem; line-height: 1.3; }
+.calc-promo-copy strong { font-size: 1.03rem; letter-spacing: -.02em; }
+.calc-promo-copy span { display: flex; align-items: center; gap: .3rem; color: var(--brand-gold); font-size: .94rem; font-weight: 600; }
+.calc-promo a:hover .calc-promo-copy span { text-decoration: underline; text-underline-offset: .2em; }
+.calc-promo button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: #cfc8bf;
+  cursor: pointer;
+}
+.calc-promo button:hover { color: white; background: #ffffff14; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .calc-promo { animation: calc-promo-in 520ms cubic-bezier(.22, 1, .36, 1); }
+}
+@keyframes calc-promo-in { from { transform: translateY(calc(100% + 2rem)); } }
+
+@media (max-width: 30rem) {
+  .calc-promo { right: 1rem; left: 1rem; width: auto; }
+}

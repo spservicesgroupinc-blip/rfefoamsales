@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Calculator, ChevronDown, Pause, Phone, Play } from 'lucide-react';
-import { useMediaQuery, useMotionPreferences } from '../motion/SiteMotion';
+import { ArrowUpRight, Calculator, Pause, Phone, Play } from 'lucide-react';
+import { useMotionPreferences } from '../motion/SiteMotion';
+import { CalculatorPromo } from './CalculatorPromo';
 import { PartnerApplicationForm } from './PartnerApplicationForm';
+import { CALCULATOR_URL } from '../data/calculator';
 import { formatPrice } from '../data/comparisons';
 import { SHORE_POWER_STARTER_RIG as rig } from '../data/equipment';
 import './LaunchPartnerPage.css';
 
 const SITE_URL = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env
   ?.VITE_SITE_URL ?? 'https://rfefoamsales.vercel.app';
-
-// Installed copies stay tied to this address, so update it here if the app moves.
-const CALCULATOR_URL = 'https://rfemobile-building-calculator.vercel.app/';
 
 const audiences = [
   {
@@ -47,15 +46,6 @@ function ApplyLink() {
   return <a className="button button--primary" href="/equipment?application=1#quote-form">
     Apply to purchase <ArrowUpRight size={18} aria-hidden="true" />
   </a>;
-}
-
-function ShopStory() {
-  return (
-    <>
-      <p>Start with the work you plan to do. We’ll help you choose a spray foam rig around your projects, available power and equipment you already own, with the configuration and costs explained in writing.</p>
-      <p>Our shop stays part of the picture as you put your equipment to work, with help on operation, maintenance and replacement parts.</p>
-    </>
-  );
 }
 
 const heroScenes = [
@@ -102,26 +92,23 @@ function HeroPhotos() {
 }
 
 function ProjectIntro() {
-  const compact = useMediaQuery('(max-width: 56rem)');
   return (
     <section className="lp-hero" id="shore-power-rig" aria-labelledby="lp-hero-title">
       <div className="page-shell lp-hero-inner">
         <HeroPhotos />
         <div className="lp-intro" data-scroll-item="right">
           <h1 id="lp-hero-title">
-            <span>Spray foam equipment got too expensive and too hard to fix.</span>{' '}
+            <span>Spray foam equipment got too expensive.</span>{' '}
             <span>So we started <b className="brand-end">RFE<i className="brand-dot">.</i></b></span>
           </h1>
-          <p className="lp-promise">We’re a small, family-owned shop. We sell equipment you can work on yourself, teach you to run it and help you find the right parts.</p>
-          <p className="lp-signoff">Ryan Russell, owner</p>
-          <p>Complete rigs and proportioners start with an application. We review each one personally before approving a purchase, and training is required. If we sell it to you, we teach you to run it.</p>
+          <p className="lp-promise">A family-owned shop with straightforward pricing and no corporate markup.</p>
           <div className="lp-hero-buttons">
             <ApplyLink />
             <a className="button button--outline" href={CALCULATOR_URL} target="_blank" rel="noopener">
               <Calculator size={18} aria-hidden="true" /> Free foam calculator
             </a>
           </div>
-          {!compact && <ShopStory />}
+          <p className="lp-hero-note">Rigs and proportioners require approval and training.</p>
         </div>
         <div className="lp-hero-offer" data-scroll-item="up">
           <StarterPrice />
@@ -129,12 +116,6 @@ function ProjectIntro() {
             <a className="lp-more" href="/launch-partner">Starter partnership application <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
-        {compact && (
-          <details className="lp-shop-story" data-scroll-item="up">
-            <summary>Why buy from RFE? <ChevronDown size={20} aria-hidden="true" /></summary>
-            <ShopStory />
-          </details>
-        )}
       </div>
     </section>
   );
@@ -260,6 +241,7 @@ export function StarterRigPage() {
       <HowItWorks />
       <ProjectExamples />
       <OwnerMessage />
+      <CalculatorPromo after=".lp-hero-buttons" />
     </div>
   );
 }
