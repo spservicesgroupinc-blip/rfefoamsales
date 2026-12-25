@@ -16,19 +16,19 @@ const audiences = [
     title: 'Farmers and property owners',
     photo: 'landing/barn-project.jpg',
     alt: 'A truck and spray foam trailer parked outside a pole barn',
-    text: 'Bring your barn dimensions and any insulation estimates. We’ll look at the work you have planned and whether owning a rig makes sense.',
+    text: 'Bring your barn dimensions. We’ll see if owning a rig makes sense.',
   },
   {
     title: 'Builders and contractors',
     photo: 'landing/framed-jobsite.webp',
     alt: 'A framed building ready for insulation',
-    text: 'Already hiring out insulation? Bring a job you’ve sold. Let’s work through the equipment, crew time and training you’d need to do it yourself.',
+    text: 'Hiring out insulation? Let’s see what it takes to do it yourself.',
   },
   {
     title: 'New business owners',
     photo: 'turnkey-trailer-daylight.jpg',
     alt: 'A spray foam trailer in the RFE workshop',
-    text: 'Starting a spray foam business? Bring a project you expect to bid. We’ll work through material costs, labor and what to charge your customer.',
+    text: 'Bring a job you want to bid. We’ll talk through the equipment it takes.',
   },
 ];
 
@@ -147,20 +147,20 @@ function HowItWorks() {
         <div data-scroll-item="left">
           <p className="lp-kicker">How we work with you</p>
           <h2 id="training-title">The right equipment. The knowledge to run it.</h2>
-          <p className="lp-lead">Committed beginners and experienced operators are welcome to apply.</p>
+          <p className="lp-lead">Committed beginners and pros can apply.</p>
         </div>
         <ol>
           <li data-scroll-item="right">
             <h3>Tell us about your work.</h3>
-            <p>Share your projects, experience and equipment needs.</p>
+            <p>Share your projects and equipment needs.</p>
           </li>
           <li data-scroll-item="right">
             <h3>We review your application personally.</h3>
-            <p>We discuss your plans and determine whether an RFE setup is the right fit.</p>
+            <p>We make sure an RFE setup fits your plans.</p>
           </li>
           <li data-scroll-item="right">
             <h3>Learn your equipment.</h3>
-            <p>Training covers operation, maintenance and troubleshooting, with arrangements discussed individually.</p>
+            <p>We train you to run it, maintain it and troubleshoot it.</p>
           </li>
         </ol>
       </div>
@@ -174,10 +174,9 @@ function OwnerMessage() {
       <div className="page-shell">
         <div>
           <h2>We believe owning a spray foam business should be within reach again.</h2>
-          <p>I started RFE because I believe the people who sell you equipment should take the time to understand your work, teach you how to use it and support you as you put it to work.</p>
           <p>Some of my employees went on to start their own businesses. I helped them do it.</p>
           <p className="lp-signoff">Ryan Russell, owner of RFE Foam Equipment</p>
-          <a className="lp-more" href="/equipment#helping-owners">Read our story <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a className="lp-more" href="/our-story">Read our story <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
         <ApplyLink />
       </div>
@@ -254,7 +253,7 @@ export function LaunchPartnerPage() {
         <div className="lp-invitation">
           <p className="lp-kicker">Starter rig partnership application</p>
           <h1 id="lp-apply-title">Tell us about your projects.</h1>
-          <p>Tell us what you want to spray and where you’d like help. We review each application individually. The interview covers your equipment, hands-on training and costs before you commit.</p>
+          <p>Tell us what you want to spray. We review every application personally.</p>
           <StarterPrice />
           <details>
             <summary>What’s in the base rig?</summary>

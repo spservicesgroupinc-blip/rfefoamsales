@@ -72,7 +72,7 @@ export function ByotQuote({ selection, onSelect }: Props) {
       <div className="page-shell">
         <p className="section-kicker">Equipment application</p>
         <h2 id="byot-quote-heading">Apply for your RFE setup.</h2>
-        <p>Rig and proportioner purchases require approval and training. We review each application individually and discuss training arrangements with you.</p>
+        <p>We review every application personally. Approval and training are required.</p>
         <form ref={formRef} hidden={Boolean(summary)} onSubmit={submit}>
           <fieldset disabled={busy} className="byot-fields">
             <legend className="sr-only">Equipment application details</legend>
@@ -124,11 +124,6 @@ export function ByotQuote({ selection, onSelect }: Props) {
                 </div>
               </fieldset>
             ))}
-            {configuration === 'byot' && (
-              <div className="byot-chips">
-                <label><input type="checkbox" name="prep" />Need trailer prep / insulation</label>
-              </div>
-            )}
             <div className="byot-inputs">
               <label>
                 Name
@@ -163,15 +158,25 @@ export function ByotQuote({ selection, onSelect }: Props) {
                 Email
                 <input required name="email" type="email" autoComplete="email" maxLength={200} />
               </label>
-              {configuration === 'byot' && <label>
-                Trailer size / axle rating (optional)
-                <input name="dimensions" maxLength={500} />
-              </label>}
-              {configuration !== 'hardware' && <label>
-                Power setup and custom requests (optional)
-                <input name="customization" maxLength={500} />
-              </label>}
             </div>
+            {configuration !== 'hardware' && <details className="byot-more">
+              <summary>Add more details (optional)</summary>
+              {configuration === 'byot' && (
+                <div className="byot-chips">
+                  <label><input type="checkbox" name="prep" />Need trailer prep / insulation</label>
+                </div>
+              )}
+              <div className="byot-inputs">
+                {configuration === 'byot' && <label>
+                  Trailer size / axle rating
+                  <input name="dimensions" maxLength={500} />
+                </label>}
+                <label>
+                  Power setup and custom requests
+                  <input name="customization" maxLength={500} />
+                </label>
+              </div>
+            </details>}
             <div className="request-honeypot" aria-hidden="true">
               <label>
                 Website

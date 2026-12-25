@@ -38,7 +38,7 @@ export default function ByotPage() {
             truck or trailer.
           </h1>
           <p>
-            We’ll check the fit with you, then install the system at our shop or ship it on a skid.
+            We install it at our shop or ship it to you on a skid.
           </p>
           <a className="button button--primary" href="#byot-packages">
             See RFE packages <ArrowDownRight size={17} />
@@ -56,14 +56,13 @@ export default function ByotPage() {
           ))}
         </div>
         <p className="byot-mode-note" aria-live="polite">
-          {configuration === 'hardware' ? 'Use your existing rig. Installation is quoted separately.'
-            : configuration === 'byot' ? <>From <strong>{byotStartingPrice}</strong> with your vehicle. Choose shop installation or a shipped skid. Tax, freight and optional prep are extra.</>
-            : 'RFE supplies the trailer. We’ll quote your custom build based on the equipment and power setup you choose.'}
+          {configuration === 'hardware' ? 'Installation is quoted separately.'
+            : configuration === 'byot' ? <>From <strong>{byotStartingPrice}</strong> with your vehicle. Tax, freight and optional prep are extra.</>
+            : 'We supply the trailer and quote your custom build.'}
         </p>
         <div className="byot-rigs">
           {models.map(machine => (
             <article key={machine} className="byot-rig">
-              <p className="section-kicker">{configurations[configuration]}</p>
               <h3>{machineNames[machine]}</h3>
               <p>{machine === 'rh500' ? 'Hydraulic · up to 45 lb/min' : 'Air-driven · up to 25 lb/min'}</p>
               <details>
@@ -94,14 +93,13 @@ export default function ByotPage() {
           <article>
             <h3>In-shop custom install</h3>
             <p>
-              Drop off your clean, empty truck or trailer. RFE mounts, plumbs and wires the system.
+              Drop off your empty truck or trailer. We mount, plumb and wire it.
             </p>
           </article>
           <article>
             <h3>Pre-built drop-in skid</h3>
             <p>
-              RFE ships a pre-plumbed steel skid nationwide. Unload it with a forklift and bolt it
-              into your rig.
+              We ship it pre-plumbed. Unload it with a forklift and bolt it in.
             </p>
           </article>
         </div>

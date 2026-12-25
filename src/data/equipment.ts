@@ -29,14 +29,6 @@ export interface ServiceCapability {
   description: string;
 }
 
-export interface DurabilityPillar {
-  number: string;
-  title: string;
-  metric: string;
-  detail: string;
-  guarantee: string;
-}
-
 export const BRAND_ASSETS = {
   logoBanner: '/assets/aistudio/Gemini_Generated_Image_a3tfyqa3tfyqa3tf_f912190e.jpg',
 };
@@ -94,7 +86,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     imageAlt: 'RFE RH500 Hydraulic Machine proportioner with digital control panel and dual pressure gauges',
     featured: true,
     summary:
-      'Hydraulic drive with a touchscreen and side-mounted pumps. Hose, gun and transfer pumps are quoted separately.',
+      'Hydraulic, with a touchscreen. Hose, gun and transfer pumps quoted separately.',
     hoverHighlight: 'Supports up to 310 ft of heated hose. No cellular gateway, remote telemetry or automatic pressure balancing.',
     specs: [
       { label: 'Max Working Pressure', value: '3,000 PSI' },
@@ -117,7 +109,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     categoryLabel: 'Air-driven proportioner',
     image: '/assets/compare/rfe-r10-air-machine.jpg',
     imageAlt: 'Blue RFE air-driven proportioner on a wheeled frame',
-    summary: 'A wheeled machine with analog pressure gauges and separate temperature controls for each side.',
+    summary: 'Air-driven, on wheels, with simple analog gauges.',
     hoverHighlight: 'Confirm the power configuration and hose length with the shop.',
     specs: [
       { label: 'Max working pressure', value: '2,000 PSI' },
@@ -138,7 +130,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     image: '/assets/aistudio/branded_gun_0a67063b.png',
     imageAlt: 'RFE Foam Equipment black air-purge spray gun with stainless steel trigger and shutoff manifold',
     summary:
-      'Replace individual seals and clean the rear-access filters without buying a sealed cartridge.',
+      'Replace the worn seal. Keep the gun.',
     hoverHighlight: 'Zero-solvent air-purge clearing minimizes tip buildup and speeds up jobsite turnarounds.',
     specs: [
       { label: 'Max Fluid Pressure', value: '3,500 PSI' },
@@ -162,7 +154,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     image: '/assets/aistudio/transfer-pump_3d6572b1.jpg',
     imageAlt: 'RFE Foam Equipment blue pneumatic transfer pump with stainless steel tie rods and regulator valve',
     summary:
-      'Move A and B materials from the drums to your proportioner with a pneumatic transfer pump.',
+      'Feeds A and B material to your machine.',
     hoverHighlight: 'Heavy stainless tie-rods and high-flow air motor keep high-viscosity drums feeding smoothly.',
     specs: [
       { label: 'Pressure Ratio', value: '2:1 Pneumatic' },
@@ -186,7 +178,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     image: '/assets/landing/heated-hose-diagram.svg',
     imageAlt: 'Diagram of the paired A and B lines in a 100 ft heated hose',
     directPrice: DIRECT_RETAIL.hose100Ft,
-    summary: 'Paired A and B lines with internal heat and a hose sensor. Ask the shop to check machine compatibility.',
+    summary: 'Internal heat and a hose sensor. Ask us about compatibility.',
     hoverHighlight: 'Confirm the total run and sensor connection before ordering.',
     specs: [
       { label: 'Length', value: '100 ft' },
@@ -204,45 +196,18 @@ export const SERVICE_CAPABILITIES: ServiceCapability[] = [
     id: 'proportioner',
     title: 'Proportioner Calibration',
     serviceTypeValue: 'Proportioner Calibration & Repair',
-    description: 'Ratio balancing, hydraulic seal kits, heater block testing, and touchscreen controller servicing.',
+    description: 'Ratio, seals, heaters and controls.',
   },
   {
     id: 'rebuild',
     title: 'Gun & Pump Rebuilds',
     serviceTypeValue: 'Spray Gun & Transfer Pump Rebuild',
-    description: 'Ultrasonic cleaning, fresh side seals, mix chamber replacement, and transfer pump packing kits.',
+    description: 'Cleaning, seals, mix chambers and packings.',
   },
   {
     id: 'preventive',
     title: 'Preventive Maintenance',
     serviceTypeValue: 'Preventive Rig Maintenance',
-    description: 'Seasonal heated-hose inspections, fluid filter changes, and pressure safety checks before peak runs.',
-  },
-];
-
-export const DURABILITY_PILLARS: DurabilityPillar[] = [
-  {
-    number: '01.',
-    title: 'Equipment You Can Service',
-    metric: 'Built for Daily Use',
-    detail:
-      'Heavy-duty frames and accessible components are built for trailer vibration, rough jobsites, and long days spraying foam.',
-    guarantee: 'Ask the shop about the setup and testing for your machine.',
-  },
-  {
-    number: '02.',
-    title: 'In-Stock OEM Parts & Seal Kits',
-    metric: 'Parts Matching',
-    detail:
-      'Critical wear items—side seals, mix chambers, O-rings, transfer pump packings, and heater sensors—are available through the shop.',
-    guarantee: 'Give us your model number and we’ll help match the part before you order.',
-  },
-  {
-    number: '03.',
-    title: 'Technicians Who Know Spray Rigs',
-    metric: 'Shop Repairs',
-    detail:
-      'Our service bay repairs RFE and major-brand spray foam rigs. Bring your trailer in or send in your pumps and guns for repair.',
-    guarantee: 'Clear upfront repair estimates before a single wrench turns.',
+    description: 'Hoses, filters and pressure checks.',
   },
 ];

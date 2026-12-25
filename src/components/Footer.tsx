@@ -19,7 +19,7 @@ export function Footer({ awayFromHome = false, byot = false }: { awayFromHome?: 
             <a href="/byot">Rig packages</a>
             <a href="/launch-partner">Starter rig</a>
             <a href={INSIGHTS_PATH}>Insights</a>
-            <a href={`${home}#our-story`}>Our story</a>
+            <a href="/our-story">Our story</a>
             <a href={`${home}#service`}>Service &amp; repair</a>
             <a href={byot ? '#byot-quote' : home + '#quote-form'}>{byot ? 'Apply for a rig' : 'Equipment quote'}</a>
           </nav>

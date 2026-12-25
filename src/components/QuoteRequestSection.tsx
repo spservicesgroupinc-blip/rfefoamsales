@@ -126,8 +126,8 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
           <h2 id="quote-section-title" className="section-title">{application ? 'Tell us about your work.' : 'Know the cost before you commit.'}</h2>
           <p className="section-intro">
             {application
-              ? 'We review each application individually. Rig and proportioner purchases require approval and training; arrangements are discussed with you.'
-              : 'Tell us what you plan to spray. Include hose length and site voltage if you know them. We’ll put the equipment and price in writing.'}
+              ? 'We review every application personally. Approval and training are required.'
+              : 'Tell us what you spray. We’ll put the equipment and price in writing.'}
           </p>
         </div>
 

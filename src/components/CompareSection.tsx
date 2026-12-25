@@ -13,7 +13,7 @@ export function CompareSection({ onOpenComparison }: CompareSectionProps) {
         <div className="compare-intro">
           <p className="section-kicker">Side by side</p>
           <h2 className="section-title" id="compare-heading">Compare equipment.</h2>
-          <p className="section-intro">Check output, features and what’s included before you choose a machine, gun or hose.</p>
+          <p className="section-intro">See prices and specs side by side.</p>
         </div>
         <div className="compare-grid">
           {COMPARISONS.map(item => (

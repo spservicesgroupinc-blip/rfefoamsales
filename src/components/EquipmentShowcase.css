@@ -655,3 +655,24 @@
   .equipment-grid .equipment-summary { display: none; }
   .equipment-card .equipment-specs { margin-top: .9rem; }
 }
+
+/* Phones: photo beside the name, price and action so several products fit on a screen. */
+@media (max-width: 40rem) {
+  .equipment-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .equipment-card, .equipment-grid[data-filtered="true"] .equipment-card {
+    display: grid;
+    grid-template-columns: 8.25rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+  .equipment-card .equipment-visual { aspect-ratio: 1 / 1.1; border-radius: var(--radius-control); }
+  .equipment-card .equipment-card__body { padding: 0; }
+  .equipment-card h3 { margin: 0; font-size: 1.2rem; }
+  .equipment-card :is(.equipment-model, .equipment-category, .equipment-specs, .equipment-zoom) { display: none; }
+  .equipment-card .equipment-summary { display: block; margin: .3rem 0 0; font-size: .84rem; line-height: 1.4; }
+  .equipment-card :is(.equipment-direct-price, .equipment-quote-price) { margin-top: .25rem; }
+  .equipment-card .equipment-card__actions { margin-top: .6rem; gap: 0 .9rem; justify-content: flex-start; }
+  .equipment-card .equipment-card__quote { min-height: 2.75rem; padding: .6rem .8rem; }
+}

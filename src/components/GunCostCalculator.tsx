@@ -24,10 +24,10 @@ export function GunCostCalculator() {
   }
 
   return (
-    <section id="calculator" className="gun-calculator" tabIndex={-1} aria-labelledby="gun-calculator-heading">
+    <section className="gun-calculator" aria-labelledby="gun-calculator-heading">
       <span className="insights-label">Three-year cost comparison · One gun</span>
       <h2 id="gun-calculator-heading">What did you spend last year?</h2>
-      <p>Use last year’s receipts or your best estimates. If you already own a gun, the money you paid for it stays out of the calculation.</p>
+      <p>Use your receipts or your best guess.</p>
       <div className="insights-split">
         <div className="gun-inputs">
           <label>What are you deciding?
@@ -59,7 +59,7 @@ export function GunCostCalculator() {
           {keep && <p className="insights-note">Switching today costs {formatPrice(RFE_SPRAY_GUN_PRICE)}. To recover that in three years, your annual running costs would need to fall by about {formatCents(RFE_SPRAY_GUN_PRICE * 100 / 3)}.</p>}
         </div>
       </div>
-      <p className="insights-note">Each total adds today’s purchase to three years of the annual costs you enter. Blank labor and downtime fields count as zero. Estimates assume consistent usage and exclude resale, tax, freight, financing and upgrades.</p>
+      <p className="insights-note">Adds today’s purchase to three years of the costs you enter. Blank labor counts as zero. Excludes resale, tax, freight and upgrades.</p>
     </section>
   );
 }

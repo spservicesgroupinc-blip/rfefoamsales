@@ -10,7 +10,7 @@ export function HeroSection() {
           <p className="section-kicker hero-kicker">Family-owned equipment shop</p>
           <h1 id="hero-title">Choose the right equipment for your work.</h1>
           <p className="hero-intro">
-            Tell us about your jobs and what you already own. We’ll help you decide what to keep, explain what to buy and teach you how to use it.
+            Tell us about your jobs. We’ll help you work out what to keep and what to buy.
           </p>
           <div className="hero-actions">
             <a className="button button--primary" id="hero-primary-cta" href="#quote-form">Get a written quote</a>

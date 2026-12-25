@@ -7,9 +7,8 @@ import { CARTRIDGE_ARTICLE_PATH, INSIGHTS_PATH } from './data/gunCost';
 import { ByotIntro } from './components/ByotIntro';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
-import { OurStorySection } from './components/OurStorySection';
+import { OurStoryPage, OurStoryTeaser } from './components/OurStorySection';
 import { EquipmentShowcase } from './components/EquipmentShowcase';
-import { DurabilitySection } from './components/DurabilitySection';
 import { ServiceRequestSection } from './components/ServiceRequestSection';
 import { QuoteRequestSection } from './components/QuoteRequestSection';
 import { EquipmentSpecModal } from './components/EquipmentSpecModal';
@@ -162,13 +161,14 @@ export default function App() {
   const isByot = path === '/byot';
   const isArticle = path === CARTRIDGE_ARTICLE_PATH;
   const inInsights = isArticle || path === INSIGHTS_PATH;
+  const isStory = path === '/our-story';
   const isStarter = path === '';
   const isLaunchPartner = path === '/launch-partner';
 
   return (
     <div id="top" className={isByot ? 'byot-route' : undefined}>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header page={isByot ? 'byot' : inInsights ? 'insights' : isStarter ? 'starter' : isLaunchPartner ? 'launch-partner' : 'home'} />
+      <Header page={isByot ? 'byot' : inInsights || isStory ? 'insights' : isStarter ? 'starter' : isLaunchPartner ? 'launch-partner' : 'home'} />
       <main id="main-content" tabIndex={-1}>
         {isByot ? (
           <Suspense fallback={<p className="page-shell section-space" role="status">Loading RFE BYOT packages…</p>}><ByotPage /></Suspense>
@@ -176,6 +176,8 @@ export default function App() {
           <Suspense fallback={<div className="insights"><p className="page-shell section-space" role="status">Loading insights…</p></div>}>
             <InsightsPage article={isArticle} />
           </Suspense>
+        ) : isStory ? (
+          <OurStoryPage />
         ) : isStarter ? (
           <StarterRigPage />
         ) : isLaunchPartner ? (
@@ -189,19 +191,18 @@ export default function App() {
               onInspectSpecs={setInspectedItem}
               onInspectImage={inspectEquipmentImage}
             />
-            <ByotIntro />
-            <LaunchPartnerCallout />
             <CompareSection onOpenComparison={openComparison} />
             <ServiceRequestSection />
-            <OurStorySection />
-            <DurabilitySection />
+            <ByotIntro />
+            <LaunchPartnerCallout />
             <InsightsTeaser />
+            <OurStoryTeaser />
             <QuoteRequestSection selection={quoteSelection} />
             <MobileStickyCta />
           </>
         )}
       </main>
-      <Footer byot={isByot} awayFromHome={inInsights || isByot || isLaunchPartner || isStarter} />
+      <Footer byot={isByot} awayFromHome={inInsights || isStory || isByot || isLaunchPartner || isStarter} />
       {inspectedItem && (
         <EquipmentSpecModal
           item={inspectedItem}

@@ -102,16 +102,7 @@ export function PartnerApplicationForm({ children }: { children: ReactNode }) {
               <textarea name="lp-projects" required minLength={10} maxLength={700} rows={4}
                 placeholder="Tell us about your buildings, estimates, jobs you’ve sold or work you expect to take on." />
             </label>
-            <div className="lp-contact">
-              <label>Project city and state<input name="lp-cityState" required minLength={2} maxLength={100} /></label>
-              <label>Site power <span>(optional)</span><input name="lp-power" maxLength={100} placeholder="What’s available, if known" /></label>
-            </div>
-            <label>Equipment or trade experience <span>(optional)</span>
-              <input name="lp-experience" maxLength={300} placeholder="New to spray foam? That’s fine." />
-            </label>
-            <label>What would you like to accomplish? <span>(optional)</span>
-              <textarea name="lp-goals" rows={2} maxLength={400} />
-            </label>
+            <label>Project city and state<input name="lp-cityState" required minLength={2} maxLength={100} /></label>
             <fieldset>
               <legend>How can we reach you?</legend>
               <div className="lp-contact">
@@ -120,6 +111,16 @@ export function PartnerApplicationForm({ children }: { children: ReactNode }) {
                 <label className="lp-email">Email<input name="lp-email" type="email" autoComplete="email" required maxLength={200} /></label>
               </div>
             </fieldset>
+            <details className="lp-more-details">
+              <summary>Add more details (optional)</summary>
+              <label>Site power<input name="lp-power" maxLength={100} placeholder="What’s available, if known" /></label>
+              <label>Equipment or trade experience
+                <input name="lp-experience" maxLength={300} placeholder="New to spray foam? That’s fine." />
+              </label>
+              <label>What would you like to accomplish?
+                <textarea name="lp-goals" rows={2} maxLength={400} />
+              </label>
+            </details>
             <label className="lp-option">
               <input name="lp-training" type="checkbox" required />
               I’m willing to complete hands-on equipment training with RFE.

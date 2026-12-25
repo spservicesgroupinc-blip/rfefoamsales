@@ -6,18 +6,23 @@ import { SiteMotion } from './motion/SiteMotion';
 
 // Preserve the old homepage links for quotes, equipment, and service.
 const equipmentSections = new Set([
-  '#equipment', '#compare', '#service', '#our-story', '#durability', '#quote-form', '#service-form',
+  '#equipment', '#compare', '#service', '#quote-form', '#service-form',
 ]);
 // Keep old starter quotes and package bookmarks on the project interview path.
 const aliases: Record<string, string> = {
   '#launch-partner': '/launch-partner',
   '#partner-application': '/launch-partner#partner-application',
   '#packages': '/launch-partner',
+  '#our-story': '/our-story',
+  '#helping-owners': '/our-story',
+  '#durability': '/equipment#service',
   '#partner-faq': '/#how-it-works',
   '#starter-questions': '/#how-it-works',
   '#shore-power-rig': '/#shore-power-rig',
   '#how-it-works': '/#how-it-works',
 };
+// These sections used to live on the equipment page.
+const storyHashes = new Set(['#our-story', '#helping-owners', '#durability']);
 function resolveLegacyLocation() {
   const { pathname, search, hash } = window.location;
   const route = pathname.replace(/\/$/, '');
@@ -27,7 +32,7 @@ function resolveLegacyLocation() {
     params.delete('equipment');
     return '/launch-partner' + (params.size ? '?' + params.toString() : '');
   }
-  if (landing && aliases[hash]) {
+  if ((landing || (route === '/equipment' && storyHashes.has(hash))) && aliases[hash]) {
     const [target, section] = aliases[hash].split('#');
     return target + search + (section ? '#' + section : '');
   }

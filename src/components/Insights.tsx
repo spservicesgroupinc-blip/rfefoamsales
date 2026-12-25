@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { CARTRIDGE_ARTICLE_PATH, CARTRIDGE_ARTICLE_TITLE, CARTRIDGE_GUNS, INSIGHTS_PATH } from '../data/gunCost';
 import { EQUIPMENT_CATALOG, RFE_SPRAY_GUN_PRICE } from '../data/equipment';
@@ -12,20 +12,13 @@ const pcPack = CARTRIDGE_GUNS.pc.fivePack;
 const fxPack = CARTRIDGE_GUNS.fx.fivePack;
 const price = formatPrice(RFE_SPRAY_GUN_PRICE);
 
-function packComparison(packPrice: number) {
-  const difference = packPrice - RFE_SPRAY_GUN_PRICE;
-  return difference === 0 ? 'the same as' : `${formatPrice(Math.abs(difference))} ${difference < 0 ? 'less' : 'more'} than`;
-}
-
 function CartridgeComparison() {
   return (
     <>
       <section className="insights-split gun-comparison" id="gun-cost-breakdown" aria-labelledby="gun-cost-lead">
         <div>
-          <span className="insights-label">The repair decision</span>
           <h2 id="gun-cost-lead">One box of cartridges can cost about as much as a new RFE gun.</h2>
-          <p>The Fusion PC five-pack costs {packComparison(pcPack.price)} the RFE gun. The Fusion FX five-pack costs {packComparison(fxPack.price)} the gun. That tells you what a box costs. Your receipts tell you how often you need one.</p>
-          <p>A quick cartridge swap can save crew time. If your crew prefers to replace individual parts, the RFE design gives you that choice. Count both the parts you buy and the time you lose.</p>
+          <p>Cartridge swaps are quick, so count your crew’s time, too.</p>
         </div>
         <div className="gun-receipt">
           <h3>What the money buys</h3>
@@ -35,7 +28,7 @@ function CartridgeComparison() {
             <div><dt>Fusion FX · 5 cartridges</dt><dd>{formatPrice(fxPack.price)}</dd></div>
           </dl>
           <p className="insights-note" id="gun-price-sources">
-            Published web list prices captured Dec 13, 2026. Excludes tax, freight and options. Dealer discounts may apply. See <a href={pcPack.source}>Foampak · {pcPack.sku}</a> and <a href={fxPack.source}>Spray Foam Systems · {fxPack.sku}</a>. RFE direct price shown for the gun. These are different products, with no assumed replacement interval.
+            Web list prices from <a href={pcPack.source}>Foampak</a> and <a href={fxPack.source}>Spray Foam Systems</a>, Dec 13, 2026, before tax and freight. These are different products and wear at different rates.
           </p>
         </div>
       </section>
@@ -50,6 +43,7 @@ function CartridgeComparison() {
 
 export default function InsightsPage({ article }: { article: boolean }) {
   const title = article ? CARTRIDGE_ARTICLE_TITLE : 'Built to be repaired. Priced to be owned.';
+  const [calculating, setCalculating] = useState(window.location.hash === '#calculator');
   useEffect(() => {
     document.title = `${title} | RFE Insights`;
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
@@ -69,10 +63,10 @@ export default function InsightsPage({ article }: { article: boolean }) {
           <div>
             {article ? <a className="insights-label" href={INSIGHTS_PATH}>RFE Insights / Spray foam gun ownership</a> : <span className="insights-label">RFE Insights</span>}
             <h1>{title}</h1>
-            <p>On the RFE air-purge gun, you can replace individual wear seals and O-rings. The classic split side-block design keeps the parts accessible, with no sealed fluid cartridge to buy.</p>
+            <p>Replace the worn seal or O-ring. There’s no sealed cartridge to buy.</p>
             <div className="gun-price"><strong>{price}</strong> RFE Air-Purge Spray Gun</div>
             <div className="insights-actions">
-              <a className="button button--primary" href={article ? '#calculator' : CARTRIDGE_ARTICLE_PATH + '#calculator'}>Compare my costs <ArrowDown size={17} aria-hidden="true" /></a>
+              <a className="button button--primary" href={article ? '#calculator' : CARTRIDGE_ARTICLE_PATH + '#calculator'} onClick={() => setCalculating(true)}>Compare my costs <ArrowDown size={17} aria-hidden="true" /></a>
               <a className="insights-link" href={quote}>Get a gun quote <ArrowUpRight size={17} aria-hidden="true" /></a>
             </div>
           </div>
@@ -81,7 +75,11 @@ export default function InsightsPage({ article }: { article: boolean }) {
         {article ? (
           <>
             <CartridgeComparison />
-            <GunCostCalculator />
+            <details id="calculator" className="gun-calculator-toggle" open={calculating}
+              onToggle={event => setCalculating(event.currentTarget.open)}>
+              <summary>Compare your own costs</summary>
+              <GunCostCalculator />
+            </details>
             <div className="insights-contact">
               <h2>Questions about the RFE gun?</h2>
               <div className="insights-actions">

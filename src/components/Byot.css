@@ -72,3 +72,7 @@
   .byot-switch { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .byot-quote .page-shell { max-width: 54rem; }
 }
+
+.byot-more { margin-block: .5rem; }
+.byot-more summary { font-weight: 700; padding-block: .8rem; cursor: pointer; }
+.byot-more .byot-inputs { margin-top: 1rem; }

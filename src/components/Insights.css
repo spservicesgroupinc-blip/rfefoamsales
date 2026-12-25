@@ -155,3 +155,6 @@
   .gun-calculator .gun-receipt { padding: 1rem; }
   .insights-contact { flex-direction: column; align-items: start; gap: .875rem; }
 }
+
+.gun-calculator-toggle { padding-bottom: 1.5rem; scroll-margin-top: 1rem; }
+.gun-calculator-toggle > summary { min-height: 2.75rem; }

@@ -13,8 +13,10 @@ export interface Comparison {
   slug: string;
   category: 'Machine' | 'Gun' | 'Hose';
   title: string;
-  headline: string;
-  summary: string;
+  /** What each price covers, so unequal kits aren’t compared as equals. */
+  priceNote: string;
+  /** Labels shown before “See full details”. Include rows where the competitor is stronger. */
+  keySpecs: string[];
   priceBasis?: string;
   rfe: {
     name: string;
@@ -34,13 +36,6 @@ export interface Comparison {
   };
   equipmentId: string;
   savings?: number;
-  savingsPercent?: string;
-  additionalBenchmark?: {
-    name: string;
-    price: number;
-    startsAt?: boolean;
-    sourceUrl: string;
-  };
   specs: ComparisonSpec[];
   rfeAdvantages: string[];
   competitorNotes: string[];
@@ -51,21 +46,18 @@ const money = (value: number) =>
 
 export const formatPrice = money;
 
-export const percentBelow = (price: number, benchmark: number) => (100 * (benchmark - price) / benchmark).toFixed(1);
-
 const a25Price = 20970;
 const h30Price = 42370;
 const st1Price = 3800;
 const xceleratorPrice = 9560;
 
-const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPercent'>[] = [
+const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings'>[] = [
   {
     slug: 'rfe-air-machine-vs-graco-a-25',
+    priceNote: 'Machine only. Hose and gun are separate.',
+    keySpecs: ['Max output', 'Max fluid pressure', 'Max hose length', 'Support'],
     category: 'Machine',
     title: 'RFE Air Machine vs Graco A-25',
-    headline: 'Compare air-driven proportioners rated up to 25 lb/min.',
-    summary:
-      'Both air-driven proportioners are rated at up to 25 lb/min. The RFE Air Machine covers new builds, rim joists, touch-ups, and small commercial jobs.',
     rfe: {
       name: 'RFE Air Machine',
       model: 'RFE-AIR',
@@ -81,11 +73,6 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
       imageAlt: 'Graco A-25 spray foam proportioner with Data Trak and wheels',
       sourceUrl: 'https://christianfab.com/graco-a-25-with-data-trak-wheels/',
     },
-    additionalBenchmark: {
-      name: 'BOSS 5/12K',
-      price: 15750,
-      sourceUrl: 'https://bossmfg.net/collections/boss-proportioners/products/5-12k-boss-proportioner',
-    },
     specs: [
       { label: 'Drive', rfe: 'Air-driven', competitor: 'Air-driven' },
       { label: 'Max output', rfe: 'Up to 25 lb/min', competitor: '25 lb/min' },
@@ -96,11 +83,7 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
       { label: 'Power', rfe: '230V, 1-ph or 3-ph', competitor: '1-ph 40A or 3-ph 32A, 230V' },
       { label: 'Support', rfe: 'Family-owned, direct', competitor: 'Dealer network' },
     ],
-    rfeAdvantages: [
-      'Built for the same output class: 25 lb/min, 2,000 PSI, 210 ft of heated hose.',
-      'Buy direct from the people who build and service the machine. No dealer markup.',
-      'Comes with the parts to rebuild it, and we stock the rest at the shop.',
-    ],
+    rfeAdvantages: ['Same 25 lb/min class', 'No dealer markup', 'Comes with rebuild parts'],
     competitorNotes: [
       'Graco Reactor A-25, machine only (SKU 262614). Hose and gun sold separately.',
       'ES2614 package adds a 50 ft heated hose and 10 ft whip.',
@@ -109,11 +92,10 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
   },
   {
     slug: 'rh500-vs-graco-reactor-3-h-30-pro',
+    priceNote: 'Machine only. Hose, gun and pumps are separate.',
+    keySpecs: ['Max output', 'Max heated hose', 'Pressure control', 'Connectivity extras'],
     category: 'Machine',
     title: 'RFE RH500 vs Graco Reactor 3 H-30 PRO',
-    headline: 'Compare hydraulic output, hose capacity and controls.',
-    summary:
-      'The RH500 is rated at 45 lb/min. The Graco Reactor 3 H-30 PRO is rated at 30 lb/min and adds auto pressure balancing and independent hose heat.',
     rfe: {
       name: 'RFE RH500 Hydraulic Machine',
       model: 'RH500-HYD',
@@ -128,12 +110,6 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
       imageAlt: 'Graco Reactor 3 H-30 PRO hydraulic spray foam proportioner',
       sourceUrl: 'https://christianfab.com/graco-reactor-3-h-30-pro/',
     },
-    additionalBenchmark: {
-      name: 'BOSS Hydraulic',
-      price: 26750,
-      startsAt: true,
-      sourceUrl: 'https://bossmfg.net/collections/boss-proportioners/products/boss%E2%84%A2-hydraulic-proportioner',
-    },
     specs: [
       { label: 'Drive', rfe: 'Hydraulic 1:1', competitor: 'Direct-drive hydraulic' },
       { label: 'Max output', rfe: '45 lb/min', competitor: '30 lb/min class' },
@@ -145,11 +121,7 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
       { label: 'Service access', rfe: 'Side-mounted pumps, no teardown', competitor: 'Direct drive, no belt or flywheel' },
       { label: 'Connectivity extras', rfe: 'No cellular gateway or remote telemetry', competitor: 'Cellular updates, job logs, gateway I/O' },
     ],
-    rfeAdvantages: [
-      'Higher stated output: 45 lb/min against the H-30’s 30 lb/min class.',
-      '310 ft of heated hose supported, so long pulls don’t force a second machine.',
-      'Pumps sit on the side for service. No full rig teardown to change a seal.',
-    ],
+    rfeAdvantages: ['Up to 45 lb/min', 'Runs up to 310 ft of heated hose', 'Comes with rebuild parts'],
     competitorNotes: [
       'Reactor 3 H-30 PRO, SKU 27R355, is the machine-only listing.',
       'Connects to Core electric transfer pumps and Xcelerator heated hoses — both sold separately.',
@@ -158,11 +130,10 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
   },
   {
     slug: 'rfe-gun-vs-graco-fusion-fx',
+    priceNote: 'The Graco price includes three chambers and a spare cartridge. RFE includes one round chamber.',
+    keySpecs: ['Purge type', 'Rebuild time', 'Included chambers', 'Consumables'],
     category: 'Gun',
     title: 'RFE Air-Purge Gun vs Graco Fusion FX',
-    headline: `A serviceable spray foam gun for ${money(DIRECT_RETAIL.sprayGun)}.`,
-    summary:
-      'The Fusion FX is a lightweight dual-mode gun with a quick-swap chamber. The RFE air-purge gun has individually replaceable wear seals and O-rings.',
     rfe: {
       name: 'RFE Air-Purge Spray Gun',
       model: 'RFE-APG-01',
@@ -187,11 +158,7 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
       { label: 'Included chambers', rfe: 'Standard round chamber', competitor: 'FX37RD, FX42RD, FX47RD' },
       { label: 'Consumables', rfe: 'No cartridges to stock', competitor: 'ClearShot cartridges in CS mode' },
     ],
-    rfeAdvantages: [
-      'Air purge clears the chamber without solvent and without buying cartridges.',
-      'Side seal blocks come off fast, so a rebuild happens on the tailgate, not in the shop.',
-      'Hard-anodized billet body and a stainless trigger built for gloved hands.',
-    ],
+    rfeAdvantages: ['Clears with air, no solvent', 'Replace just the worn seal', 'Comes with rebuild parts'],
     competitorNotes: [
       'Listed as more than 30% lighter than the Fusion PC.',
       'Ships with FX37RD, FX42RD and FX47RD chambers plus one spare cartridge.',
@@ -200,11 +167,10 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
   },
   {
     slug: 'rfe-gun-vs-carlisle-st1',
+    priceNote: 'The Carlisle price includes an accessory kit. The RFE price is for the gun.',
+    keySpecs: ['Purge type', 'Body finish', 'Rebuild', 'Kit contents'],
     category: 'Gun',
     title: 'RFE Air-Purge Gun vs Carlisle ST1',
-    headline: `An air-purge gun for ${money(st1Price - DIRECT_RETAIL.sprayGun)} less.`,
-    summary:
-      'The Carlisle (Binks) ST1 pairs a coated body and a balanced handle with an accessory kit. The RFE air-purge gun comes ready to spray.',
     rfe: {
       name: 'RFE Air-Purge Spray Gun',
       model: 'RFE-APG-01',
@@ -229,11 +195,7 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
       { label: 'Rebuild', rfe: 'Under 10 minutes', competitor: 'Side seal service' },
       { label: 'Kit contents', rfe: 'Gun, ready to spray', competitor: 'Gun with accessory kit' },
     ],
-    rfeAdvantages: [
-      'Same air-purge approach, so there’s no solvent and no cartridge inventory.',
-      'Quick-disconnect side seals mean a field rebuild instead of a trip back to the shop.',
-      'One gun price, no kit upsell.',
-    ],
+    rfeAdvantages: ['Clears with air, no solvent', 'Replace just the worn seal', 'Comes with rebuild parts'],
     competitorNotes: [
       'The listing includes the Carlisle Fluid Technologies ST1 and an accessory kit.',
       'Chamber size (B/01, D/02, C/15) is chosen at order.',
@@ -242,12 +204,11 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
   },
   {
     slug: 'rfe-hose-vs-graco-xcelerator',
+    priceNote: 'Check compatibility with your machine before ordering.',
+    keySpecs: ['Pressure rating', 'A/B heat control', 'Machine compatibility', 'Cost of 300 ft'],
     category: 'Hose',
     title: 'RFE 100 ft Heated Hose vs Graco Xcelerator',
-    headline: `${money(DIRECT_RETAIL.hose100Ft)} per 100 ft.`,
     priceBasis: 'per 100 ft',
-    summary:
-      'Graco’s 100 ft Xcelerator hose has independent A and B heat, an RTD sensor, and Xtreme-Wrap. Confirm hose compatibility with the shop before ordering for your rig.',
     rfe: {
       name: 'RFE 100 ft Heated Hose',
       model: 'RFE-HH-100',
@@ -272,9 +233,7 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
       { label: 'Machine compatibility', rfe: 'RFE machines', competitor: 'Not compatible with Reactor 1 or 2' },
       { label: 'Cost of 300 ft', rfe: money(3 * DIRECT_RETAIL.hose100Ft), competitor: money(3 * xceleratorPrice), rfeWins: true },
     ],
-    rfeAdvantages: [
-      'Same 3/8 in bore and 3,500 PSI rating as the Xcelerator.',
-    ],
+    rfeAdvantages: ['Same 3/8 in bore', 'Same 3,500 PSI rating'],
     competitorNotes: [
       'Graco states it is not compatible with Reactor 1 or Reactor 2 machines.',
       'Also sold in 50 ft lengths; external-heat versions are a separate option.',
@@ -291,7 +250,6 @@ export const COMPARISONS: Comparison[] = comparisonDetails.map(item => {
     equipmentId: equipment.id,
     rfe: { ...item.rfe, image: item.rfe.image ?? equipment.image, price },
     savings: price == null ? undefined : item.competitor.price - price,
-    savingsPercent: price == null ? undefined : percentBelow(price, item.competitor.price),
     specs: [
       {
         label: item.priceBasis ? 'Price ' + item.priceBasis : 'Price',
