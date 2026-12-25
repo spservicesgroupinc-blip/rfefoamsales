@@ -162,13 +162,13 @@
 .lp-hero .lp-price { max-width: none; margin: 1rem 0 1.35rem; }
 .lp-starter-price {
   margin-top: 1.25rem;
-  font-size: clamp(2rem, 3vw, 3rem);
+  font-size: clamp(1.7rem, 2.7vw, 2.6rem);
+  text-wrap: balance;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -.035em;
   color: var(--oxide);
 }
-.lp-starter-price span { font-size: .55em; letter-spacing: 0; }
 
 .lp-price { max-width: 29rem; margin: 1.5rem 0; }
 .lp-price > .lp-kicker { margin-bottom: .35rem; }
@@ -344,7 +344,7 @@
     padding-top: .85rem;
     border-top: 1px solid #c7bfb4;
   }
-  .lp-starter-price { margin: 0; font-size: 2rem; }
+  .lp-starter-price { margin: 0; font-size: clamp(1.45rem, 7vw, 2rem); }
   .lp-price p + p { margin-top: .35rem; font-size: .94rem; line-height: 1.45; }
   .lp-price strong { margin-bottom: .15rem; text-wrap: balance; }
   .lp-hero .lp-actions { margin-bottom: .6rem; }

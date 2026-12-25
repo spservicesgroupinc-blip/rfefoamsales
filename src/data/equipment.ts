@@ -48,7 +48,6 @@ export const STARTER_HYDRAULIC_BUNDLE = {
 export const SHORE_POWER_STARTER_RIG = {
   id: 'shore-power-starter-rig',
   name: 'Turnkey Shore Power Starter Rig',
-  upfrontPrice: 19985,
   includes: ['Spray foam machine', 'Hose', 'Transfer pumps', 'Air dryer', 'Air compressor'],
 };
 

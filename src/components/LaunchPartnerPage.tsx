@@ -4,7 +4,6 @@ import { useMotionPreferences } from '../motion/SiteMotion';
 import { CalculatorPromo } from './CalculatorPromo';
 import { PartnerApplicationForm } from './PartnerApplicationForm';
 import { CALCULATOR_URL } from '../data/calculator';
-import { formatPrice } from '../data/comparisons';
 import { SHORE_POWER_STARTER_RIG as rig } from '../data/equipment';
 import './LaunchPartnerPage.css';
 
@@ -35,9 +34,9 @@ const audiences = [
 function StarterPrice() {
   return (
     <div className="lp-price">
-      <div className="lp-kicker">Starter rig partnership</div>
-      <p className="lp-starter-price">{formatPrice(rig.upfrontPrice)} <span>upfront</span></p>
-      <p><strong>Equipment and assembly for the base shore-power rig only.</strong> Partnership costs are additional. We’ll review them with you before you commit.</p>
+      <div className="lp-kicker">Partnership program</div>
+      <p className="lp-starter-price">Get started for under $20K</p>
+      <p><strong>Covers the upfront equipment and assembly for a base shore-power rig.</strong> Partnership costs are additional. We go over them before you commit.</p>
     </div>
   );
 }
@@ -113,7 +112,7 @@ function ProjectIntro() {
         <div className="lp-hero-offer" data-scroll-item="up">
           <StarterPrice />
           <div className="lp-actions">
-            <a className="lp-more" href="/launch-partner">Starter partnership application <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a className="lp-more" href="/launch-partner">Apply for the partnership <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
       </div>

@@ -95,6 +95,8 @@ Use the [site design reference](../../../design) for the shared visual system an
 
 **Hardware-only upgrades · written quote.** Air Machine or RH500, RFE gun and 200 ft of heated hose. Quote installation separately. Keep the Starter Hydraulic Bundle and other machine-dependent totals under review.
 
+**Public price wording (owner decision, December 25, 2026).** Publish the partnership entry as “Get started for under $20K” with the partnership program. Do not publish the exact figure. Keep both qualifications beside it.
+
 **Shore power starter rig partnership (owner decision, December 16, 2026).** **$19,985 upfront** covers base shore power equipment and rig assembly only. Partnership costs are additional and reviewed with the applicant before commitment. Keep both qualifications next to the price. This supersedes the standalone delivered starter offer and the former tiered partnership. Do not present this figure as a delivered price, total price or ordinary purchase.
 
 Base equipment includes a machine, hose, transfer pumps, air dryer and air compressor. Jobsite power is required. No generator is included. Show components and the exclusion in the application. Confirm the machine model, hose length, electrical requirements, custom changes, delivery and taxes in writing.
