@@ -19,7 +19,7 @@ test('rigs and proportioners require applications while accessories retain quote
   for (const equipment of [PURCHASE_APPLICATION_OPTION, STARTER_HYDRAULIC_BUNDLE.name, 'Custom rig with RFE trailer']) {
     assert.equal(isPurchaseApplicationEquipment(equipment), true);
   }
-  for (const equipment of ['Heated Hose & OEM Replacement Parts', 'Help me choose', '']) {
+  for (const equipment of ['Heated Hose & OEM Replacement Parts', 'Help me choose a gun, pump, hose or parts', '']) {
     assert.equal(isPurchaseApplicationEquipment(equipment), false);
   }
 });

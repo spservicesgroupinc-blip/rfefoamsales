@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { ArrowUpRight, Menu, Phone, X } from 'lucide-react';
+import { EQUIPMENT_CATALOG } from '../data/equipment';
 import { MagneticLink, SelectionIndicator } from '../motion/PointerEffects';
 import { useMediaQuery } from '../motion/SiteMotion';
 import { BrandLogo } from './BrandLogo';
@@ -9,6 +10,7 @@ const navigation = [
   { href: '/', label: 'Home' },
   { href: '/#how-it-works', label: 'How it works' },
   { href: '/equipment', label: 'Equipment' },
+  { href: '/byot', label: 'Rig packages' },
   { href: '/equipment#service', label: 'Service' },
   { href: '/launch-partner', label: 'Starter rig' },
 ];
@@ -58,10 +60,15 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
   const quoteHref = page === 'byot' ? '#byot-quote'
     : equipmentId ? '/equipment?equipment=' + equipmentId + '#quote-form'
     : onHome ? '#quote-form' : '/equipment#quote-form';
+  // Rigs and proportioners open an application, so the button has to say so.
+  const applies = page === 'byot'
+    || EQUIPMENT_CATALOG.some(({ id, category }) => id === equipmentId && category === 'proportioners');
+  const quoteLabel = applies ? 'Apply to purchase' : 'Request a quote';
   const [menuOpen, setMenuOpen] = useState(false);
   const compact = useMediaQuery('(max-width: 72rem)');
   const header = useRef<HTMLElement>(null);
   const active = useActiveNavigation(header) ?? (page === 'starter' ? '/' : page === 'launch-partner' ? '/launch-partner'
+    : page === 'byot' ? '/byot'
     : onHome || page === 'comparison' ? '/equipment' : undefined);
   const menuButton = useRef<HTMLButtonElement>(null);
   const firstMenuLink = useRef<HTMLAnchorElement>(null);
@@ -104,10 +111,6 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
         }
       }}
     >
-      {!onLanding && <a className="lp-announcement" href="/#how-it-works">
-        <span className="lp-announcement-label">Training and support from RFE</span>
-        <span className="lp-announcement-arrow">→</span>
-      </a>}
       <div className="page-shell header-inner">
         <a className="header-brand" href={page === 'starter' ? '#top' : '/'} aria-label="RFE Foam Equipment home" onClick={closeMenu}>
           <BrandLogo />
@@ -127,7 +130,7 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
               href={quoteHref}
               onClick={closeAfterNavigation}
             >
-              Request a quote <ArrowUpRight size={16} aria-hidden="true" />
+              {quoteLabel} <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </>}
         </nav>
@@ -141,9 +144,9 @@ export function Header({ page = 'home', equipmentId }: { equipmentId?: string; p
             <a className="header-call" href="tel:2604149691" aria-label="Call RFE Foam Equipment" onClick={closeMenu}>
               <Phone size={19} aria-hidden="true" />
             </a>
-            <MagneticLink className="button button--primary header-quote" aria-label="Request a quote" href={quoteHref} onClick={closeMenu}>
-              <span className="header-quote-label">Request a quote</span>
-              <span className="header-quote-compact-label">Quote</span>
+            <MagneticLink className="button button--primary header-quote" aria-label={quoteLabel} href={quoteHref} onClick={closeMenu}>
+              <span className="header-quote-label">{quoteLabel}</span>
+              <span className="header-quote-compact-label">{applies ? 'Apply' : 'Quote'}</span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </MagneticLink>
           </>}

@@ -38,6 +38,24 @@
   cursor: pointer;
 }
 
+/* These describe the work. They aren’t controls, so they don’t react to the pointer. */
+.service-options--list {
+  align-self: center;
+  margin-top: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-options--list .service-option,
+.service-options--list .service-option:hover {
+  border-color: var(--line);
+  background: #faf8f3;
+}
+
+.service-options--list .service-option { padding: 1.25rem; }
+.service-options--list .service-option-content strong { font-size: 1.1rem; }
+.service-options--list .service-option-description { font-size: .95rem; }
+
 .service-option:hover {
   background: #fff;
   border-color: #958778;

@@ -17,6 +17,8 @@ export function ByotQuote({ selection, onSelect }: Props) {
   const [receipt, setReceipt] = useState<{
     selection: RigSelection;
     payload: QuoteRequestPayload;
+    /** The applicant’s own answers, without the shop’s review notes in the payload. */
+    rigDetails: string;
     result: SubmissionResult;
   }>();
   const summary = receipt?.selection === selection ? receipt : undefined;
@@ -24,11 +26,11 @@ export function ByotQuote({ selection, onSelect }: Props) {
     if (summary) document.getElementById('quote-summary-title')?.focus();
   }, [summary]);
 
-  async function deliver(payload: QuoteRequestPayload) {
+  async function deliver(payload: QuoteRequestPayload, rigDetails: string) {
     setBusy(true);
     try {
       const result = await submitInfoRequest(payload);
-      setReceipt({ selection, payload, result });
+      setReceipt({ selection, payload, rigDetails, result });
     } finally {
       setBusy(false);
     }
@@ -60,6 +62,7 @@ export function ByotQuote({ selection, onSelect }: Props) {
         generateReferenceCode('RFE-Q'),
         value('website'),
       ),
+      notes,
     );
   }
 
@@ -72,7 +75,7 @@ export function ByotQuote({ selection, onSelect }: Props) {
         <p>Rig and proportioner purchases require approval and training. We review each application individually and discuss training arrangements with you.</p>
         <form ref={formRef} hidden={Boolean(summary)} onSubmit={submit}>
           <fieldset disabled={busy} className="byot-fields">
-            <legend className="sr-only">BYOT quote details</legend>
+            <legend className="sr-only">Equipment application details</legend>
             <fieldset>
               <legend>RFE package</legend>
               <div className="byot-chips">
@@ -195,14 +198,14 @@ export function ByotQuote({ selection, onSelect }: Props) {
               ['Phone', summary.payload.phone],
               ['Email', summary.payload.email],
               ['Package', summary.payload.equipment],
-              ...(summary.payload.notes ? [['Rig details', summary.payload.notes] as [string, string]] : []),
+              ...(summary.rigDetails ? [['Rig details', summary.rigDetails] as [string, string]] : []),
             ]}
             deliveryStatus={summary.result.status}
             emailSent={summary.result.status === 'sent' && summary.result.emailSent}
             deliveryError={summary.result.status === 'error' ? summary.result.message : undefined}
             recipientEmail={summary.payload.email}
             isRetrying={busy}
-            onRetrySend={() => void deliver(summary.payload)}
+            onRetrySend={() => void deliver(summary.payload, summary.rigDetails)}
             onEdit={() => setReceipt(undefined)}
             onReset={() => {
               formRef.current?.reset();

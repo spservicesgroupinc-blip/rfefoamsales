@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { ArrowUpRight, Check, Wrench, X } from 'lucide-react';
+import { ArrowUpRight, Check, Phone, X } from 'lucide-react';
 import type { EquipmentItem } from '../data/equipment';
 import { MagneticButton } from '../motion/PointerEffects';
 import { ResilientImage } from './ResilientImage';
@@ -9,10 +9,9 @@ interface EquipmentSpecModalProps {
   item: EquipmentItem | null;
   onClose: () => void;
   onQuoteItem: (item: EquipmentItem) => void;
-  onServiceItem: (item: EquipmentItem) => void;
 }
 
-export function EquipmentSpecModal({ item, onClose, onQuoteItem, onServiceItem }: EquipmentSpecModalProps) {
+export function EquipmentSpecModal({ item, onClose, onQuoteItem }: EquipmentSpecModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const isOpen = item !== null;
@@ -87,7 +86,7 @@ export function EquipmentSpecModal({ item, onClose, onQuoteItem, onServiceItem }
             ))}
           </dl>
           <div className="equipment-dialog__features">
-            <h3>Field durability</h3>
+            <h3>What to know</h3>
             <p>{item.hoverHighlight}</p>
             <ul>
               {item.durabilityPoints.map((point) => (
@@ -111,16 +110,9 @@ export function EquipmentSpecModal({ item, onClose, onQuoteItem, onServiceItem }
         >
           {item.category === 'proportioners' ? 'Apply to purchase' : 'Get a quote'} <ArrowUpRight size={17} aria-hidden="true" />
         </MagneticButton>
-        <button
-          type="button"
-          className="button button--outline equipment-dialog__service"
-          onClick={() => {
-            dialogRef.current?.close();
-            onServiceItem(item);
-          }}
-        >
-          Book service <Wrench size={16} aria-hidden="true" />
-        </button>
+        <a className="button button--outline equipment-dialog__service" href="tel:2604149691">
+          Call about parts <Phone size={16} aria-hidden="true" />
+        </a>
       </footer>
     </dialog>
   );

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Minus, Plus } from 'lucide-react';
+import { Minus, Phone, Plus } from 'lucide-react';
 import { DURABILITY_PILLARS } from '../data/equipment';
 import './DurabilitySection.css';
 
@@ -53,8 +53,8 @@ export function DurabilitySection() {
             ))}
           </div>
 
-          <a className="button button--outline" href="#service-form">
-            Request service <ArrowUpRight size={18} aria-hidden="true" />
+          <a className="button button--outline" href="tel:2604149691">
+            Call for service <Phone size={18} aria-hidden="true" />
           </a>
         </div>
       </div>

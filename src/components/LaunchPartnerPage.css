@@ -1,5 +1,4 @@
 /* Match the partnership section links to the sticky shop header. */
-:root:has(.partner-header) { --announcement-height: 0px; }
 .partner-header .header-brand { min-width: 0; flex-shrink: 1; }
 .partner-header .header-inner { width: min(82.5rem, 100% - 2 * var(--page-gutter)); }
 .site-header.partner-header { background: #100f0f; }
@@ -125,7 +124,6 @@
   border-radius: var(--radius-panel);
   mask-image: linear-gradient(to bottom, #000 89%, transparent);
   background: var(--paper);
-  perspective: 58rem;
 }
 .lp-hero-image {
   position: absolute;
@@ -134,33 +132,10 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 48%;
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out;
 }
-.lp-hero-film:not([data-playback]) img:not(:first-child),
-.lp-hero-film[data-playback="finished"] img:not(:last-child) { visibility: hidden; }
-
-/* A feathered edge travels with the camera instead of superimposing the logo on faces. */
-@media (prefers-reduced-motion: no-preference) {
-  .lp-hero-film:is([data-playback="playing"], [data-playback="paused"]) .lp-scene-trailer {
-    animation: lp-trailer 9s both;
-  }
-  .lp-hero-film:is([data-playback="playing"], [data-playback="paused"]) .lp-scene-handoff {
-    mask-image: linear-gradient(98deg, transparent 48%, #000 52%);
-    mask-size: 230% 100%;
-    mask-repeat: no-repeat;
-    animation: lp-handoff 9s both;
-  }
-  .lp-hero-film[data-playback="paused"] .lp-hero-image { animation-play-state: paused; }
-}
-@keyframes lp-trailer {
-  0% { transform: none; animation-timing-function: cubic-bezier(.33, .12, .63, .75); }
-  65%, 100% { transform: translate3d(-9%, 0, 192px) rotateY(-6deg); }
-}
-@keyframes lp-handoff {
-  0%, 30% { opacity: 0; mask-position: 0% 0; transform: translate3d(8%, 0, 178px) rotateY(6deg); animation-timing-function: cubic-bezier(.32, .23, .52, 1); }
-  36% { opacity: 1; }
-  67% { mask-position: 100% 0; }
-  100% { opacity: 1; mask-position: 100% 0; transform: none; }
-}
+.lp-hero-image[data-active="true"] { opacity: 1; }
 .lp-hero-control {
   position: absolute;
   right: .75rem;
@@ -242,6 +217,7 @@
   gap: 2rem;
   padding-block: clamp(3rem, 5vw, 5rem);
 }
+.lp-closing .page-shell > div { flex: 1 1 20rem; }
 .lp-closing h2 { font-size: clamp(1.7rem, 3vw, 2.75rem); }
 .lp-closing p { max-width: 62ch; margin-top: 1rem; color: var(--paper-shade); }
 .lp-closing .lp-signoff { color: var(--brand-gold); font-weight: 600; }

@@ -47,8 +47,10 @@
 
 var CONFIG = {
   COMPANY_NAME: 'RFE Foam Equipment',
-  COMPANY_TAGLINE: 'Industrial Spray Foam Equipment Sales & Service',
-  COMPANY_WEBSITE: 'https://www.rfefoamequipment.com',
+  COMPANY_TAGLINE: 'Innovative Equipment Solutions',
+  // rfefoamequipment.com was unregistered on Dec 25, 2026. Point this at the owned domain once it is live.
+  COMPANY_WEBSITE: 'https://rfefoamsales.vercel.app',
+  COMPANY_LOGO_URL: 'https://rfefoamsales.vercel.app/assets/landing/rfe-logo.png',
   COMPANY_PHONE: '260-414-9691',
   COMPANY_PHONE_HREF: '+12604149691',
 
@@ -664,6 +666,22 @@ function sendThankYouEmail_(record, timezone) {
   );
 }
 
+// The website adds these lines for the shop. Keep them in the sheet and team email only.
+var SHOP_NOTE_LINES = [
+  'Purchase application — pending RFE review and approval.',
+  'Required training: arrangements discussed individually.',
+];
+
+function customerNotes_(notes) {
+  return String(notes || '')
+    .split('\n')
+    .filter(function (line) {
+      return SHOP_NOTE_LINES.indexOf(line.trim()) === -1;
+    })
+    .join('\n')
+    .trim();
+}
+
 function buildCustomerEmailContent_(record, timezone) {
   var isService = record.requestType === 'service';
   var reference = record.reference;
@@ -689,7 +707,7 @@ function buildCustomerEmailContent_(record, timezone) {
         ['Email', record.email],
         ['Phone', record.phone || 'Not provided'],
         ['Equipment', record.equipment],
-        ['Application details', record.notes || 'None provided'],
+        ['Application details', customerNotes_(record.notes) || 'None provided'],
       ],
       closing: 'Need to update your application? Reply with reference ' + reference + ' in the subject line.',
     };
@@ -733,20 +751,20 @@ function buildCustomerEmailContent_(record, timezone) {
     : 'Thanks — your quote request is in.';
 
   var intro = isService
-    ? 'Thanks for sending the details on your ' + record.model + '. Our service team has logged your request and will use the contact information you provided to follow up.'
-    : 'Thanks for sending the details on ' + record.equipment + '. Our sales team will review your request and follow up with pricing and availability.';
+    ? 'Thanks for sending the details on your ' + record.model + '. We’ve logged your request and will follow up using the contact information you provided.'
+    : 'Thanks for sending the details on ' + record.equipment + '. We’ll review your request and follow up with pricing and availability.';
 
   // Customer-facing email intentionally avoids numeric response-time promises.
   // Keep SLA-style wording internal unless the brand-truth ledger marks it LIVE.
   var nextSteps = isService
     ? [
-        'Our service team reviews the model and issue you sent.',
-        'A service coordinator will contact you to confirm the repair path.',
+        'We review the model and issue you sent.',
+        'We contact you to confirm the repair path.',
         'We confirm the next step and estimate before work begins.',
       ]
     : [
         'We review the equipment, hose, power, and project details you sent.',
-        'A sales specialist follows up with pricing and availability.',
+        'We follow up with pricing and availability.',
         'You receive a written quote you can review before making a decision.',
       ];
 
@@ -871,7 +889,7 @@ function buildThankYouHtml_(record, content) {
       return (
         '<tr>' +
         '<td style="width:26px;padding:0 0 10px;vertical-align:top;">' +
-        '<span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#141211;color:#e5b43b;font-size:12px;line-height:22px;font-weight:700;text-align:center;">' +
+        '<span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#141211;color:#D4AF37;font-size:12px;line-height:22px;font-weight:700;text-align:center;">' +
         String(index + 1) +
         '</span>' +
         '</td>' +
@@ -890,37 +908,31 @@ function buildThankYouHtml_(record, content) {
     contactButtons +=
       '<a href="tel:' +
       escapeHtml_(phoneHref) +
-      '" style="display:inline-block;margin:0 8px 8px 0;padding:12px 18px;background:#d91e26;color:#ffffff;font-size:14px;line-height:1.2;font-weight:700;text-decoration:none;border-radius:3px;">Call ' +
+      '" style="display:inline-block;margin:0 8px 8px 0;padding:12px 18px;background:#E60012;color:#ffffff;font-size:14px;line-height:1.2;font-weight:700;text-decoration:none;border-radius:10px;">Call ' +
       escapeHtml_(phone) +
       '</a>';
   }
   contactButtons +=
     '<a href="' +
     escapeHtml_(CONFIG.COMPANY_WEBSITE) +
-    '" style="display:inline-block;margin:0 0 8px;padding:12px 18px;border:1px solid #b9afa3;color:#141211;font-size:14px;line-height:1.2;font-weight:700;text-decoration:none;border-radius:3px;">Visit our website</a>';
+    '" style="display:inline-block;margin:0 0 8px;padding:12px 18px;border:1px solid #b9afa3;color:#141211;font-size:14px;line-height:1.2;font-weight:700;text-decoration:none;border-radius:10px;">Visit our website</a>';
 
   return (
     '<!doctype html>' +
     '<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="x-apple-disable-message-reformatting" /><title>' +
     escapeHtml_(content.subject) +
     '</title></head>' +
-    '<body style="margin:0;padding:0;background-color:#f4f0e9;font-family:\'Helvetica Neue\',Helvetica,Arial,sans-serif;color:#141211;-webkit-text-size-adjust:100%;">' +
+    '<body style="margin:0;padding:0;background-color:#f4f0e9;font-family:\'Public Sans\',\'Helvetica Neue\',Helvetica,Arial,sans-serif;color:#141211;-webkit-text-size-adjust:100%;">' +
     '<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">' +
     escapeHtml_(content.preheader) +
     '</div>' +
     '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f4f0e9;"><tr><td align="center" style="padding:28px 14px;">' +
-    '<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background-color:#fffdf9;border:1px solid #dfd9d0;border-radius:6px;overflow:hidden;">' +
+    '<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background-color:#fffdf9;border:1px solid #dfd9d0;border-radius:16px;overflow:hidden;">' +
     // Brand header
-    '<tr><td style="background-color:#141211;padding:22px 28px;border-bottom:4px solid #d91e26;">' +
-    '<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>' +
-    '<td style="vertical-align:middle;padding-right:12px;"><span style="display:inline-block;padding:7px 9px;background:#d91e26;color:#ffffff;font-size:22px;line-height:1;font-weight:800;letter-spacing:.5px;">RFE</span></td>' +
-    '<td style="vertical-align:middle;">' +
-    '<div style="font-size:17px;line-height:1.15;font-weight:800;letter-spacing:.6px;color:#e5b43b;">FOAM EQUIPMENT</div>' +
-    '<div style="padding-top:4px;font-size:10px;line-height:1.3;letter-spacing:1.4px;text-transform:uppercase;color:#c9c0b5;">' +
-    escapeHtml_(CONFIG.COMPANY_TAGLINE) +
-    '</div>' +
-    '</td>' +
-    '</tr></table>' +
+    '<tr><td style="background-color:#111113;padding:22px 28px;border-bottom:4px solid #E60012;">' +
+    '<img src="' +
+    escapeHtml_(CONFIG.COMPANY_LOGO_URL) +
+    '" width="200" height="64" alt="RFE Foam Equipment. Innovative Equipment Solutions." style="display:block;width:200px;height:auto;border:0;color:#D4AF37;font-size:17px;line-height:1.3;font-weight:800;" />' +
     '</td></tr>' +
     // Body
     '<tr><td style="padding:28px 28px 8px;">' +

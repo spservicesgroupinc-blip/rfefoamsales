@@ -38,7 +38,6 @@ export default function App() {
     return item ? { option: item.quoteOption }
       : new URLSearchParams(window.location.search).get('application') === '1' ? { option: PURCHASE_APPLICATION_OPTION } : null;
   });
-  const [serviceSelection, setServiceSelection] = useState<{ model: string } | null>(null);
   const [inspectedItem, setInspectedItem] = useState<EquipmentItem | null>(null);
   const [comparisonSlug, setComparisonSlug] = useState<string | null>(comparisonFromLocation);
   const [lightbox, setLightbox] = useState<{ image: LightboxImage; equipmentItem?: EquipmentItem } | null>(null);
@@ -112,11 +111,6 @@ export default function App() {
   function quoteEquipment(item: EquipmentItem) {
     setInspectedItem(null);
     selectQuoteOption(item.quoteOption);
-  }
-
-  function serviceEquipment(item: EquipmentItem) {
-    setInspectedItem(null);
-    setServiceSelection({ model: `${item.name} (${item.modelCode})` });
   }
 
   function inspectEquipmentImage(item: EquipmentItem) {
@@ -198,7 +192,7 @@ export default function App() {
             <ByotIntro />
             <LaunchPartnerCallout />
             <CompareSection onOpenComparison={openComparison} />
-            <ServiceRequestSection selection={serviceSelection} />
+            <ServiceRequestSection />
             <OurStorySection />
             <DurabilitySection />
             <InsightsTeaser />
@@ -213,7 +207,6 @@ export default function App() {
           item={inspectedItem}
           onClose={() => setInspectedItem(null)}
           onQuoteItem={quoteEquipment}
-          onServiceItem={serviceEquipment}
         />
       )}
       {renderLightbox()}

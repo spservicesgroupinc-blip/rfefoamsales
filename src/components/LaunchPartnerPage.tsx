@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Pause, Phone, Play, RotateCcw } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Pause, Phone, Play } from 'lucide-react';
 import { useMediaQuery, useMotionPreferences } from '../motion/SiteMotion';
 import { PartnerApplicationForm } from './PartnerApplicationForm';
 import { formatPrice } from '../data/comparisons';
@@ -56,36 +56,42 @@ function ShopStory() {
 }
 
 const heroScenes = [
-  { name: 'trailer', src: '/assets/turnkey-trailer-daylight.jpg', alt: 'RFE spray foam trailer in the workshop' },
-  { name: 'handoff', src: '/assets/partnership-handoff.jpg?v=bd57378c', alt: 'Illustration of two people shaking hands beside a spray foam rig at the shop' },
+  { src: '/assets/turnkey-trailer-daylight.jpg', alt: 'RFE spray foam trailer in the workshop' },
+  { src: '/assets/air-machine-daylight.jpg', alt: 'Blue RFE Air Machine on a wheeled frame' },
+  { src: '/assets/landing/framed-jobsite.webp', alt: 'A framed building ready for insulation' },
 ];
+const SCENE_MS = 5000;
 
 function HeroPhotos() {
   const { reduced } = useMotionPreferences();
-  const [loaded, setLoaded] = useState<Set<string>>(() => new Set());
-  const [failed, setFailed] = useState<Set<string>>(() => new Set());
-  const [playback, setPlayback] = useState<'playing' | 'paused' | 'finished'>('playing');
-  const scenes = heroScenes.filter(scene => !failed.has(scene.name));
-  const still = reduced || failed.size > 0;
-  const ready = !reduced && loaded.size === heroScenes.length;
-  const Control = playback === 'finished' ? RotateCcw : playback === 'paused' ? Play : Pause;
-  const action = playback === 'finished' ? 'Replay' : playback === 'paused' ? 'Resume' : 'Pause';
+  const [loaded, setLoaded] = useState<ReadonlySet<string>>(() => new Set());
+  const [active, setActive] = useState(heroScenes[0].src);
+  const [paused, setPaused] = useState(false);
+  // Only fade to photos that have arrived, so a slow or missing file never leaves a gap.
+  const ready = heroScenes.filter(({ src }) => loaded.has(src));
+  const canPlay = !reduced && ready.length > 1;
+  const next = ready[(ready.findIndex(({ src }) => src === active) + 1) % ready.length]?.src;
+
+  useEffect(() => {
+    if (!canPlay || paused || !next) return;
+    const timer = window.setTimeout(() => setActive(next), SCENE_MS);
+    return () => window.clearTimeout(timer);
+  }, [canPlay, paused, next]);
 
   return (
     <figure className="lp-hero-photo" aria-label="RFE equipment and shop">
-      <div className="lp-hero-film" data-playback={ready ? playback : undefined}>
-        {(still ? scenes.slice(-1) : scenes).map(({ name, src, alt }, index) => (
-          <img key={name} className={`lp-hero-image lp-scene-${name}`} src={src} alt={alt}
-            fetchPriority={index === 0 ? 'high' : 'auto'}
-            onLoad={() => setLoaded(previous => new Set(previous).add(name))}
-            onError={() => setFailed(previous => new Set(previous).add(name))}
-            onAnimationEnd={name === 'handoff' ? () => setPlayback('finished') : undefined} />
+      <div className="lp-hero-film">
+        {heroScenes.map(({ src, alt }, index) => (
+          <img key={src} className="lp-hero-image" src={src} alt={alt}
+            data-active={src === active} aria-hidden={src !== active}
+            fetchPriority={index === 0 ? 'high' : 'low'}
+            onLoad={() => setLoaded(previous => new Set(previous).add(src))} />
         ))}
       </div>
-      {ready && (
-        <button type="button" className="lp-hero-control" aria-label={`${action} equipment introduction`}
-          onClick={() => setPlayback(playback === 'playing' ? 'paused' : 'playing')}>
-          <Control size={17} aria-hidden="true" />
+      {canPlay && (
+        <button type="button" className="lp-hero-control" aria-label={paused ? 'Play photos' : 'Pause photos'}
+          onClick={() => setPaused(!paused)}>
+          {paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
         </button>
       )}
     </figure>
@@ -100,11 +106,12 @@ function ProjectIntro() {
         <HeroPhotos />
         <div className="lp-intro" data-scroll-item="right">
           <h1 id="lp-hero-title">
-            <span>Premium spray foam equipment.</span>{' '}
-            <span>Direct shop support.</span>
+            <span>Spray foam equipment got too expensive and too hard to fix.</span>{' '}
+            <span>So we started <b className="brand-end">RFE<i className="brand-dot">.</i></b></span>
           </h1>
-          <p className="lp-promise">The right setup for your work, training to help you understand it, and a shop you can call as you put it to use.</p>
-          <p>Complete rig and proportioner purchases require application approval and training.</p>
+          <p className="lp-promise">We’re a small, family-owned shop. We sell equipment you can work on yourself, teach you to run it and help you find the right parts.</p>
+          <p className="lp-signoff">Ryan Russell, owner</p>
+          <p>Complete rigs and proportioners start with an application. We review each one personally before approving a purchase, and training is required. If we sell it to you, we teach you to run it.</p>
           <ApplyLink />
           {!compact && <ShopStory />}
         </div>
@@ -129,7 +136,7 @@ function ProjectExamples() {
   return (
     <section className="lp-projects" aria-labelledby="projects-title">
       <div className="page-shell lp-block">
-        <h2 id="projects-title" data-scroll-item="up">What are you planning to spray?</h2>
+        <h2 id="projects-title" data-scroll-item="up">Bring us the work you’re planning.</h2>
         <div className="lp-audiences">
           {audiences.map(({ title, photo, alt, text }, index) => (
             <article key={title} data-scroll-item={index % 2 ? 'right' : 'left'}>
@@ -177,9 +184,11 @@ function OwnerMessage() {
     <div className="lp-closing" id="why-rfe">
       <div className="page-shell">
         <div>
-          <h2>What your money should buy.</h2>
+          <h2>We believe owning a spray foam business should be within reach again.</h2>
           <p>I started RFE because I believe the people who sell you equipment should take the time to understand your work, teach you how to use it and support you as you put it to work.</p>
+          <p>Some of my employees went on to start their own businesses. I helped them do it.</p>
           <p className="lp-signoff">Ryan Russell, owner of RFE Foam Equipment</p>
+          <a className="lp-more" href="/equipment#helping-owners">Read our story <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
         <ApplyLink />
       </div>

@@ -82,7 +82,7 @@ export default function ByotPage() {
                 </ul>
               </details>
               <button type="button" className="button button--primary" onClick={() => choose({ machine, configuration })}>
-                Quote this {machine === 'air' ? 'Air' : 'RH500'} {configuration === 'hardware' ? 'package' : 'rig'} <ArrowDownRight size={16} />
+                Apply for this {machine === 'air' ? 'Air' : 'RH500'} {configuration === 'hardware' ? 'package' : 'rig'} <ArrowDownRight size={16} />
               </button>
             </article>
           ))}
@@ -114,7 +114,7 @@ export default function ByotPage() {
           </p>
         </details>
         <details>
-          <summary>Optional flat-rate trailer prep</summary>
+          <summary>Optional trailer prep</summary>
           <p>
             Request separate pricing for spray foam wall and ceiling insulation, interior wall sheeting,
             E-track and drum tie-downs, shore power and an electrical panel, or floor reinforcement.
@@ -129,7 +129,7 @@ export default function ByotPage() {
           </a>
         )}
         <a className="button button--primary" href="#byot-quote">
-          Get a written quote
+          Apply to purchase
         </a>
       </div>}
     </div>

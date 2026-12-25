@@ -419,6 +419,10 @@ test('equipment applications preserve selections and receive pending-review rece
     assert.match(receipt.subject, /Purchase application received/);
     assert.match(receipt.body, /pending review/);
     assert.match(receipt.body, /does not confirm approval/);
+    for (const copy of [receipt.body, String(receipt.options.htmlBody)]) {
+      assert.match(copy, /Two planned barn projects/);
+      assert.doesNotMatch(copy, /pending RFE review and approval|Required training:/);
+    }
     assert.ok(receipt.body.includes(equipment));
     assert.doesNotMatch(receipt.body, /partnership costs|19,985|certification|warranty activation/i);
   }

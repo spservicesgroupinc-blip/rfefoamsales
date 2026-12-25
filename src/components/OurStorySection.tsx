@@ -7,8 +7,8 @@ import './OurStorySection.css';
 
 const shopBenefits = [
   {
-    title: 'Know the price up front',
-    description: 'Get a price straight from the shop and compare the cost before you commit your crew’s money.',
+    title: 'Get the price in writing',
+    description: 'We put the equipment and price in writing, so you can compare the cost before you commit your money.',
     icon: Tag,
   },
   {
@@ -132,6 +132,30 @@ export function OurStorySection() {
         <ul className="story-benefits" role="list">
           {shopBenefits.map((benefit) => <StoryBenefit key={benefit.title} benefit={benefit} />)}
         </ul>
+      </div>
+
+      <div className="page-shell story-people" id="helping-owners">
+        <div>
+          <h3>I’ve helped employees start their own businesses. I’d do it again tomorrow.</h3>
+          <p>
+            Most owners worry about hiring someone who might leave and start their own company.
+            I look for those people. I’ve helped employees and friends get their own businesses
+            going, and I’m proud of every one of them.
+          </p>
+          <p>
+            It’s the same reason I started RFE. If you want to work for yourself, I want to help
+            you get there.
+          </p>
+        </div>
+        <div className="story-next">
+          <h3>Next, I want to teach kids.</h3>
+          <p>
+            Too many of us left school without learning how to price a job, manage money or start
+            something of our own. I want to help change that, starting with the kids in our own
+            community.
+          </p>
+          <p className="story-signature">— Ryan Russell <span>(Owner)</span></p>
+        </div>
       </div>
     </section>
   );

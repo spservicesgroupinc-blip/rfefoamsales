@@ -17,12 +17,11 @@ export function Footer({ awayFromHome = false, byot = false }: { awayFromHome?: 
             <a href={`${home}#equipment`}>Equipment</a>
             <a href={`${home}#compare`}>Compare</a>
             <a href="/byot">Rig packages</a>
-            <a href="/#shore-power-rig">Starter rig</a>
-            <a href="/launch-partner">Rig application</a>
+            <a href="/launch-partner">Starter rig</a>
             <a href={INSIGHTS_PATH}>Insights</a>
             <a href={`${home}#our-story`}>Our story</a>
             <a href={`${home}#service`}>Service &amp; repair</a>
-            <a href={byot ? '#byot-quote' : home + '#quote-form'}>{byot ? 'Rig quote' : 'Equipment quote'}</a>
+            <a href={byot ? '#byot-quote' : home + '#quote-form'}>{byot ? 'Apply for a rig' : 'Equipment quote'}</a>
           </nav>
           <a href="#top" className="footer-top">
             Back to top
@@ -35,7 +34,6 @@ export function Footer({ awayFromHome = false, byot = false }: { awayFromHome?: 
             <a href="tel:2604149691" className="footer-phone">260-414-9691</a>
           </p>
           <small>© {new Date().getFullYear()} RFE Foam Equipment</small>
-          <span className="footer-domain">www.rfefoamequipment.com</span>
         </div>
       </div>
     </footer>

@@ -72,7 +72,7 @@ export const QUOTE_EQUIPMENT_OPTIONS = [
   'RFE Air Machine',
   'RFE 100 ft Heated Hose',
   STARTER_HYDRAULIC_BUNDLE.name,
-  'Help me choose',
+  'Help me choose a gun, pump, hose or parts',
 ] as const;
 
 export const RFE_SPRAY_GUN_PRICE = DIRECT_RETAIL.sprayGun;

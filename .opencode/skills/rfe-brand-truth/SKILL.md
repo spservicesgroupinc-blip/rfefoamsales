@@ -74,7 +74,8 @@ Use the [site design reference](../../../design) for the shared visual system an
 
 - **Mark.** Preserve the original transparent RFE lockup in public/assets/landing/rfe-logo.png. Keep its proportions, forward lean and gold lettering. A single 12° red slash can echo the badge near a heading. Never skew body text or interactive controls.
 - **Surfaces.** Workshop black #111113 frames the brand and equipment imagery. Warm paper #F4F0E9 and ink #141211 carry forms, lists and comparisons. White #FFFFFF carries text on Safety Red #E60012. Reserve Metallic Gold #D4AF37 for highlights on dark surfaces or purely decorative light-surface details.
-- **Type and structure.** Use Public Sans throughout, with sentence-case headings at weight 700. Reserve IBM Plex Mono for model codes and references. Align figures and keep units beside values. Use 10 px corners on controls and 16 px on panels. Separate groups with spacing and thin rules.
+- **RFE in text (owner decision, December 25, 2026).** RFE always appears in the logo lettering, Montserrat Black Italic. The RFE Sans and RFE Mono web fonts do this automatically. When a headline ends in RFE, use the red dot from the logo as its period.
+- **Type and structure.** Use Public Sans (served as RFE Sans) throughout, with sentence-case headings at weight 700. Reserve IBM Plex Mono for model codes and references. Align figures and keep units beside values. Use 10 px corners on controls and 16 px on panels. Separate groups with spacing and thin rules.
 - **Photography.** Favor bright workshop and jobsite imagery placed directly beside related copy. Use a subtle edge fade where a photo meets a page surface. Label illustrative scenes and preserve equipment identity.
 - **Interaction.** One clear primary action per task. Keep the current package and product selected across all entry points. Avoid timed promotional popups and duplicate sticky actions. Show receipt only after successful delivery. Keep drafts and failed requests clearly labeled.
 - **Voice.** Lead with the equipment, its use and what the buyer needs next. Use plain language and specific labels. Distinguish included hose from supported length. Avoid superlatives, competitor insults and manufactured urgency.
@@ -113,6 +114,8 @@ Keep all former package tiers, payment amounts beyond the approved entry, schedu
 ### Service and repair
 
 Owner direction on December 12, 2026 removed emergency service. Offer proportioner calibration and repair, gun and transfer pump rebuilds, and preventive maintenance. Omit emergency dispatch, triage, urgency fields, priority flags, response times and turnaround promises in UI, email and generated summaries. Preserve historical records and verified machine emergency-stop specifications.
+
+**Parts promise (owner decision, December 25, 2026).** Every machine, gun and pump RFE sells comes with the parts needed to rebuild it, and the shop stocks every rebuild part for the equipment it sells. RFE does not sell equipment it cannot support with parts. Do not extend this to other brands or turn it into a repair-time guarantee. The website service form is removed for now; direct service requests to the phone.
 
 **Transfer Pumps:** `[REQUEST WRITTEN QUOTE]` (2:1 transfer pumps available; price NOT published — never invent a price).
 

@@ -1,48 +1,76 @@
-/* Static Latin faces from @fontsource/public-sans 5.3.1, SIL OFL 1.1. */
+/*
+ * RFE Sans and RFE Mono are Public Sans and IBM Plex Mono (SIL OFL 1.1) with one change:
+ * the word "RFE" is drawn in the logo lettering, Montserrat Black Italic.
+ * It applies to all text, so write a plain "RFE" and leave the styling to the font.
+ */
 @font-face {
-  font-family: "Public Sans";
+  font-family: "RFE Mono";
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/fonts/public-sans/public-sans-latin-400-normal.woff2") format("woff2");
+  src: url("/fonts/rfe/rfe-mono-400-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Public Sans";
+  font-family: "RFE Mono";
   font-weight: 500;
   font-style: normal;
   font-display: swap;
-  src: url("/fonts/public-sans/public-sans-latin-500-normal.woff2") format("woff2");
+  src: url("/fonts/rfe/rfe-mono-500-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Public Sans";
+  font-family: "RFE Mono";
   font-weight: 600;
   font-style: normal;
   font-display: swap;
-  src: url("/fonts/public-sans/public-sans-latin-600-normal.woff2") format("woff2");
+  src: url("/fonts/rfe/rfe-mono-600-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Public Sans";
+  font-family: "RFE Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/rfe/rfe-sans-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "RFE Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/rfe/rfe-sans-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "RFE Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/rfe/rfe-sans-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "RFE Sans";
   font-weight: 600;
   font-style: italic;
   font-display: swap;
-  src: url("/fonts/public-sans/public-sans-latin-600-italic.woff2") format("woff2");
+  src: url("/fonts/rfe/rfe-sans-600-italic.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Public Sans";
+  font-family: "RFE Sans";
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url("/fonts/public-sans/public-sans-latin-700-normal.woff2") format("woff2");
+  src: url("/fonts/rfe/rfe-sans-700-normal.woff2") format("woff2");
 }
 
 :root {
   --font-display: var(--font-sans);
-  --font-sans: "Public Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "RFE Sans", system-ui, sans-serif;
+  --font-mono: "RFE Mono", ui-monospace, monospace;
   --brand-red: #E60012;
   --brand-red-hover: #b4161e;
   --brand-gold: #D4AF37;
@@ -61,8 +89,7 @@
   color: var(--ink);
   background-color: var(--paper);
   scroll-behavior: smooth;
-  --announcement-height: 44px;
-  scroll-padding-top: calc(var(--header-height) + var(--announcement-height));
+  scroll-padding-top: var(--header-height);
 }
 
 *,
@@ -283,89 +310,6 @@ img[src$="/rh500_9e7f2b98.jpg"] {
   backdrop-filter: blur(14px);
 }
 
-/* --- Launch Partner announcement bar --- */
-.lp-announcement {
-  display: flex;
-  width: 100%; /* full-bleed edge-to-edge, no right clipping on mobile */
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: var(--announcement-height);
-  padding: 0.5rem var(--page-gutter);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #fff;
-  background: #E60012;
-  text-decoration: none;
-  border-bottom: 1px solid #c4000f;
-  white-space: nowrap;
-  animation: lp-announcement-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-
-.lp-announcement:hover {
-  background: #c4000f;
-  animation: lp-announcement-pulse 0.4s ease-out forwards;
-}
-
-.lp-announcement-label {
-  font-family: var(--font-display);
-  font-weight: 800;
-
-  letter-spacing: 0.05em;
-  color: #fff;
-}
-
-.lp-announcement-arrow {
-  font-family: var(--font-display);
-  font-weight: 800;
-  color: #fff;
-}
-
-@media (max-width: 24rem) {
-  .lp-announcement { gap: .35rem; padding-inline: .5rem; }
-  .lp-announcement-label { letter-spacing: 0; white-space: normal; text-align: center; }
-  .lp-announcement-arrow { display: none; }
-}
-
-.lp-announcement:focus-visible {
-  outline: 2px solid #D4AF37;
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lp-announcement {
-    animation: none;
-  }
-  .lp-announcement:hover {
-    animation: none;
-  }
-}
-
-@keyframes lp-announcement-in {
-  from {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes lp-announcement-pulse {
-  0% {
-    box-shadow: 0 0 0 0 #D4AF3780;
-  }
-  70% {
-    box-shadow: 0 0 0 8px #D4AF3700;
-  }
-  100% {
-    box-shadow: 0 0 0 0 #D4AF3700;
-  }
-}
-
 /* Desktop header container: own tighter gutter so nothing clips on laptop
    widths (1024-1366px); keeps the site-wide 82.5rem cap so the logo still
    aligns with page content on wide screens. */
@@ -565,7 +509,7 @@ img[src$="/rh500_9e7f2b98.jpg"] {
     position: absolute;
     top: 100%;
     inset-inline: 0;
-    max-height: calc(100dvh - var(--header-height) - var(--announcement-height));
+    max-height: calc(100dvh - var(--header-height));
     overflow: auto;
     overscroll-behavior: contain;
     flex-direction: column;
@@ -726,4 +670,17 @@ img[src$="/rh500_9e7f2b98.jpg"] {
   }
 
   .header-nav { transition: none; }
+}
+
+/* The red dot that follows RFE in the logo. */
+.brand-end { white-space: nowrap; }
+.brand-dot {
+  display: inline-block;
+  width: .23em;
+  height: .23em;
+  margin-left: .06em;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--brand-red);
+  text-indent: -9em;
 }

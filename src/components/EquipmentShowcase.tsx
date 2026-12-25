@@ -37,7 +37,7 @@ export function EquipmentShowcase({ onSelectForQuote, onRequestBundleQuote, onIn
             <h2 id="equipment-title" className="section-title">Match your rig to the work you bid.</h2>
           </div>
           <p className="section-intro">
-            Start with your typical job. Compare machine output, pressure and hose capacity, then ask the shop for a written quote.
+            Start with your typical job. Compare machine output, pressure and hose capacity. Machines start with an application. Guns, pumps and hoses start with a written quote.
           </p>
         </div>
 

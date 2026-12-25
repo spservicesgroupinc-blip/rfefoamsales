@@ -99,7 +99,7 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
     rfeAdvantages: [
       'Built for the same output class: 25 lb/min, 2,000 PSI, 210 ft of heated hose.',
       'Buy direct from the people who build and service the machine. No dealer markup.',
-      'Contact the shop for parts and seal kit availability.',
+      'Comes with the parts to rebuild it, and we stock the rest at the shop.',
     ],
     competitorNotes: [
       'Graco Reactor A-25, machine only (SKU 262614). Hose and gun sold separately.',
@@ -183,7 +183,6 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
       { label: 'Max fluid pressure', rfe: '3,500 PSI', competitor: 'Fusion-rated' },
       { label: 'Air inlet', rfe: '80–125 PSI', competitor: 'Shop air' },
       { label: 'Body', rfe: 'Hard-anodized billet', competitor: 'Compact Fusion body' },
-      { label: 'Weight', rfe: 'Balanced full-day grip', competitor: '30%+ lighter than Fusion PC' },
       { label: 'Rebuild time', rfe: 'Under 10 minutes', competitor: 'ProConnect cartridge' },
       { label: 'Included chambers', rfe: 'Standard round chamber', competitor: 'FX37RD, FX42RD, FX47RD' },
       { label: 'Consumables', rfe: 'No cartridges to stock', competitor: 'ClearShot cartridges in CS mode' },
@@ -194,6 +193,7 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
       'Hard-anodized billet body and a stainless trigger built for gloved hands.',
     ],
     competitorNotes: [
+      'Listed as more than 30% lighter than the Fusion PC.',
       'Ships with FX37RD, FX42RD and FX47RD chambers plus one spare cartridge.',
       'ClearShot mode needs fluid cartridges stocked on every job.',
     ],
@@ -213,7 +213,7 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings' | 'savingsPe
     },
     competitor: {
       name: 'Carlisle ST1 Spray Gun w/accessories',
-      brand: 'Binks',
+      brand: 'Carlisle',
       model: 'ST1 kit',
       price: st1Price,
       image: '/assets/compare/carlisle-st1.jpg',

@@ -98,11 +98,6 @@
   color: #FFFFFF;
 }
 
-.footer-domain {
-  font-family: var(--font-mono);
-  overflow-wrap: anywhere;
-}
-
 .footer-end small {
   font-size: inherit;
 }
@@ -118,7 +113,6 @@
   }
 
   .footer-top-icon { border-radius: 50%; }
-  .footer-domain { font-family: var(--font-sans); }
 }
 
 @media (min-width: 53rem) {

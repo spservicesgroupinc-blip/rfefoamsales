@@ -17,6 +17,7 @@ interface ComparisonPageProps {
 export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onInspectImage }: ComparisonPageProps) {
   const { rfe, competitor, additionalBenchmark } = comparison;
   const product = EQUIPMENT_CATALOG.find(item => item.id === comparison.equipmentId)!;
+  const applies = product.category === 'proportioners';
   const rfeImage = rfe.image ?? product.image;
   const rfePrice = rfe.price == null ? 'Written quote' : formatPrice(rfe.price);
 
@@ -97,7 +98,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
                 type="button"
                 onClick={() => onRequestQuote(product.quoteOption)}
               >
-                Request a quote <ArrowUpRight size={16} aria-hidden="true" />
+                {applies ? 'Apply to purchase' : 'Get a written quote'} <ArrowUpRight size={16} aria-hidden="true" />
               </button>
             </article>
 
@@ -194,10 +195,10 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
 
         <section className="compare-cta">
           <div className="page-shell">
-            <h2>Get a written quote for your setup.</h2>
+            <h2>{applies ? 'Apply for your setup.' : 'Get a written quote for your setup.'}</h2>
             <p>Tell us what’s on your rig and what your next job calls for. We’ll help you work out what you need to buy.</p>
             <button className="button button--primary" type="button" onClick={() => onRequestQuote(product.quoteOption)}>
-              Get pricing on the {rfe.name} <ArrowUpRight size={16} aria-hidden="true" />
+              {applies ? 'Apply to purchase' : 'Get a written quote'} <ArrowUpRight size={16} aria-hidden="true" />
             </button>
           </div>
         </section>

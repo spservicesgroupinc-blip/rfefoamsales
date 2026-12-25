@@ -39,6 +39,7 @@ export function GunCostCalculator() {
           {!keep && field('otherPrice', 'Other gun purchase price')}
           {field('otherParts', 'Other gun · annual parts and cartridges')}
           {field('rfeParts', 'RFE · estimated annual wear parts')}
+          <p className="insights-note">For RFE wear part prices, <a href="tel:2604149691">call the shop at 260-414-9691</a>.</p>
           <details>
             <summary>Include labor and downtime costs</summary>
             {field('otherTime', 'Other gun · annual labor and downtime', true)}
