@@ -138,6 +138,8 @@
   transition: opacity 1.4s ease-in-out;
 }
 .lp-hero-image[data-active="true"] { opacity: 1; }
+/* The Russell logo sits on its own yellow, so show it whole. */
+.lp-hero-image[data-fit="contain"] { object-fit: contain; padding: 1.25rem 1.25rem 12%; background: #fff500; }
 .lp-hero-control {
   position: absolute;
   right: .75rem;
