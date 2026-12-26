@@ -1,0 +1,32 @@
+.hero-versus {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.4rem, 1vw, .8rem);
+  padding: clamp(.75rem, 1.8vw, 1.4rem) clamp(.9rem, 2vw, 1.5rem) 12%;
+  background: #fffdf9;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.hero-versus:not([data-active="true"]) { pointer-events: none; }
+.hero-versus:focus-visible { outline: 3px solid var(--focus-color); outline-offset: -4px; }
+
+.hero-versus-sides {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 0;
+}
+.hero-versus-side { display: flex; flex-direction: column; align-items: center; min-height: 0; text-align: center; }
+.hero-versus-side + .hero-versus-side { border-left: 1px solid var(--line); }
+.hero-versus-side img { flex: 1; width: 82%; min-height: 0; object-fit: contain; mix-blend-mode: multiply; }
+.hero-versus-side > span { margin-top: .35rem; color: var(--muted); font-size: clamp(.85rem, 1.1vw, 1rem); font-weight: 600; }
+.hero-versus-side > strong { font-size: clamp(1.25rem, 2.1vw, 1.9rem); line-height: 1.15; letter-spacing: -.035em; }
+
+.hero-versus-result { display: grid; gap: .15rem; padding-right: 3.25rem; }
+.hero-versus-result strong { display: flex; align-items: center; gap: .4rem; color: #a0111b; font-size: clamp(1.6rem, 2.7vw, 2.4rem); line-height: 1.1; letter-spacing: -.04em; }
+.hero-versus-result small { color: var(--muted); font-size: .75rem; line-height: 1.35; }
+
+/* The slide carries prices and their terms, so phones need a little more height. */
+@media (max-width: 56rem) {
+  .lp-hero .lp-hero-photo { height: clamp(17rem, 72vw, 24rem); }
+}

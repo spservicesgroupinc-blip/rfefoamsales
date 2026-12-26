@@ -34,7 +34,9 @@ export const BRAND_ASSETS = {
 };
 
 export const DIRECT_RETAIL = {
-  // Machine and bundle prices are under review. Publish only confirmed line items.
+  // Bundle prices are under review. Publish only confirmed line items.
+  rh500: 18987,
+  airMachine: 4994,
   sprayGun: 985,
   hose100Ft: 1950,
 };
@@ -79,6 +81,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     id: 'rh500',
     name: 'RH500 Hydraulic Machine',
     modelCode: 'RH500-HYD',
+    directPrice: DIRECT_RETAIL.rh500,
     category: 'proportioners',
     categoryLabel: 'Hydraulic Proportioner',
     image: '/assets/aistudio/rh500_9e7f2b98.jpg',
@@ -104,6 +107,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     id: 'air-machine',
     name: 'RFE Air Machine',
     modelCode: 'RFE-AIR',
+    directPrice: DIRECT_RETAIL.airMachine,
     category: 'proportioners',
     categoryLabel: 'Air-driven proportioner',
     image: '/assets/compare/rfe-r10-air-machine.jpg',

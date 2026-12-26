@@ -39,6 +39,8 @@ Never invent prices, specs, warranties, APRs, SLAs or testimonials. Use [REQUEST
 
 **Resolve conflicts.** Apply the latest explicit owner decision to the specific offer it covers. Use the latest verified source for remaining facts. Surface contradictions and hold the affected public figure until resolved. A value in code, a mockup or historical internal math does not establish approval.
 
+**Machine prices (owner decision, December 26, 2026).** Publish the RH500 at **$18,987** and the Air Machine at **$4,994**, machine only. Hose, gun and transfer pumps are separate. Savings against the dated Graco H-30 PRO and A-25 list prices may be shown when the basis is stated beside them. This replaces the December 12 hold for both machines. Bundle totals stay under review.
+
 **Machine price review · December 12, 2026.** The owner requested continued review. The December 9 offer sheet and earlier catalog disagreed on the RH500 and Air Machine. The current local catalog requests written quotes for both. Keep their figures, related hardware bundle totals, discounts and derived savings out of public material until reconfirmed. This hold does not change the starter rig partnership entry, approved BYOT starting price or individually confirmed gun and hose prices.
 
 ---
@@ -86,8 +88,8 @@ Use the [site design reference](../../../design) for the shared visual system an
 
 | Product | Price | Verified specs |
 |---|---|---|
-| **RH500 Hydraulic Proportioner** | Written quote · under review | Up to 45 lb/min, 3,000 PSI working pressure, up to 310 ft heated hose capacity, hydraulic 1:1, digital touch display, emergency stop, standard 3,500 PSI hose compatibility. Confirm testing for an individual machine before making a blanket wet-test claim. |
-| **RFE Air Machine** | Written quote · under review | Up to 25 lb/min air-driven proportioner on heavy-duty wheeled frame, simple field-serviceable analog gauges, dual-zone temperature controls. |
+| **RH500 Hydraulic Proportioner** | **$18,987** machine only | Up to 45 lb/min, 3,000 PSI working pressure, up to 310 ft heated hose capacity, hydraulic 1:1, digital touch display, emergency stop, standard 3,500 PSI hose compatibility. Confirm testing for an individual machine before making a blanket wet-test claim. |
+| **RFE Air Machine** | **$4,994** machine only | Up to 25 lb/min air-driven proportioner on heavy-duty wheeled frame, simple field-serviceable analog gauges, dual-zone temperature controls. |
 | **RFE Air-Purge Spray Gun** | **$985** | Split side-block architecture (isolated bolt-on ISO & Poly blocks, external rear-access 40-mesh filter screens, open flat-face seals, double air piston with 300+ lbs trigger force, replaceable orifice inserts). No sealed disposable cartridge. |
 | **RFE 100 ft Heated Hose** | **$1,950** | Standard 3,500 PSI rated. (Volume bundle math: 200 ft = $3,900; 300 ft = $5,850.) |
 
