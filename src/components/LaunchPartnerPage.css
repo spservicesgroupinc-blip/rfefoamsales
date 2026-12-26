@@ -75,12 +75,10 @@
 .lp-hero-inner {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
   column-gap: clamp(2rem, 5vw, 5rem);
   padding-block: clamp(2rem, 3.6vw, 4rem);
 }
 .lp-intro {
-  grid-area: 1 / 1 / 3 / 2;
   align-self: center;
   color: var(--muted);
   font-size: clamp(1rem, 1.18vw, 1.1rem);
@@ -90,22 +88,9 @@
 .lp-intro p { margin-top: 1rem; }
 .lp-intro .lp-hero-note { margin-top: .75rem; font-size: .9rem; }
 .lp-hero-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
-.lp-intro .lp-promise {
-  color: var(--oxide);
-  font-size: 1.13em;
-  line-height: 1.45;
-  font-weight: 600;
-  text-wrap: balance;
-}
 .lp-hero-offer { grid-column: 2; }
 .lp-hero .lp-actions { gap: .6rem 1.25rem; }
 .lp-hero .lp-more { color: var(--oxide); }
-.lp-hero h1 {
-  font-size: clamp(2.2rem, 4.1vw, 3.9rem);
-  text-wrap: balance;
-  color: var(--ink);
-}
-.lp-hero h1 span { display: block; }
 .lp-lead {
   max-width: 29rem;
   margin: 1.25rem 0 1.8rem;
@@ -115,52 +100,6 @@
   text-wrap: pretty;
 }
 .lp-invitation svg { color: var(--oxide); }
-.lp-hero-photo {
-  position: relative;
-  min-height: 20rem;
-}
-.lp-hero-film {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: var(--radius-panel);
-  mask-image: linear-gradient(to bottom, #000 89%, transparent);
-  background: var(--paper);
-}
-.lp-hero-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 48%;
-  opacity: 0;
-  transition: opacity 1.4s ease-in-out;
-}
-.lp-hero-image[data-active="true"] { opacity: 1; }
-/* The Russell logo sits on its own yellow, so show it whole. */
-.lp-hero-image[data-fit="contain"] { object-fit: contain; padding: 1.25rem 1.25rem 12%; background: #fff500; }
-.lp-hero-control {
-  position: absolute;
-  right: .75rem;
-  bottom: 10%;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 1px solid #ffffffab;
-  border-radius: var(--radius-control);
-  background: #fffef5e6;
-  transition: color 300ms, background 300ms;
-  color: var(--ink);
-  cursor: pointer;
-  --focus-color: var(--brand-gold);
-}
-.lp-hero-control:is(:hover,:focus-visible) {
-  color: var(--oxide);
-  background: white;
-}
 .lp-hero .lp-price { max-width: none; margin: 1rem 0 1.35rem; }
 .lp-starter-price {
   margin-top: 1.25rem;
@@ -327,19 +266,6 @@
     max-width: 39rem;
   }
   .lp-hero-inner { display: block; padding-block: 0; }
-  .lp-hero-photo {
-    min-height: 0;
-    height: clamp(min(51vw, 18rem), min(58vw, 28svh), 22rem);
-    margin: 0 calc(-1 * var(--page-gutter)) .85rem;
-  }
-  .lp-hero-film { border-radius: 0; }
-  .lp-hero h1 { font-size: clamp(1.55rem, 8.1vw, 3.2rem); line-height: 1.14; }
-  .lp-intro .lp-promise {
-    margin-top: .65rem;
-    font-size: clamp(1rem, 4.05vw, 1.125rem);
-    line-height: 1.4;
-  }
-  .lp-promise span { display: block; }
   .lp-hero .lp-price, .lp-invitation .lp-price {
     max-width: none;
     margin: 1rem 0;
@@ -385,12 +311,7 @@
   .lp-form fieldset + .lp-option, .lp-form fieldset:not(:first-child) { margin-top: .25rem; }
   .lp-form:not([hidden]), .lp-summary { gap: 1rem; }
 }
-@container (max-width: 24rem) {
-  .lp-promise span { display: inline; }
-  .lp-intro .lp-promise { font-size: .98rem; text-wrap: pretty; }
-}
 @media (max-height: 37rem) and (max-width: 36rem) {
-  .lp-hero-photo { height: 49vw; margin-bottom: .6rem; }
   .lp-hero .lp-price { margin-block: .7rem; padding-top: .6rem; }
   .lp-hero .button { min-height: 3.15rem; }
 }

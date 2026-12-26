@@ -50,14 +50,11 @@ function ApplyLink() {
 function ProjectIntro() {
   return (
     <section className="lp-hero" id="shore-power-rig" aria-labelledby="lp-hero-title">
+      {/* The slides change their words, so the page heading stays put for search and screen readers. */}
+      <h1 id="lp-hero-title" className="sr-only">Spray foam equipment got too expensive. So we started RFE.</h1>
+      <HeroSlides />
       <div className="page-shell lp-hero-inner">
-        <HeroSlides />
-        <div className="lp-intro" data-scroll-item="right">
-          <h1 id="lp-hero-title">
-            <span>Spray foam equipment got too expensive.</span>{' '}
-            <span>So we started <b className="brand-end">RFE<i className="brand-dot">.</i></b></span>
-          </h1>
-          <p className="lp-promise">A family-owned shop with straightforward pricing and no corporate markup.</p>
+        <div className="lp-intro">
           <div className="lp-hero-buttons">
             <ApplyLink />
             <a className="button button--outline" href={CALCULATOR_URL} target="_blank" rel="noopener">

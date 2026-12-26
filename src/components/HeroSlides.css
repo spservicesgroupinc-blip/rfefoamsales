@@ -1,32 +1,118 @@
-.hero-versus {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(.4rem, 1vw, .8rem);
-  padding: clamp(.75rem, 1.8vw, 1.4rem) clamp(.9rem, 2vw, 1.5rem) 12%;
-  background: #fffdf9;
-  color: var(--ink);
-  line-height: 1.25;
+.hero-slides {
+  position: relative;
+  height: clamp(30rem, 72svh, 44rem);
+  overflow: hidden;
+  background: #171614;
+  touch-action: pan-y;
+  --hero-fade: 2.6s;
 }
-.hero-versus:not([data-active="true"]) { pointer-events: none; }
-.hero-versus:focus-visible { outline: 3px solid var(--focus-color); outline-offset: -4px; }
+.hero-slide {
+  --slide-gutter: max(var(--page-gutter), calc((100% - 80rem) / 2));
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  color: white;
+  transition: opacity 0s var(--hero-fade);
+}
+/* The new slide fades in over the old one, which stays solid underneath. Fading both would dip to black. */
+.hero-slide[data-state] { opacity: 1; transition: opacity var(--hero-fade) ease-in-out; will-change: opacity; }
+.hero-slide[data-state="leaving"] { z-index: 1; }
+.hero-slide[data-state="active"] { z-index: 2; }
+.hero-slide[data-look="product"] { background: #fffdf9; color: var(--ink); }
+.hero-slide[data-look="logo"] { background: #fff500; color: var(--ink); }
 
-.hero-versus-sides {
-  display: grid;
+.hero-slide-media { position: absolute; inset: 0; }
+.hero-slide-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-look="photo"] .hero-slide-media > div { height: 100%; }
+[data-look="photo"] .hero-slide-media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0d0c0be0 0%, #0d0c0b9e 42%, #0d0c0b14 78%);
+  content: '';
+}
+/* A slow drift that keeps running while the photo fades away, so it never snaps. */
+[data-look="photo"][data-state] .hero-slide-media img { animation: hero-drift 16s linear both; will-change: transform; }
+@keyframes hero-drift { from { transform: scale(1.05); } to { transform: scale(1); } }
+
+:is([data-look="product"], [data-look="logo"]) .hero-slide-media {
+  left: 48%;
+  right: var(--slide-gutter);
+  display: flex;
+  gap: 1rem;
+  padding-block: 2.5rem 5rem;
+}
+:is([data-look="product"], [data-look="logo"]) .hero-slide-media > div {
+  display: flex;
   flex: 1;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-direction: column;
+  min-width: 0;
   min-height: 0;
 }
-.hero-versus-side { display: flex; flex-direction: column; align-items: center; min-height: 0; text-align: center; }
-.hero-versus-side + .hero-versus-side { border-left: 1px solid var(--line); }
-.hero-versus-side img { flex: 1; width: 82%; min-height: 0; object-fit: contain; mix-blend-mode: multiply; }
-.hero-versus-side > span { margin-top: .35rem; color: var(--muted); font-size: clamp(.85rem, 1.1vw, 1rem); font-weight: 600; }
-.hero-versus-side > strong { font-size: clamp(1.25rem, 2.1vw, 1.9rem); line-height: 1.15; letter-spacing: -.035em; }
+:is([data-look="product"], [data-look="logo"]) .hero-slide-media img { flex: 1; min-height: 0; object-fit: contain; }
+[data-look="product"] .hero-slide-media img { mix-blend-mode: multiply; }
+.hero-slide-media p { margin-top: .4rem; text-align: center; line-height: 1.2; }
+.hero-slide-media p span { display: block; color: var(--muted); font-size: 1rem; font-weight: 600; }
+.hero-slide-media p strong { font-size: clamp(1.3rem, 2.2vw, 2rem); letter-spacing: -.035em; }
 
-.hero-versus-result { display: grid; gap: .15rem; padding-right: 3.25rem; }
-.hero-versus-result strong { display: flex; align-items: center; gap: .4rem; color: #a0111b; font-size: clamp(1.6rem, 2.7vw, 2.4rem); line-height: 1.1; letter-spacing: -.04em; }
-.hero-versus-result small { color: var(--muted); font-size: .75rem; line-height: 1.35; }
+.hero-slide-copy {
+  position: absolute;
+  inset: 0 auto 0 var(--slide-gutter);
+  display: flex;
+  width: min(39%, 36rem);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+[data-look="photo"] .hero-slide-copy { width: min(56%, 40rem); }
+/* The old words fade away first, then the new ones fade in, so they never overlap. */
+[data-state="active"] .hero-slide-copy { opacity: 1; transition: opacity 1.6s 1s ease-in-out; }
+.hero-slide-title { font-size: clamp(2.1rem, 4.3vw, 4rem); font-weight: 700; line-height: 1.07; letter-spacing: -.042em; text-wrap: balance; }
+.hero-slide-text { max-width: 34rem; margin-top: .85rem; font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.45; text-wrap: pretty; }
+[data-look="product"] .hero-slide-text { color: var(--muted); }
+.hero-slide-copy a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  margin-top: .6rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.hero-slide-copy a:focus-visible { outline: 3px solid currentcolor; outline-offset: 3px; }
 
-/* The slide carries prices and their terms, so phones need a little more height. */
+.hero-slides-controls { position: absolute; right: var(--page-gutter); bottom: 1rem; z-index: 3; display: flex; gap: .4rem; }
+.hero-slides-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #0000002e;
+  border-radius: var(--radius-control);
+  background: #fffef5e6;
+  color: var(--ink);
+  cursor: pointer;
+}
+.hero-slides-controls button:is(:hover, :focus-visible) { background: white; color: var(--oxide); }
+
 @media (max-width: 56rem) {
-  .lp-hero .lp-hero-photo { height: clamp(17rem, 72vw, 24rem); }
+  .hero-slides { height: clamp(28rem, 66svh, 36rem); }
+  [data-look="photo"] .hero-slide-media::after { background: linear-gradient(0deg, #0d0c0bf2 0%, #0d0c0bcc 42%, #0d0c0b00 78%); }
+  :is([data-look="product"], [data-look="logo"]) .hero-slide-media {
+    inset: 0 var(--page-gutter) auto;
+    height: 50%;
+    padding-block: 1.1rem 0;
+  }
+  .hero-slide-copy, [data-look="photo"] .hero-slide-copy { inset: auto var(--page-gutter) 4.1rem; width: auto; justify-content: flex-end; }
+  .hero-slide-title { font-size: clamp(1.8rem, 8.4vw, 3rem); }
+  .hero-slide-text { margin-top: .5rem; font-size: 1rem; line-height: 1.4; }
+  [data-look="product"] .hero-slide-text { font-size: .9rem; }
+  .hero-slide-copy a { margin-top: .15rem; }
+  .hero-slides-controls { bottom: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide, .hero-slide[data-state], .hero-slide .hero-slide-copy { transition: none; }
+  [data-look="photo"][data-state] .hero-slide-media img { animation: none; }
 }
