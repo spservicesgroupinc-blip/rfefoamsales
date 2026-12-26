@@ -183,7 +183,7 @@ function OwnerMessage() {
       <div className="page-shell">
         <div>
           <h2>We believe owning a spray foam business should be within reach again.</h2>
-          <p>Some of my employees went on to start their own businesses. I helped them do it.</p>
+          <p>I’m passionate about business and helping people. I built RFE to help you start a company of your own, with your name on it.</p>
           <p className="lp-signoff">Ryan Russell, owner of RFE Foam Equipment</p>
           <a className="lp-more" href="/our-story">Read our story <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
