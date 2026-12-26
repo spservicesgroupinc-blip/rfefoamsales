@@ -121,6 +121,8 @@ Owner direction on December 12, 2026 removed emergency service. Offer proportion
 
 **Parts promise (owner decision, December 25, 2026).** Every machine, gun and pump RFE sells comes with the parts needed to rebuild it, and the shop stocks every rebuild part for the equipment it sells. RFE does not sell equipment it cannot support with parts. Do not extend this to other brands or turn it into a repair-time guarantee. The website service form is removed for now; direct service requests to the phone.
 
+**Gun story (owner confirmation, December 26, 2026).** The RFE gun follows the GlasCraft Probler design. Publish acquisition and FTC facts from the April 24, 2013 Federal Register notice, and call the pricing and choice claims allegations that Graco settled. Do not say scam, designed to fail or original Probler, and do not claim affiliation or interchangeable parts. Do not publish the exploded parts diagrams: they are Graco/GlasCraft artwork. The Probler P2 list price is $4,630 (Foampak, December 26, 2026).
+
 **Transfer Pumps:** `[REQUEST WRITTEN QUOTE]` (2:1 transfer pumps available; price NOT published — never invent a price).
 
 ---

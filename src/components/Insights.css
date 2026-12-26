@@ -158,3 +158,9 @@
 
 .gun-calculator-toggle { padding-bottom: 1.5rem; scroll-margin-top: 1rem; }
 .gun-calculator-toggle > summary { min-height: 2.75rem; }
+
+.insights :is(.gun-simple-list, .gun-timeline) { list-style: none; margin: 0; padding: 0; }
+.gun-simple-list li, .gun-timeline li { padding-block: .875rem; border-bottom: 1px solid var(--insights-rule); }
+.gun-simple-list li { font-size: 1.125rem; }
+.gun-timeline li { display: grid; grid-template-columns: 4rem 1fr; gap: .75rem; }
+.gun-timeline strong { color: #a0111b; font-size: 1.25rem; line-height: 1.3; }

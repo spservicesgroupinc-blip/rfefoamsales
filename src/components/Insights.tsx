@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { CARTRIDGE_ARTICLE_PATH, CARTRIDGE_ARTICLE_TITLE, CARTRIDGE_GUNS, INSIGHTS_PATH } from '../data/gunCost';
+import { CARTRIDGE_ARTICLE_PATH, CARTRIDGE_ARTICLE_TITLE, CARTRIDGE_GUNS, INSIGHTS_PATH, PROBLER_P2 } from '../data/gunCost';
 import { EQUIPMENT_CATALOG, RFE_SPRAY_GUN_PRICE } from '../data/equipment';
 import { formatPrice } from '../data/comparisons';
 import { GunCostCalculator } from './GunCostCalculator';
@@ -11,6 +11,55 @@ const quote = `/equipment?equipment=${gun.id}#quote-form`;
 const pcPack = CARTRIDGE_GUNS.pc.fivePack;
 const fxPack = CARTRIDGE_GUNS.fx.fivePack;
 const price = formatPrice(RFE_SPRAY_GUN_PRICE);
+
+const FTC_NOTICE = 'https://www.govinfo.gov/content/pkg/FR-2013-04-24/pdf/2013-09673.pdf';
+
+function GunStory() {
+  return (
+    <>
+      <section className="insights-split gun-comparison" aria-labelledby="gun-simple">
+        <div>
+          <h2 id="gun-simple">Built the simple way.</h2>
+          <p>A seal wears out. You change the seal. Then you get back to work.</p>
+        </div>
+        <ul className="gun-simple-list">
+          <li><strong>Side blocks</strong> bolt on and come off.</li>
+          <li><strong>Screens</strong> come out from the back.</li>
+          <li><strong>Seals</strong> get replaced one at a time.</li>
+        </ul>
+      </section>
+      <section className="insights-split gun-comparison" aria-labelledby="gun-history">
+        <div>
+          <h2 id="gun-history">What happened to the simple gun?</h2>
+          <p>A company called GlasCraft made one called the Probler. Then the biggest name in the business bought GlasCraft.</p>
+        </div>
+        <div>
+          <ol className="gun-timeline">
+            <li><strong>2005</strong><span>Graco buys Gusmer, a major rival.</span></li>
+            <li><strong>2008</strong><span>Graco buys GlasCraft. The FTC put its share of the North American market above 90%.</span></li>
+            <li><strong>2013</strong><span>The FTC alleges higher prices and fewer choices. Graco settles.</span></li>
+          </ol>
+          <p className="insights-note">Source: <a href={FTC_NOTICE}>FTC notice, April 24, 2013</a>. Market means fast-set spray equipment.</p>
+        </div>
+      </section>
+      <section className="insights-split gun-comparison" aria-labelledby="gun-price-title">
+        <div>
+          <h2 id="gun-price-title">So we brought the simple gun back.</h2>
+          <p>Same idea: bolt-on side blocks and parts you can replace. Sold by a small, family-owned shop.</p>
+        </div>
+        <div className="gun-receipt">
+          <dl>
+            <div><dt>Graco Probler P2</dt><dd>{formatPrice(PROBLER_P2.price)}</dd></div>
+            <div className="gun-highlight"><dt>RFE gun, rebuild parts included</dt><dd>{price}</dd></div>
+          </dl>
+          <p className="insights-note">
+            Graco price from <a href={PROBLER_P2.source}>Foampak</a>, Dec 26, 2026, before tax and freight. These are different guns. What comes in the box varies.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
 
 function CartridgeComparison() {
   return (
@@ -36,6 +85,7 @@ function CartridgeComparison() {
         <summary>Which guns use cartridges? What else can be serviced?</summary>
         <p>The <a href="https://www.graco.com/us/en/contractor/product/19y300-fusion-pc.html">Fusion PC</a> combines several fluid-section parts in one cartridge. The <a href="https://www.graco.com/content/dam/graco/tech_documents/manuals/3A9/3A9329/3A9329EN.pdf#page=32">Fusion FX manual</a> describes inspection, cleaning and testing before replacement. Both models have separately serviceable parts. The original <a href="https://www.graco.com/content/dam/graco/tech_documents/manuals/309/309550/309550EN.pdf#page=25">Fusion AP</a> uses individual side seals. Check your model and any retrofits before comparing receipts.</p>
         <p>RFE’s split side blocks, rear-access screens and replaceable orifice inserts let you stock individual components. For a parts list or help matching wear items, <a href="tel:3174266473">call the shop</a>.</p>
+        <p>RFE is not affiliated with Graco or GlasCraft. Graco, GlasCraft, Probler and Fusion are their owners’ trademarks. We don’t claim parts swap between brands.</p>
       </details>
     </>
   );
@@ -61,10 +111,10 @@ export default function InsightsPage({ article }: { article: boolean }) {
       <div className="page-shell">
         <header className="insights-hero">
           <div>
-            {article ? <a className="insights-label" href={INSIGHTS_PATH}>RFE Insights / Spray foam gun ownership</a> : <span className="insights-label">RFE Insights</span>}
+            {article ? <a className="insights-label" href={INSIGHTS_PATH}>RFE Insights / The gun story</a> : <span className="insights-label">RFE Insights</span>}
             <h1>{title}</h1>
-            <p>Replace the worn seal or O-ring. There’s no sealed cartridge to buy.</p>
-            <div className="gun-price"><strong>{price}</strong> RFE Air-Purge Spray Gun</div>
+            <p>A foam gun doesn’t have to look fancy. It has to spray, come apart and go back together.</p>
+            <div className="gun-price"><strong>{price}</strong> Rebuild parts included</div>
             <div className="insights-actions">
               <a className="button button--primary" href={article ? '#calculator' : CARTRIDGE_ARTICLE_PATH + '#calculator'} onClick={() => setCalculating(true)}>Compare my costs <ArrowDown size={17} aria-hidden="true" /></a>
               <a className="insights-link" href={quote}>Get a gun quote <ArrowUpRight size={17} aria-hidden="true" /></a>
@@ -74,6 +124,7 @@ export default function InsightsPage({ article }: { article: boolean }) {
         </header>
         {article ? (
           <>
+            <GunStory />
             <CartridgeComparison />
             <details id="calculator" className="gun-calculator-toggle" open={calculating}
               onToggle={event => setCalculating(event.currentTarget.open)}>
@@ -91,7 +142,7 @@ export default function InsightsPage({ article }: { article: boolean }) {
         ) : (
           <div className="insights-contact">
             <h2>{CARTRIDGE_ARTICLE_TITLE}</h2>
-            <a className="insights-link" href={CARTRIDGE_ARTICLE_PATH}>Read the comparison <ArrowUpRight size={18} aria-hidden="true" /></a>
+            <a className="insights-link" href={CARTRIDGE_ARTICLE_PATH}>Read the gun story <ArrowUpRight size={18} aria-hidden="true" /></a>
           </div>
         )}
       </div>
