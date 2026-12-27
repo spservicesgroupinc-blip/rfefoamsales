@@ -172,7 +172,7 @@ export function RequestSummary({
       <p className={deliveryStatus === 'error' ? 'request-summary-note request-summary-note--error' : 'request-summary-note'}>
         {summaryNote}
       </p>
-      {application && <p className="request-summary-note">{deliveryStatus === 'sent' ? 'Your application is pending RFE review. Receipt does not confirm approval.' : 'Rig and proportioner purchases require approval and training. Training arrangements are discussed individually.'}</p>}
+      {application && <p className="request-summary-note">{deliveryStatus === 'sent' ? 'We’ll review your application next. This confirmation is for delivery only.' : 'Rig and proportioner purchases require approval and training. We’ll discuss training arrangements with you.'}</p>}
       <dl className="request-summary-details">
         {details.map(([label, value]) => (
           <div key={label}>

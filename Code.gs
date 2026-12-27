@@ -723,7 +723,8 @@ function buildCustomerEmailContent_(record, timezone) {
       submittedLabel: submittedLabel,
       nextSteps: [
         'We review your projects, location and training needs individually.',
-        'If your application is a fit, we’ll contact you to discuss the rig, hands-on training and additional partnership costs before you commit.',
+        'If the partnership looks like a fit, we’ll invite you to an interview to discuss the rig, hands-on training and additional partnership benefits.',
+        'If you’re starting a business, we can help with business setup, branding, estimating jobs and working with customers.',
       ],
       detailRows: [
         ['Reference ID', reference],

@@ -38,7 +38,7 @@ export default function ByotPage() {
             truck or trailer.
           </h1>
           <p>
-            We install it at our shop or ship it to you on a skid.
+            We can install a spray foam system in your vehicle or ship it to you on a skid.
           </p>
           <a className="button button--primary" href="#byot-packages">
             See RFE packages <ArrowDownRight size={17} />
@@ -46,7 +46,7 @@ export default function ByotPage() {
         </div>
       </section>
       <section className="byot-pricing page-shell" id="byot-packages">
-        <h2>Choose your RFE rig.</h2>
+        <h2>Choose a rig or equipment package.</h2>
         <div className="byot-switch" role="group" aria-label="Trailer configuration">
           {modes.map(mode => (
             <button type="button" key={mode} aria-pressed={configuration === mode}
@@ -88,18 +88,18 @@ export default function ByotPage() {
         </div>
       </section>
       {configuration === 'byot' && <section className="byot-install page-shell">
-        <h2>Two ways to install.</h2>
+        <h2>Installation options</h2>
         <div className="byot-methods">
           <article>
-            <h3>In-shop custom install</h3>
+            <h3>Installation at our shop</h3>
             <p>
-              Drop off your empty truck or trailer. We mount, plumb and wire it.
+              Bring your empty truck or trailer to the shop. We’ll mount the equipment and handle the plumbing and wiring.
             </p>
           </article>
           <article>
             <h3>Pre-built drop-in skid</h3>
             <p>
-              We ship it pre-plumbed. Unload it with a forklift and bolt it in.
+              We ship the skid with the plumbing in place. You’ll need a forklift to unload it.
             </p>
           </article>
         </div>

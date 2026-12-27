@@ -26,31 +26,31 @@ export function GunCostCalculator() {
   return (
     <section className="gun-calculator" aria-labelledby="gun-calculator-heading">
       <span className="insights-label">Three-year cost comparison · One gun</span>
-      <h2 id="gun-calculator-heading">What did you spend last year?</h2>
-      <p>Use your receipts or your best guess.</p>
+      <h2 id="gun-calculator-heading">Compare your spray gun costs</h2>
+      <p>Use last year’s receipts or estimate your annual costs.</p>
       <div className="insights-split">
         <div className="gun-inputs">
-          <label>What are you deciding?
+          <label>Which guns would you like to compare?
             <select value={budget.mode} onChange={e => setBudget({ ...budget, mode: e.target.value === 'new' ? 'new' : 'keep' })}>
               <option value="keep">Keep my gun or switch to RFE</option>
-              <option value="new">Buy a new gun or buy RFE</option>
+              <option value="new">Compare two new guns</option>
             </select>
           </label>
           {!keep && field('otherPrice', 'Other gun purchase price')}
-          {field('otherParts', 'Other gun · annual parts and cartridges')}
+          {field('otherParts', keep ? 'Current gun · annual parts and cartridges' : 'Other gun · annual parts and cartridges')}
           {field('rfeParts', 'RFE · estimated annual wear parts')}
-          <p className="insights-note">For RFE wear part prices, <a href="tel:3174266473">call the shop at 317-426-6473</a>.</p>
+          <p className="insights-note">For replacement part prices, <a href="tel:3174266473">call the shop at 317-426-6473</a>.</p>
           <details>
             <summary>Include labor and downtime costs</summary>
-            {field('otherTime', 'Other gun · annual labor and downtime', true)}
+            {field('otherTime', keep ? 'Current gun · annual labor and downtime' : 'Other gun · annual labor and downtime', true)}
             {field('rfeTime', 'RFE · annual labor and downtime', true)}
           </details>
         </div>
         <div className="gun-receipt" aria-live="polite" aria-atomic="true">
-          <h3>Three years from today</h3>
+          <h3>Estimated three-year cost</h3>
           <dl>
             <div><dt>{keep ? 'Keep my gun' : 'Buy the other gun'}</dt><dd>{totals ? formatCents(totals.other) : '—'}</dd></div>
-            <div><dt>Buy RFE</dt><dd>{totals ? formatCents(totals.rfe) : '—'}</dd></div>
+            <div><dt>Buy the RFE gun</dt><dd>{totals ? formatCents(totals.rfe) : '—'}</dd></div>
           </dl>
           <p className="gun-result">{!totals
             ? (keep ? 'Enter both annual parts budgets to compare.' : 'Enter the purchase price and both annual parts budgets.')
@@ -59,7 +59,7 @@ export function GunCostCalculator() {
           {keep && <p className="insights-note">Switching today costs {formatPrice(RFE_SPRAY_GUN_PRICE)}. To recover that in three years, your annual running costs would need to fall by about {formatCents(RFE_SPRAY_GUN_PRICE * 100 / 3)}.</p>}
         </div>
       </div>
-      <p className="insights-note">Adds today’s purchase to three years of the costs you enter. Blank labor counts as zero. Excludes resale, tax, freight and upgrades.</p>
+      <p className="insights-note">The total includes any new gun purchase and three years of running costs. Blank labor and downtime fields count as zero. We exclude resale value, tax, freight and upgrades.</p>
     </section>
   );
 }

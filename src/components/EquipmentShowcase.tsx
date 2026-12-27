@@ -34,10 +34,10 @@ export function EquipmentShowcase({ onSelectForQuote, onRequestBundleQuote, onIn
         <div className="equipment-heading">
           <div>
             <p className="section-kicker">Equipment lineup</p>
-            <h2 id="equipment-title" className="section-title">Match your rig to the work you bid.</h2>
+            <h2 id="equipment-title" className="section-title">Find the right equipment for your work.</h2>
           </div>
           <p className="section-intro">
-            Machines start with an application. Everything else starts with a quote.
+            Rigs and proportioners require an application, approval and training. For guns, pumps, hoses and parts, request a written quote.
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export function EquipmentShowcase({ onSelectForQuote, onRequestBundleQuote, onIn
                 <h3>{item.name}</h3>
                 {item.directPrice !== undefined
                   ? <p className="equipment-direct-price">{formatPrice(item.directPrice)} <span>direct</span></p>
-                  : <p className="equipment-quote-price">Priced by written quote</p>}
+                  : <p className="equipment-quote-price">Price by request</p>}
                 <p className="equipment-summary">{item.summary}</p>
                 <dl className="equipment-specs">
                   {item.specs.slice(0, 2).map(({ label, value }) => (

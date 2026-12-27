@@ -10,7 +10,7 @@ export function InsightsTeaser() {
       <div className="page-shell insights-contact">
         <div>
           <span className="insights-label">From RFE Insights</span>
-          <h2 id="insights-teaser-title">Ask what the gun costs. Then ask what it costs to keep.</h2>
+          <h2 id="insights-teaser-title">What do you spend on spray gun parts each year?</h2>
           <p>On our {formatPrice(RFE_SPRAY_GUN_PRICE)} gun, you replace the worn seal, not a cartridge.</p>
         </div>
         <a className="insights-link" href={CARTRIDGE_ARTICLE_PATH}>Read the gun story <ArrowRight size={18} aria-hidden="true" /></a>

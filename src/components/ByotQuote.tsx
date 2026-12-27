@@ -71,8 +71,8 @@ export function ByotQuote({ selection, onSelect }: Props) {
     <section id="byot-quote" className="byot-quote" aria-labelledby="byot-quote-heading" tabIndex={-1}>
       <div className="page-shell">
         <p className="section-kicker">Equipment application</p>
-        <h2 id="byot-quote-heading">Apply for your RFE setup.</h2>
-        <p>We review every application personally. Approval and training are required.</p>
+        <h2 id="byot-quote-heading">Which setup are you considering?</h2>
+        <p>We’ll review your equipment choices with you. Rig and proportioner purchases require RFE approval and hands-on training.</p>
         <form ref={formRef} hidden={Boolean(summary)} onSubmit={submit}>
           <fieldset disabled={busy} className="byot-fields">
             <legend className="sr-only">Equipment application details</legend>
@@ -108,7 +108,7 @@ export function ByotQuote({ selection, onSelect }: Props) {
               },
               {
                 name: 'install',
-                title: 'Install method',
+                title: 'How would you like the equipment installed?',
                 options: ['Drop Off at RFE Shop', 'Ship Drop-In Skid'],
               },
             ].map((group) => (
@@ -163,12 +163,12 @@ export function ByotQuote({ selection, onSelect }: Props) {
               <summary>Add more details (optional)</summary>
               {configuration === 'byot' && (
                 <div className="byot-chips">
-                  <label><input type="checkbox" name="prep" />Need trailer prep / insulation</label>
+                  <label><input type="checkbox" name="prep" />Include trailer prep or insulation in my quote</label>
                 </div>
               )}
               <div className="byot-inputs">
                 {configuration === 'byot' && <label>
-                  Trailer size / axle rating
+                  Vehicle dimensions and axle ratings
                   <input name="dimensions" maxLength={500} />
                 </label>}
                 <label>
@@ -183,7 +183,7 @@ export function ByotQuote({ selection, onSelect }: Props) {
                 <input name="website" autoComplete="off" tabIndex={-1} />
               </label>
             </div>
-            {!getAppsScriptUrl() && <p>Copy your draft or call the shop to complete your request.</p>}
+            {!getAppsScriptUrl() && <p>Online submission is unavailable. You can copy your draft and call the shop to apply.</p>}
             <button type="submit" className="button button--primary">
               {busy
                 ? 'Sending application…'

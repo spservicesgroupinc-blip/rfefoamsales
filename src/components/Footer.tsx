@@ -11,7 +11,7 @@ export function Footer({ awayFromHome = false, byot = false }: { awayFromHome?: 
         <div className="footer-content">
           <div className="footer-identity">
             <div className="footer-logo"><BrandLogo /></div>
-            <p>Help choosing your equipment, training to run it and a shop to call when you need a hand.</p>
+            <p>We’ll help you choose your equipment and teach you to run it. You can call us for parts and repairs, too.</p>
           </div>
           <nav className="footer-nav" aria-label="Footer">
             <a href={`${home}#equipment`}>Equipment</a>

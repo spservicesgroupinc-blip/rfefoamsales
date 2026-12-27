@@ -88,18 +88,18 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     imageAlt: 'RFE RH500 Hydraulic Machine proportioner with digital control panel and dual pressure gauges',
     featured: true,
     summary:
-      'Hydraulic, with a touchscreen. Hose, gun and transfer pumps quoted separately.',
+      'Hydraulic proportioner with touchscreen controls. Hose, gun and transfer pumps sold separately.',
     hoverHighlight: 'Supports up to 310 ft of heated hose. No cellular gateway, remote telemetry or automatic pressure balancing.',
     specs: [
       { label: 'Max Working Pressure', value: '3,000 PSI' },
       { label: 'Max Output Flow', value: '45 lb/min' },
       { label: 'Max Heated Hose', value: '310 ft' },
-      { label: 'Drive Architecture', value: 'Hydraulic 1:1' },
+      { label: 'Drive type', value: 'Hydraulic 1:1' },
     ],
     durabilityPoints: [
       'Heavy-gauge steel skid frame with shock-isolated control head',
       'Independent A/B heated blocks with emergency stop cutoff',
-      'Serviceable side-mounted fluid cylinders without full rig teardown',
+      'Side-mounted fluid cylinders for service access',
     ],
     quoteOption: 'RH500 Hydraulic Proportioner',
   },
@@ -112,7 +112,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     categoryLabel: 'Air-driven proportioner',
     image: '/assets/compare/rfe-r10-air-machine.jpg',
     imageAlt: 'Blue RFE air-driven proportioner on a wheeled frame',
-    summary: 'Air-driven, on wheels, with simple analog gauges.',
+    summary: 'Air-driven proportioner with analog gauges and a wheeled frame. Hose, gun and transfer pumps sold separately.',
     hoverHighlight: 'Confirm the power configuration and hose length with the shop.',
     specs: [
       { label: 'Max working pressure', value: '2,000 PSI' },
@@ -134,7 +134,7 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     imageAlt: 'RFE Foam Equipment black air-purge spray gun with stainless steel trigger and shutoff manifold',
     summary:
       'Replace the worn seal. Keep the gun.',
-    hoverHighlight: 'Zero-solvent air-purge clearing minimizes tip buildup and speeds up jobsite turnarounds.',
+    hoverHighlight: 'The gun uses air to clear the mix chamber. You can replace individual seals and clean the screens from the back.',
     specs: [
       { label: 'Max Fluid Pressure', value: '3,500 PSI' },
       { label: 'Air Inlet Pressure', value: '80–125 PSI' },
@@ -142,9 +142,9 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
       { label: 'Rebuild Time', value: 'Under 10 min' },
     ],
     durabilityPoints: [
-      'Machined stainless trigger assembly built for heavy gloved operation',
-      'Quick-disconnect side seal blocks for rapid field maintenance',
-      'Balanced grip reduces operator fatigue on full-day framing jobs',
+      'Stainless steel trigger designed for use with gloves',
+      'Removable side blocks for access to the seals',
+      'Rebuild parts included',
     ],
     quoteOption: 'RFE Air-Purge Spray Gun',
   },
@@ -157,8 +157,8 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     image: '/assets/aistudio/transfer-pump_3d6572b1.jpg',
     imageAlt: 'RFE Foam Equipment blue pneumatic transfer pump with stainless steel tie rods and regulator valve',
     summary:
-      'Feeds A and B material to your machine.',
-    hoverHighlight: 'Heavy stainless tie-rods and high-flow air motor keep high-viscosity drums feeding smoothly.',
+      'Moves material from the drum to your proportioner.',
+    hoverHighlight: 'This air-powered pump has stainless steel tie rods and a shutoff valve for drum changes.',
     specs: [
       { label: 'Pressure Ratio', value: '2:1 Pneumatic' },
       { label: 'Max Free Flow', value: '6.5 GPM' },
@@ -166,9 +166,9 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
       { label: 'Wetted Parts', value: '304 Stainless / PTFE' },
     ],
     durabilityPoints: [
-      'Integrated knurled end cap and air shutoff valve for fast drum swaps',
-      'PTFE-packed seals resist isocyanate crystallization and wear',
-      'Consistent feed pressure prevents proportioner cavitation',
+      'Knurled end cap',
+      'PTFE seals',
+      'Rebuild parts included',
     ],
     quoteOption: 'RFE 2:1 Pneumatic Transfer Pump',
   },
@@ -181,8 +181,8 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     image: '/assets/landing/heated-hose-diagram.svg',
     imageAlt: 'Diagram of the paired A and B lines in a 100 ft heated hose',
     directPrice: DIRECT_RETAIL.hose100Ft,
-    summary: 'Internal heat and a hose sensor. Ask us about compatibility.',
-    hoverHighlight: 'Confirm the total run and sensor connection before ordering.',
+    summary: 'Heated A and B lines with a temperature sensor.',
+    hoverHighlight: 'Tell us your machine model and the total hose length you need so we can check the sensor connection and compatibility.',
     specs: [
       { label: 'Length', value: '100 ft' },
       { label: 'Max pressure', value: '3,500 PSI' },

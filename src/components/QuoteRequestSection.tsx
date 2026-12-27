@@ -126,8 +126,8 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
           <h2 id="quote-section-title" className="section-title">{application ? 'Tell us about your work.' : 'Know the cost before you commit.'}</h2>
           <p className="section-intro">
             {application
-              ? 'We review every application personally. Approval and training are required.'
-              : 'Tell us what you spray. We’ll put the equipment and price in writing.'}
+              ? 'We’ll review your plans and discuss which equipment fits the job. Rig and proportioner purchases require RFE approval and training.'
+              : 'Tell us which parts you need and what machine you’re using. We’ll send a written quote.'}
           </p>
         </div>
 
@@ -195,7 +195,7 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
               <RequestField id="quote-notes" label="Project details" optional wide>
                 {(attributes) => (
                   <textarea {...attributes} name="notes" rows={3} value={form.notes}
-                    placeholder={application ? 'Your projects, experience and equipment needs' : 'Hose length, voltage, or rig details'}
+                    placeholder={application ? 'What will you be spraying? What would you like to know about the equipment?' : 'Machine model, part number or hose length, if known'}
                     onChange={(event) => updateField('notes', event.target.value)} />
                 )}
               </RequestField>
@@ -206,7 +206,7 @@ export function QuoteRequestSection({ selection }: QuoteRequestSectionProps) {
                   </MagneticButton>
                 <p>
                   {application
-                    ? hasEndpoint ? 'Submitting an application does not confirm approval.' : 'This form creates a draft only. Copy it or call the shop to apply.'
+                    ? hasEndpoint ? 'We’ll review your application before making a decision.' : 'This form creates a draft only. Copy it or call the shop to apply.'
                     : hasEndpoint ? 'Send your equipment details to the shop for a written quote.' : 'This form creates a draft only. Copy it or call the shop to request a quote.'}
                 </p>
               </div>

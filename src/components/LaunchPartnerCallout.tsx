@@ -6,9 +6,9 @@ export function LaunchPartnerCallout() {
     <section className="lp-callout" aria-labelledby="lp-callout-title">
       <div className="lp-callout-inner">
         <div className="lp-callout-copy">
-          <h2 id="lp-callout-title" className="lp-callout-kicker">Starting out? Ask about the starter rig partnership.</h2>
+          <h2 id="lp-callout-title" className="lp-callout-kicker">Starting a spray foam business?</h2>
           <p className="lp-callout-text">
-            Partners get hands-on training. We go over every cost before you commit.
+            The starter rig partnership includes hands-on equipment training. We can also help you set up your business, build your brand, estimate jobs and follow up with customers.
           </p>
         </div>
         <a

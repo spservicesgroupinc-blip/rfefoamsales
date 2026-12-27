@@ -98,9 +98,9 @@ export function PartnerApplicationForm({ children }: { children: ReactNode }) {
                 </label>
               ))}
             </fieldset>
-            <label>What work do you have lined up?
+            <label>What projects are you planning?
               <textarea name="lp-projects" required minLength={10} maxLength={700} rows={4}
-                placeholder="Tell us about your buildings, estimates, jobs you’ve sold or work you expect to take on." />
+                placeholder="What would you like to insulate? Include rough dimensions or upcoming jobs if you know them." />
             </label>
             <label>Project city and state<input name="lp-cityState" required minLength={2} maxLength={100} /></label>
             <fieldset>
@@ -113,9 +113,9 @@ export function PartnerApplicationForm({ children }: { children: ReactNode }) {
             </fieldset>
             <details className="lp-more-details">
               <summary>Add more details (optional)</summary>
-              <label>Site power<input name="lp-power" maxLength={100} placeholder="What’s available, if known" /></label>
-              <label>Equipment or trade experience
-                <input name="lp-experience" maxLength={300} placeholder="New to spray foam? That’s fine." />
+              <label>What power is available at the jobsite?<input name="lp-power" maxLength={100} placeholder="Voltage and amperage, if known" /></label>
+              <label>What experience do you have with spray foam or other trades?
+                <input name="lp-experience" maxLength={300} placeholder="For example, carpentry, insulation or equipment repair" />
               </label>
               <label>What would you like to accomplish?
                 <textarea name="lp-goals" rows={2} maxLength={400} />
@@ -132,8 +132,8 @@ export function PartnerApplicationForm({ children }: { children: ReactNode }) {
             <div className="lp-summary" data-status={result?.status ?? 'review'}>
               <h3 tabIndex={-1}>{!result ? 'Review your application' : sent ? 'Application received' : failed ? 'Delivery unconfirmed' : 'Draft only · Not sent'}</h3>
               {result && <p className="lp-reference">Reference {result.reference}</p>}
-              <p>{!result ? 'Review your details before submitting your application.'
-                : sent ? 'Your application is pending review. We’ll consider your projects and location before deciding whether to invite you to an interview.'
+              <p>{!result ? 'Check your contact information and project details.'
+                : sent ? 'Thanks for applying. Your application is awaiting review. If the partnership looks like a fit for your projects and location, we’ll contact you for an interview.'
                 : failed ? result.message
                 : 'Copy your draft before leaving this page. Call the shop for help submitting your application.'}</p>
               <dl>{details.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>

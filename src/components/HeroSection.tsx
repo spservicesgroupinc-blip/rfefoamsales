@@ -8,9 +8,9 @@ export function HeroSection() {
       <div className="page-shell hero-body">
         <div className="hero-copy">
           <p className="section-kicker hero-kicker">Family-owned equipment shop</p>
-          <h1 id="hero-title">Choose the right equipment for your work.</h1>
+          <h1 id="hero-title">What do you need for your next job?</h1>
           <p className="hero-intro">
-            Tell us about your jobs. We’ll help you work out what to keep and what to buy.
+            Tell us what you’re spraying and what you already own. We’ll help you decide what you can reuse and what you’ll need to buy.
           </p>
           <div className="hero-actions">
             <a className="button button--primary" id="hero-primary-cta" href="#quote-form">Get a written quote</a>

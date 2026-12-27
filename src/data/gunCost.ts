@@ -1,6 +1,6 @@
 export const INSIGHTS_PATH = '/insights';
 export const CARTRIDGE_ARTICLE_PATH = `${INSIGHTS_PATH}/disposable-cartridge-trap`;
-export const CARTRIDGE_ARTICLE_TITLE = 'Fancy guns cost more. Ours comes apart.';
+export const CARTRIDGE_ARTICLE_TITLE = 'A spray gun you can rebuild yourself';
 
 export const CARTRIDGE_GUNS = {
   pc: {

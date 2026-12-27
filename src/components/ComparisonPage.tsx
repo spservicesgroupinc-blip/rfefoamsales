@@ -91,7 +91,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
               <p className="compare-savings"><strong>{formatPrice(comparison.savings)} less</strong> with RFE</p>
             )}
             <p className="compare-source">
-              {comparison.priceNote} <a href={competitor.sourceUrl} target="_blank" rel="noreferrer">{competitor.brand} list price</a> from Dec 7, 2026, before tax, freight and options.
+              {comparison.priceNote} <a href={competitor.sourceUrl} target="_blank" rel="noreferrer">{competitor.brand} list price at Christian Fabrication</a> on Dec 7, 2026, before tax, freight and options.
             </p>
             <button className="button button--primary" type="button" onClick={() => onRequestQuote(product.quoteOption)}>
               {applies ? 'Apply to purchase' : 'Get a written quote'} <ArrowUpRight size={16} aria-hidden="true" />
@@ -109,7 +109,7 @@ export function ComparisonPage({ comparison, onNavigateHome, onRequestQuote, onI
             <SpecTable specs={keySpecs} competitor={competitor.brand} caption={`Key specifications of ${rfe.name} and ${competitor.name}`} />
             <details className="compare-details">
               <summary>See full details</summary>
-              <SpecTable specs={otherSpecs} competitor={competitor.brand} caption={`More specifications of ${rfe.name} and ${competitor.name}`} />
+              {otherSpecs.length > 0 && <SpecTable specs={otherSpecs} competitor={competitor.brand} caption={`More specifications of ${rfe.name} and ${competitor.name}`} />}
               <h2>About the {competitor.brand} listing</h2>
               <ul>
                 <li>{competitor.name}, SKU {competitor.model}</li>

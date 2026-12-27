@@ -54,7 +54,7 @@ const xceleratorPrice = 9560;
 const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings'>[] = [
   {
     slug: 'rfe-air-machine-vs-graco-a-25',
-    priceNote: 'Machine only. Hose and gun are separate.',
+    priceNote: 'Machine only. Hose, gun and transfer pumps are separate.',
     keySpecs: ['Max output', 'Max fluid pressure', 'Max hose length', 'Support'],
     category: 'Machine',
     title: 'RFE Air Machine vs Graco A-25',
@@ -81,9 +81,9 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings'>[] = [
       { label: 'Max hose length', rfe: '210 ft', competitor: '210 ft' },
       { label: 'Max fluid temperature', rfe: '190°F', competitor: '190°F' },
       { label: 'Power', rfe: '230V, 1-ph or 3-ph', competitor: '1-ph 40A or 3-ph 32A, 230V' },
-      { label: 'Support', rfe: 'Family-owned, direct', competitor: 'Dealer network' },
+      { label: 'Support', rfe: 'Direct from RFE', competitor: 'Dealer network' },
     ],
-    rfeAdvantages: ['Same 25 lb/min class', 'No dealer markup', 'Comes with rebuild parts'],
+    rfeAdvantages: ['Same 25 lb/min class', 'Buy directly from RFE', 'Comes with rebuild parts'],
     competitorNotes: [
       'Graco Reactor A-25, machine only (SKU 262614). Hose and gun sold separately.',
       'ES2614 package adds a 50 ft heated hose and 10 ft whip.',
@@ -92,8 +92,8 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings'>[] = [
   },
   {
     slug: 'rh500-vs-graco-reactor-3-h-30-pro',
-    priceNote: 'Machine only. Hose, gun and pumps are separate.',
-    keySpecs: ['Max output', 'Max heated hose', 'Pressure control', 'Connectivity extras'],
+    priceNote: 'Machine only. Hose, gun and transfer pumps are separate.',
+    keySpecs: ['Output class', 'Pressure class', 'Controls', 'Connectivity'],
     category: 'Machine',
     title: 'RFE RH500 vs Graco Reactor 3 H-30 PRO',
     rfe: {
@@ -112,14 +112,11 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings'>[] = [
     },
     specs: [
       { label: 'Drive', rfe: 'Hydraulic 1:1', competitor: 'Direct-drive hydraulic' },
-      { label: 'Max output', rfe: '45 lb/min', competitor: '30 lb/min class' },
-      { label: 'Max working pressure', rfe: '3,000 PSI', competitor: '2,000 PSI class' },
-      { label: 'Max heated hose', rfe: '310 ft', competitor: 'Requires Xcelerator hose' },
+      { label: 'Output class', rfe: '45 lb/min', competitor: '30 lb/min' },
+      { label: 'Pressure class', rfe: '3,000 PSI', competitor: '2,000 PSI' },
       { label: 'Controls', rfe: 'Industrial touchscreen', competitor: 'Touchscreen, Reactor Connect app' },
-      { label: 'Pressure control', rfe: 'Dual mechanical gauges', competitor: 'Auto pressure balancing' },
       { label: 'Hose heat', rfe: 'Independent A/B heat', competitor: 'Independent hose heating' },
-      { label: 'Service access', rfe: 'Side-mounted pumps, no teardown', competitor: 'Direct drive, no belt or flywheel' },
-      { label: 'Connectivity extras', rfe: 'No cellular gateway or remote telemetry', competitor: 'Cellular updates, job logs, gateway I/O' },
+      { label: 'Connectivity', rfe: 'No cellular gateway or remote telemetry', competitor: 'Cellular updates, job logs, gateway I/O' },
     ],
     rfeAdvantages: ['Up to 45 lb/min', 'Runs up to 310 ft of heated hose', 'Comes with rebuild parts'],
     competitorNotes: [
@@ -131,7 +128,7 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings'>[] = [
   {
     slug: 'rfe-gun-vs-graco-fusion-fx',
     priceNote: 'The Graco price includes three chambers and a spare cartridge. RFE includes one round chamber.',
-    keySpecs: ['Purge type', 'Rebuild time', 'Included chambers', 'Consumables'],
+    keySpecs: ['Purge type', 'Included chambers', 'Consumables'],
     category: 'Gun',
     title: 'RFE Air-Purge Gun vs Graco Fusion FX',
     rfe: {
@@ -151,14 +148,10 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings'>[] = [
     },
     specs: [
       { label: 'Purge type', rfe: 'Air purge', competitor: 'QuickFlex: air purge or ClearShot' },
-      { label: 'Max fluid pressure', rfe: '3,500 PSI', competitor: 'Fusion-rated' },
-      { label: 'Air inlet', rfe: '80–125 PSI', competitor: 'Shop air' },
-      { label: 'Body', rfe: 'Hard-anodized billet', competitor: 'Compact Fusion body' },
-      { label: 'Rebuild time', rfe: 'Under 10 minutes', competitor: 'ProConnect cartridge' },
       { label: 'Included chambers', rfe: 'Standard round chamber', competitor: 'FX37RD, FX42RD, FX47RD' },
       { label: 'Consumables', rfe: 'No cartridges to stock', competitor: 'ClearShot cartridges in CS mode' },
     ],
-    rfeAdvantages: ['Clears with air, no solvent', 'Replace just the worn seal', 'Comes with rebuild parts'],
+    rfeAdvantages: ['Air purge requires no solvent', 'Replace just the worn seal', 'Comes with rebuild parts'],
     competitorNotes: [
       'Listed as more than 30% lighter than the Fusion PC.',
       'Ships with FX37RD, FX42RD and FX47RD chambers plus one spare cartridge.',
@@ -167,8 +160,8 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings'>[] = [
   },
   {
     slug: 'rfe-gun-vs-carlisle-st1',
-    priceNote: 'The Carlisle price includes an accessory kit. The RFE price is for the gun.',
-    keySpecs: ['Purge type', 'Body finish', 'Rebuild', 'Kit contents'],
+    priceNote: 'Carlisle includes an accessory kit. RFE includes rebuild parts.',
+    keySpecs: ['Purge type', 'Body finish', 'Kit contents'],
     category: 'Gun',
     title: 'RFE Air-Purge Gun vs Carlisle ST1',
     rfe: {
@@ -188,18 +181,16 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings'>[] = [
     },
     specs: [
       { label: 'Purge type', rfe: 'Air purge', competitor: 'Air purge' },
-      { label: 'Max fluid pressure', rfe: '3,500 PSI', competitor: 'ST1 rated' },
       { label: 'Body finish', rfe: 'Hard-anodized billet', competitor: 'Ultra Onyx coated' },
       { label: 'Pattern control', rfe: 'Round mix chamber', competitor: 'Swappable tips and chamber' },
       { label: 'Crossover protection', rfe: 'Check-valved air passage', competitor: 'Check valve in air passage' },
-      { label: 'Rebuild', rfe: 'Under 10 minutes', competitor: 'Side seal service' },
-      { label: 'Kit contents', rfe: 'Gun, ready to spray', competitor: 'Gun with accessory kit' },
+      { label: 'Kit contents', rfe: 'Gun and rebuild parts', competitor: 'Gun with accessory kit' },
     ],
-    rfeAdvantages: ['Clears with air, no solvent', 'Replace just the worn seal', 'Comes with rebuild parts'],
+    rfeAdvantages: ['Air purge requires no solvent', 'Replace just the worn seal', 'Comes with rebuild parts'],
     competitorNotes: [
       'The listing includes the Carlisle Fluid Technologies ST1 and an accessory kit.',
       'Chamber size (B/01, D/02, C/15) is chosen at order.',
-      'Ultra Onyx coating and a higher-performance side seal are the headline features.',
+      'The ST1 has an Ultra Onyx coating and a replaceable side seal.',
     ],
   },
   {
@@ -233,7 +224,7 @@ const comparisonDetails: Omit<Comparison, 'equipmentId' | 'savings'>[] = [
       { label: 'Machine compatibility', rfe: 'RFE machines', competitor: 'Not compatible with Reactor 1 or 2' },
       { label: 'Cost of 300 ft', rfe: money(3 * DIRECT_RETAIL.hose100Ft), competitor: money(3 * xceleratorPrice), rfeWins: true },
     ],
-    rfeAdvantages: ['Same 3/8 in bore', 'Same 3,500 PSI rating'],
+    rfeAdvantages: ['3/8 in inside diameter', 'Rated for 3,500 PSI'],
     competitorNotes: [
       'Graco states it is not compatible with Reactor 1 or Reactor 2 machines.',
       'Also sold in 50 ft lengths; external-heat versions are a separate option.',

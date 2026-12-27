@@ -395,7 +395,9 @@ test('partnership applications receive an application receipt while using the ex
   assert.match(receipt.subject, /Partnership application received/);
   assert.match(receipt.body, /pending review/);
   assert.match(receipt.body, /Madison, WI/);
-  assert.match(receipt.body, /additional partnership costs/);
+  assert.match(receipt.body, /additional partnership benefits/);
+  assert.match(receipt.body, /business setup, branding, estimating jobs and working with customers/);
+  assert.doesNotMatch(receipt.body, /additional partnership costs/i);
   assert.doesNotMatch(receipt.body, /package interest|80 miles|24,950/i);
   assert.doesNotMatch(receipt.subject, /quote request/i);
 });

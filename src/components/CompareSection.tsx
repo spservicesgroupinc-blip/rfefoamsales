@@ -12,8 +12,8 @@ export function CompareSection({ onOpenComparison }: CompareSectionProps) {
       <div className="page-shell">
         <div className="compare-intro">
           <p className="section-kicker">Side by side</p>
-          <h2 className="section-title" id="compare-heading">Compare equipment.</h2>
-          <p className="section-intro">See prices and specs side by side.</p>
+          <h2 className="section-title" id="compare-heading">What’s the price difference?</h2>
+          <p className="section-intro">Compare RFE with Graco and Carlisle. See what each price includes and which parts cost extra.</p>
         </div>
         <div className="compare-grid">
           {COMPARISONS.map(item => (
