@@ -89,6 +89,9 @@
 }
 .lp-intro p { margin-top: 1rem; }
 .lp-intro .lp-hero-note { margin-top: .75rem; font-size: .9rem; }
+.lp-intro .lp-hook + p { margin-top: .5rem; }
+.lp-intro .lp-hook { margin-top: .5rem; color: var(--ink); font-size: clamp(1.35rem, 2.1vw, 1.9rem); font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
+.lp-hero-compare { white-space: nowrap; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 .lp-hero-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
 .lp-intro .lp-promise {
   color: var(--oxide);
@@ -119,14 +122,6 @@
   position: relative;
   min-height: 20rem;
 }
-.lp-hero-film {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: var(--radius-panel);
-  mask-image: linear-gradient(to bottom, #000 89%, transparent);
-  background: var(--paper);
-}
 .lp-hero-image {
   position: absolute;
   inset: 0;
@@ -134,32 +129,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 48%;
-  opacity: 0;
-  transition: opacity 1.4s ease-in-out;
-}
-.lp-hero-image[data-active="true"] { opacity: 1; }
-/* The Russell logo sits on its own yellow, so show it whole. */
-.lp-hero-image[data-fit="contain"] { object-fit: contain; padding: 1.25rem 1.25rem 12%; background: #fff500; }
-.lp-hero-control {
-  position: absolute;
-  right: .75rem;
-  bottom: 10%;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 1px solid #ffffffab;
-  border-radius: var(--radius-control);
-  background: #fffef5e6;
-  transition: color 300ms, background 300ms;
-  color: var(--ink);
-  cursor: pointer;
-  --focus-color: var(--brand-gold);
-}
-.lp-hero-control:is(:hover,:focus-visible) {
-  color: var(--oxide);
-  background: white;
+  border-radius: var(--radius-panel);
 }
 .lp-hero .lp-price { max-width: none; margin: 1rem 0 1.35rem; }
 .lp-starter-price {
@@ -332,7 +302,7 @@
     height: clamp(min(51vw, 18rem), min(58vw, 28svh), 22rem);
     margin: 0 calc(-1 * var(--page-gutter)) .85rem;
   }
-  .lp-hero-film { border-radius: 0; }
+  .lp-hero-image { border-radius: 0; }
   .lp-hero h1 { font-size: clamp(1.55rem, 8.1vw, 3.2rem); line-height: 1.14; }
   .lp-intro .lp-promise {
     margin-top: .65rem;

@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ArrowUpRight, Calculator, Pause, Phone, Play } from 'lucide-react';
-import { useMotionPreferences } from '../motion/SiteMotion';
+import { useEffect } from 'react';
+import { ArrowUpRight, Calculator, Phone } from 'lucide-react';
 import { CalculatorPromo } from './CalculatorPromo';
 import { PartnerApplicationForm } from './PartnerApplicationForm';
 import { CALCULATOR_URL } from '../data/calculator';
@@ -47,70 +46,24 @@ function ApplyLink() {
   </a>;
 }
 
-const heroScenes: { src: string; alt: string; fit?: 'contain' }[] = [
-  { src: '/assets/turnkey-trailer-daylight.jpg', alt: 'RFE spray foam trailer in the workshop' },
-  { src: '/assets/russell/jobsite-rig.jpg', alt: 'Russell Spray Foam Insulation truck and trailer at a commercial jobsite' },
-  { src: '/assets/russell/spraying-barn-wall.jpg', alt: 'Spraying foam on a tall barn wall from a lift' },
-  { src: '/assets/air-machine-daylight.jpg', alt: 'Blue RFE Air Machine on a wheeled frame' },
-  { src: '/assets/russell/russell-logo.jpg', alt: 'Russell Spray Foam Insulation logo', fit: 'contain' },
-  { src: '/assets/russell/finished-barn-walls.jpg', alt: 'Barn walls finished with spray foam' },
-  { src: '/assets/landing/framed-jobsite.webp', alt: 'A framed building ready for insulation' },
-  { src: '/assets/russell/spraying-from-lift.jpg', alt: 'A crew member spraying foam between barn posts' },
-];
-const SCENE_MS = 5000;
-
-function HeroPhotos() {
-  const { reduced } = useMotionPreferences();
-  const [loaded, setLoaded] = useState<ReadonlySet<string>>(() => new Set());
-  const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());
-  const [active, setActive] = useState(heroScenes[0].src);
-  const [paused, setPaused] = useState(false);
-  const scenes = heroScenes.filter(({ src }) => !failed.has(src));
-  const next = scenes[(scenes.findIndex(({ src }) => src === active) + 1) % scenes.length]?.src;
-  const canPlay = !reduced && scenes.length > 1;
-  const nextReady = Boolean(next && loaded.has(next));
-
-  useEffect(() => {
-    if (!canPlay || paused || !next || !nextReady) return;
-    const timer = window.setTimeout(() => setActive(next), SCENE_MS);
-    return () => window.clearTimeout(timer);
-  }, [canPlay, paused, next, nextReady]);
-
-  // Fetch one photo ahead instead of all of them, which matters on phone data.
-  const mounted = scenes.filter(({ src }) => src === active || loaded.has(src) || (canPlay && src === next));
-
-  return (
-    <figure className="lp-hero-photo" aria-label="RFE equipment and shop">
-      <div className="lp-hero-film">
-        {mounted.map(({ src, alt, fit }) => (
-          <img key={src} className="lp-hero-image" src={src} alt={alt}
-            data-active={src === active} data-fit={fit} aria-hidden={src !== active}
-            fetchPriority={src === heroScenes[0].src ? 'high' : 'low'}
-            onLoad={() => setLoaded(previous => new Set(previous).add(src))}
-            onError={() => setFailed(previous => new Set(previous).add(src))} />
-        ))}
-      </div>
-      {canPlay && (
-        <button type="button" className="lp-hero-control" aria-label={paused ? 'Play photos' : 'Pause photos'}
-          onClick={() => setPaused(!paused)}>
-          {paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
-        </button>
-      )}
-    </figure>
-  );
-}
-
 function ProjectIntro() {
   return (
     <section className="lp-hero" id="shore-power-rig" aria-labelledby="lp-hero-title">
       <div className="page-shell lp-hero-inner">
-        <HeroPhotos />
+        <figure className="lp-hero-photo">
+          <img className="lp-hero-image" src="/assets/landing/coolers-hero.jpg" fetchPriority="high"
+            alt="Two insulated drink jugs side by side on a workbench" />
+        </figure>
         <div className="lp-intro" data-scroll-item="right">
           <h1 id="lp-hero-title">
-            <span>Spray foam equipment got too expensive.</span>{' '}
-            <span>So we started <b className="brand-end">RFE<i className="brand-dot">.</i></b></span>
+            You don’t need a $400 cooler to keep drinks cold.
           </h1>
-          <p className="lp-promise">A family-owned shop with straightforward pricing and no corporate markup.</p>
+          <p className="lp-promise">You don’t need a $42,000 machine to spray foam, either.</p>
+          <p className="lp-hook">Quit paying for the name.</p>
+          <p>
+            Don’t waste money on a logo. Put it into your business with RFE.{' '}
+            <a className="lp-hero-compare" href="/compare/rh500-vs-graco-reactor-3-h-30-pro">Compare prices</a>
+          </p>
           <div className="lp-hero-buttons">
             <ApplyLink />
             <a className="button button--outline" href={CALCULATOR_URL} target="_blank" rel="noopener">
