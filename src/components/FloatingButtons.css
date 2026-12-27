@@ -1,0 +1,58 @@
+/* The equipment and calculator buttons share one size and shape and sit side by side. */
+.float-button {
+  --float-width: min(8.25rem, (100vw - 2.5rem) / 2);
+  --float-edge: max(1rem, env(safe-area-inset-right));
+  --focus-color: var(--brand-gold);
+  position: fixed;
+  z-index: 8;
+  right: var(--float-edge);
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--float-width);
+  height: 2.75rem;
+  border: 1px solid #ffffff38;
+  border-radius: 2.75rem;
+  background: #111113;
+  color: white;
+  box-shadow: 0 .25rem .9rem #14121138;
+  font-size: .94rem;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+}
+.float-button:hover { background: #2a2826; }
+
+.float-button--calculator {
+  z-index: 7;
+  right: calc(var(--float-edge) + var(--float-width) + .5rem);
+  touch-action: none;
+  user-select: none;
+  transition: transform 260ms ease-out, opacity 260ms ease-out;
+}
+.float-button--calculator[data-dragging="true"] { transition: none; }
+.float-button--calculator a { display: flex; flex: 1; align-items: center; justify-content: center; padding-left: 2.1rem; height: 100%; border-radius: inherit; }
+.float-button--calculator button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.1rem;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0 2.75rem 2.75rem 0;
+  background: none;
+  color: #bdb6ad;
+  cursor: pointer;
+}
+.float-button--calculator button:hover { color: white; }
+
+/* Leave room so the buttons never cover the last footer line. */
+body:has(.float-button) footer { padding-bottom: 4.25rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .float-button { animation: float-button-in 400ms ease-out backwards; }
+}
+@media print { .float-button { display: none; } }
+@keyframes float-button-in { from { opacity: 0; transform: translateY(8px); } }

@@ -16,10 +16,10 @@ import { CompareSection } from './components/CompareSection';
 import { ComparisonPage } from './components/ComparisonPage';
 import { ImageLightbox } from './components/ImageLightbox';
 import type { LightboxImage } from './components/ImageLightbox';
-import { MobileStickyCta } from './components/MobileStickyCta';
 import { Footer } from './components/Footer';
 import { InsightsTeaser } from './components/InsightsTeaser';
 import { LaunchPartnerPage, StarterRigPage } from './components/LaunchPartnerPage';
+import { EquipmentPageButtons, ShopEquipmentButton } from './components/ShopEquipmentButton';
 import { LaunchPartnerCallout } from './components/LaunchPartnerCallout';
 
 const ByotPage = lazy(() => import('./components/Byot'));
@@ -198,11 +198,12 @@ export default function App() {
             <InsightsTeaser />
             <OurStoryTeaser />
             <QuoteRequestSection selection={quoteSelection} />
-            <MobileStickyCta />
+            <EquipmentPageButtons />
           </>
         )}
       </main>
       <Footer byot={isByot} awayFromHome={inInsights || isStory || isByot || isLaunchPartner || isStarter} />
+      {(isStarter || inInsights || isStory) && <ShopEquipmentButton />}
       {inspectedItem && (
         <EquipmentSpecModal
           item={inspectedItem}

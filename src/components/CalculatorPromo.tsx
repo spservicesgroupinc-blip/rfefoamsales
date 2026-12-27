@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { ArrowUpRight, Calculator, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { CALCULATOR_URL } from '../data/calculator';
-import './CalculatorPromo.css';
+import './FloatingButtons.css';
 
 const DISMISSED_KEY = 'rfe-calculator-promo-dismissed';
 const QUIET_MS = 30 * 24 * 60 * 60 * 1000;
 const EXIT_MS = 260;
+/** The equipment button sits to the right, so a swipe that way may only nudge this one before it fades. */
+const MAX_NUDGE = 6;
 
 function recentlyDismissed() {
   try {
@@ -15,7 +17,7 @@ function recentlyDismissed() {
   }
 }
 
-/** Slides up once the visitor scrolls past `after`. Swipe it sideways or down to dismiss. */
+/** Appears once the visitor scrolls past `after`. Swipe it sideways or down to dismiss. */
 export function CalculatorPromo({ after }: { after: string }) {
   const [state, setState] = useState<'waiting' | 'open' | 'closing' | 'gone'>(() => recentlyDismissed() ? 'gone' : 'waiting');
   const [offset, setOffset] = useState<{ x: number; y: number } | null>(null);
@@ -61,16 +63,16 @@ export function CalculatorPromo({ after }: { after: string }) {
     if (!start.current) return;
     start.current = null;
     if (!swiped.current || !offset) return;
-    if (Math.abs(offset.x) > 80) dismiss({ x: Math.sign(offset.x) * window.innerWidth, y: offset.y });
-    else if (offset.y > 50) dismiss();
+    if (Math.abs(offset.x) > 50) dismiss({ x: Math.sign(offset.x) * window.innerWidth, y: offset.y });
+    else if (offset.y > 35) dismiss();
     else setOffset(null);
   }
 
   if (state === 'waiting' || state === 'gone') return null;
 
   return (
-    <aside className="calc-promo" aria-label="Free foam calculator" data-dragging={start.current !== null && swiped.current}
-      style={offset ? { transform: `translate(${offset.x}px, ${offset.y}px)`, opacity: state === 'closing' ? 0 : 1 } : undefined}
+    <aside className="float-button float-button--calculator" aria-label="Free foam calculator" data-dragging={start.current !== null && swiped.current}
+      style={offset ? { transform: `translate(${Math.min(offset.x, MAX_NUDGE)}px, ${offset.y}px)`, opacity: state === 'closing' ? 0 : 1 } : undefined}
       onPointerDown={event => {
         if (event.button !== 0 || state !== 'open') return;
         swiped.current = false;
@@ -80,15 +82,8 @@ export function CalculatorPromo({ after }: { after: string }) {
       onClickCapture={event => {
         if (swiped.current) { event.preventDefault(); event.stopPropagation(); swiped.current = false; }
       }}>
-      <span className="calc-promo-grip" aria-hidden="true" />
-      <a href={CALCULATOR_URL} target="_blank" rel="noopener" draggable={false} onClick={() => dismiss()}>
-        <span className="calc-promo-icon"><Calculator size={24} aria-hidden="true" /></span>
-        <span className="calc-promo-copy">
-          <strong>How much foam will it take?</strong>
-          <span>Try our free calculator <ArrowUpRight size={15} aria-hidden="true" /></span>
-        </span>
-      </a>
-      <button type="button" aria-label="Dismiss calculator offer" onClick={() => dismiss()}><X size={20} aria-hidden="true" /></button>
+      <a href={CALCULATOR_URL} target="_blank" rel="noopener" draggable={false}>Calculator</a>
+      <button type="button" aria-label="Hide calculator button" onClick={() => dismiss()}><X size={15} aria-hidden="true" /></button>
     </aside>
   );
 }
