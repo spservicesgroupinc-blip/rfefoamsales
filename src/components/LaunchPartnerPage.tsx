@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Calculator, Phone } from 'lucide-react';
 import { CalculatorPromo } from './CalculatorPromo';
 import { PartnerApplicationForm } from './PartnerApplicationForm';
@@ -84,14 +84,30 @@ function ProjectIntro() {
 }
 
 function ProjectExamples() {
+  const section = useRef<HTMLElement>(null);
+  const [nearby, setNearby] = useState(false);
+  useEffect(() => {
+    if (!section.current || !('IntersectionObserver' in window)) {
+      setNearby(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNearby(true);
+      observer.disconnect();
+    }, { rootMargin: '200px' });
+    observer.observe(section.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="lp-projects" aria-labelledby="projects-title">
+    <section ref={section} className="lp-projects" aria-labelledby="projects-title">
       <div className="page-shell lp-block">
         <h2 id="projects-title" data-scroll-item="up">What do you want to insulate?</h2>
         <div className="lp-audiences">
           {audiences.map(({ title, photo, alt, text }, index) => (
             <article key={title} data-scroll-item={index % 2 ? 'right' : 'left'}>
-              <img src={'/assets/' + photo} alt={alt} loading="lazy" decoding="async" />
+              <img src={nearby ? '/assets/' + photo : undefined} alt={alt} loading="lazy" decoding="async" />
               <h3>{title}</h3>
               <p>{text}</p>
             </article>
